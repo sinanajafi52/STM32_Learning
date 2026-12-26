@@ -1,0 +1,2295 @@
+{
+ "books": [
+  {
+   "order": 1,
+   "group": "C",
+   "slug": "c-basics",
+   "file": "01-c-basics.html",
+   "title": "پایه‌های زبان C",
+   "exercises": 30,
+   "solutions": 30,
+   "code_panels": 57,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "ساختار برنامه، printf و scanf"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "نوع داده"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "سرریز و wraparound"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "عملگرها و تقسیم صحیح"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "انتساب: جهت و ذخیره‌ی نتیجه"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "if / else if / else"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "switch"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "حلقه‌ها: for، while، do-while"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "break، continue و حلقه‌ی تودرتو"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "توابع"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "scope و طول عمر متغیر"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "ثابت‌ها: #define، const و متغیر"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "آرایه"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "رشته"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "enum و typedef"
+    },
+    {
+     "id": "s16",
+     "number": "۱۶",
+     "title": "malloc و چرا توی embedded نه"
+    },
+    {
+     "id": "s17",
+     "number": "۱۷",
+     "title": "هگز، بیت و عملگرهای بیتی"
+    },
+    {
+     "id": "s18",
+     "number": "۱۸",
+     "title": "چک‌لیست تله‌ها"
+    }
+   ]
+  },
+  {
+   "order": 2,
+   "group": "C",
+   "slug": "pointers-struct",
+   "file": "02-pointers-struct.html",
+   "title": "اشاره‌گر و struct",
+   "exercises": 23,
+   "solutions": 23,
+   "code_panels": 41,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "حافظه و آدرس"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "pointer: تعریف و «انگشت اشاره»"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "الگوی ۱: تابعی که متغیر اصلی رو عوض می‌کنه"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "الگوی ۱: برگردوندن دو نتیجه یا بیشتر"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "سه خروجی و تله‌های نحوی"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "آرایه و pointer"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "الگوی ۳: خوندن آرایه داخل تابع"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "الگوی ۲: تغییر آرایه داخل تابع"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "struct: تعریف، typedef و نقطه"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "آرایه‌ای از struct"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "struct + pointer: عملگر ->"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "همه‌ی این‌ها توی HAL"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "مرجع: const و pointer"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "مرجع: NULL و pointer وحشی"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "مرجع: رشته با pointer"
+    },
+    {
+     "id": "s16",
+     "number": "۱۶",
+     "title": "مرجع: دسترسی مستقیم به رجیستر"
+    },
+    {
+     "id": "s17",
+     "number": "۱۷",
+     "title": "مرجع: function pointer"
+    },
+    {
+     "id": "s18",
+     "number": "۱۸",
+     "title": "چک‌لیست تله‌ها"
+    }
+   ]
+  },
+  {
+   "order": 3,
+   "group": "C",
+   "slug": "embedded-patterns",
+   "file": "03-embedded-patterns.html",
+   "title": "الگوهای پایه‌ی embedded",
+   "exercises": 16,
+   "solutions": 16,
+   "code_panels": 27,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "حلقه‌ی اصلی، HAL_GetTick و بلوک‌های USER CODE"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "چرا HAL_Delay مشکل‌سازه"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "زمان‌سنجی غیرمسدودکننده"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "چند کار زمان‌دار مستقل"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "دو روش چشمک"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "WritePin در برابر TogglePin"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "چشمک نامتقارن و الگوهای چندفازی"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "خوندن دکمه: pull-up و active-low"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "تشخیص تغییر"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "تشخیص لبه"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "bounce و debounce"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "دو سبک toggle"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "اسکرول حلقه‌ای"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "روتاری انکودر با وقفه + volatile"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "ترکیب الگوها"
+    },
+    {
+     "id": "s16",
+     "number": "۱۶",
+     "title": "سؤال‌های خودچک و چک‌لیست تله‌ها"
+    }
+   ]
+  },
+  {
+   "order": 4,
+   "group": "C",
+   "slug": "state-and-editing",
+   "file": "04-state-and-editing.html",
+   "title": "حالت و ویرایش",
+   "exercises": 12,
+   "solutions": 12,
+   "code_panels": 19,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "چرا state machine؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "ساختار: enum + متغیر state + switch"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "state machine زمانی: چراغ راهنمایی"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "state machine زمانی با جدول: پمپ FILL/HOLD/DRAIN"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "state machine با دکمه: OFF/SLOW/FAST"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "state machine با دکمه: راهنمای ماشین"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "دو سبک نوشتن state machine"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "clamp (محدودسازی)"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "clamp + sync با روتاری"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "clamp + sync با ضریب (×۵)"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "مدل سه جعبه"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "temp/saved با یه دکمه: VIEW/EDIT"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "temp/saved با Save/Cancel: ترموستات"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "ترکیب کامل: روشنایی با دو دکمه و ضریب"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "چک‌لیست تله‌ها"
+    }
+   ]
+  },
+  {
+   "order": 5,
+   "group": "C",
+   "slug": "advanced-design",
+   "file": "05-advanced-design.html",
+   "title": "طراحی پیشرفته",
+   "exercises": 8,
+   "solutions": 8,
+   "code_panels": 14,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "طراحی قبل از کد"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "«هر حالت فقط یه معنی»"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "چرخه‌ی زمان‌دار چندفازی"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "وصله کردن در برابر طراحی دوباره"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "«کار زمان‌دار = یه حالت جدید»"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "sequence tracking: قفل رمزی"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "قفل رمزی بدون HAL_Delay"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "state machine تودرتو: منوی TEMP/FAN"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "منوی تنظیم ساعت (حل کامل)"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "ترکیب الگوها در مقیاس پروژه"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "چک‌لیست تله‌ها"
+    }
+   ]
+  },
+  {
+   "order": 6,
+   "group": "C",
+   "slug": "libraries",
+   "file": "06-libraries.html",
+   "title": "کار با کتابخونه‌ها",
+   "exercises": 4,
+   "solutions": 4,
+   "code_panels": 12,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "کتابخونه، پل و فایل تنظیمات چیه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "دستورالعمل ۷ قدمی اضافه کردن کتابخونه"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "تله‌ها: وقتی build یا برنامه کار نمی‌کنه"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "نمونه‌ی الف: کتابخونه‌ی کوچیک (RC522، SPI)"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "نمونه‌ی ب: کتابخونه‌ی بزرگ با پل (u8g2، روی I2C)"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "نمونه‌ی ج: با فایل تنظیمات (stm32-ssd1306)"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "نمونه‌ی د: از طریق CubeMX (FreeRTOS)"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "پورت کردن به یه میکرو یا پریفرال دیگه"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "انتخاب کتابخونه"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "چک‌لیست یه‌صفحه‌ای"
+    }
+   ]
+  },
+  {
+   "order": 7,
+   "group": "Tools",
+   "slug": "debugging",
+   "file": "07-debugging.html",
+   "title": "عیب‌یابی: پیداش کن، حدس نزن",
+   "exercises": 14,
+   "solutions": 14,
+   "code_panels": 41,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "کارآگاه باش، حدس نزن"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "پیام‌های کامپایلر"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "نگه‌داشتن و قدم زدن"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "دیدن و عوض کردن متغیرها"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "breakpoint هوشمند"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "نگاه به رجیسترها"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "HardFault، با دیباگر"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "HardFault، بدون دیباگر"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "گیر کردن بدون HardFault"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "printf با حساب و کتاب"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "دیدن سیگنال روی پین"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "تله‌های خود دیباگر"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "شش پرونده"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "پروژه: پنج باگ در یک برنامه"
+    },
+    {
+     "id": "sZ1",
+     "number": "الف",
+     "title": "علامت، اولین چک"
+    },
+    {
+     "id": "sZ2",
+     "number": "ب",
+     "title": "کلیدها و پنجره‌ها"
+    }
+   ]
+  },
+  {
+   "order": 8,
+   "group": "Tools",
+   "slug": "git",
+   "file": "08-git.html",
+   "title": "Git و GitHub",
+   "exercises": 4,
+   "solutions": 4,
+   "code_panels": 3,
+   "sections": [
+    {
+     "id": "s0",
+     "number": "الف",
+     "title": "روال کامل یک تیکت"
+    },
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "مفاهیم پایه"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "تنظیم یک‌باره روی لپ‌تاپ"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "پروژه‌ی جدید STM32 به GitHub"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "چرخه‌ی روزانه"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "دیدن تاریخچه و تغییرها"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "برگرداندن و اصلاح اشتباه‌ها"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "branch"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "pull و clone"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "نکات مخصوص STM32CubeIDE"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "عیب‌یابی: پیام‌های خطا"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "حل کردن merge conflict"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "کدبوک"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "برگه‌ی تقلب"
+    }
+   ]
+  },
+  {
+   "order": 9,
+   "group": "Tools",
+   "slug": "python",
+   "file": "09-python.html",
+   "title": "Python برای Embedded",
+   "exercises": 18,
+   "solutions": 6,
+   "code_panels": 38,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "پایه: C در برابر Python"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "رشته‌ها: از متن UART تا عدد"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "لیست، tuple و try/except"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "فایل متنی و CSV"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "pyserial: خوندن زنده‌ی برد"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "نمودار، argparse و main"
+    },
+    {
+     "id": "s7",
+     "number": "پ",
+     "title": "پیوست"
+    }
+   ]
+  },
+  {
+   "order": 10,
+   "group": "Peripherals",
+   "slug": "exti",
+   "file": "10-exti.html",
+   "title": "EXTI: وقفه‌ی خارجی",
+   "exercises": 16,
+   "solutions": 16,
+   "code_panels": 26,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "وقفه در برابر Polling"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "انتخاب لبه"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "یه callback برای همه‌ی پین‌ها"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "volatile و الگوی پرچم"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "debounce: یه فشار، یه شمارش"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "قانون‌های ISR"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "تله‌ی SysTick: HAL_Delay توی ISR"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "زنجیره‌ی وقفه و «وقفه‌م نمیاد»"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "محدودیت خط‌ها"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "وقفه‌های گروهی"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "اولویت: STOP وسط همه‌چیز"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "critical section"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "کوتاه، طولانی، دوبار کلیک"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "لرزش و نویز سخت‌افزاری"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "شمارنده به جای پرچم"
+    },
+    {
+     "id": "s16",
+     "number": "۱۶",
+     "title": "بیدار شدن از خواب"
+    },
+    {
+     "id": "s17",
+     "number": "۱۷",
+     "title": "ISR من چقدر طول می‌کشه؟"
+    },
+    {
+     "id": "s18",
+     "number": "۱۸",
+     "title": "روتاری، بدون گم کردن قدم"
+    },
+    {
+     "id": "s19",
+     "number": "۱۹",
+     "title": "خاموش و روشن کردن یه وقفه"
+    },
+    {
+     "id": "s20",
+     "number": "۲۰",
+     "title": "critical section تودرتو"
+    },
+    {
+     "id": "s21",
+     "number": "۲۱",
+     "title": "Event mode"
+    },
+    {
+     "id": "s22",
+     "number": "۲۲",
+     "title": "وقفه از نرم‌افزار"
+    },
+    {
+     "id": "s23",
+     "number": "۲۳",
+     "title": "تله‌ها: علامت، علت، درمان"
+    },
+    {
+     "id": "s24",
+     "number": "۲۴",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "s25",
+     "number": "۲۵",
+     "title": "پروژه‌ی آخر: کنترل فن"
+    }
+   ]
+  },
+  {
+   "order": 11,
+   "group": "Peripherals",
+   "slug": "timer",
+   "file": "11-timer.html",
+   "title": "تایمر: زنگ ساعت سخت‌افزاری",
+   "exercises": 10,
+   "solutions": 10,
+   "code_panels": 29,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "تایمر چیه؟ PSC، ARR و CubeMX"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "وقفه‌ی Update: چشمک با تایمر"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "پرچم با تایمر"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "چند زمان‌بندی از یه تایمر"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "تأخیر میکروثانیه‌ای: delay_us"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "کرنومتر: این کد چقدر طول می‌کشه؟"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "عوض کردن دوره حین اجرا"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "Start، Stop و وقفه‌ی زودهنگام"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "Input Capture: زمان دقیق یه لبه"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "پروژه‌ی آخر: فرکانس‌سنج"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "One-Pulse: یه بار، بعد خودش می‌ایسته"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "شمارش Down و Center-aligned"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "زمان 32 بیتی: micros"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "دو تایمر پشت سر هم"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "تایمر، ADC رو شروع می‌کنه"
+    },
+    {
+     "id": "sC6",
+     "number": "C6",
+     "title": "الگوی پین با DMA"
+    },
+    {
+     "id": "sC7",
+     "number": "C7",
+     "title": "Output Compare: پین رو خود تایمر عوض کنه"
+    },
+    {
+     "id": "sC8",
+     "number": "C8",
+     "title": "Encoder Mode: روتاری با سخت‌افزار"
+    },
+    {
+     "id": "sC9",
+     "number": "C9",
+     "title": "تایمر بدون HAL"
+    },
+    {
+     "id": "sC10",
+     "number": "C10",
+     "title": "تایمر موقع دیباگ"
+    },
+    {
+     "id": "sC11",
+     "number": "C11",
+     "title": "Input Capture برای سیگنال کند"
+    },
+    {
+     "id": "sC12",
+     "number": "C12",
+     "title": "PWM Input: دوره و duty با هم"
+    },
+    {
+     "id": "sC13",
+     "number": "C13",
+     "title": "سنسور جریان آب"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 12,
+   "group": "Peripherals",
+   "slug": "pwm",
+   "file": "12-pwm.html",
+   "title": "PWM: نصف نور با یه پین دیجیتال",
+   "exercises": 9,
+   "solutions": 9,
+   "code_panels": 21,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "PWM چیه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "اولین PWM: LED نیمه‌روشن"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "عوض کردن duty حین اجرا"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "روشن و خاموش شدن نرم"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "چند کانال روی یه تایمر"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "عوض کردن فرکانس با duty ثابت"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "پهنای ثابت، فرکانس متغیر"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "خاموش کردن امن"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "پروژه‌ی آخر: برد خروجی خودش رو چک می‌کنه"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "سروو"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "موتور DC با درایور H-bridge"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "PWM مکمل و dead-time (TIM1)"
+    },
+    {
+     "id": "sC6",
+     "number": "C6",
+     "title": "Center-aligned"
+    },
+    {
+     "id": "sC7",
+     "number": "C7",
+     "title": "نوار LED (WS2812) با DMA"
+    },
+    {
+     "id": "sC8",
+     "number": "C8",
+     "title": "موج سینوسی بدون DAC"
+    },
+    {
+     "id": "sC9",
+     "number": "C9",
+     "title": "PWM خیلی کند برای بخاری"
+    },
+    {
+     "id": "sC10",
+     "number": "C10",
+     "title": "PWM بدون HAL"
+    },
+    {
+     "id": "sC11",
+     "number": "C11",
+     "title": "Remap: همون کانال، پایه‌ی دیگه"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 13,
+   "group": "Peripherals",
+   "slug": "adc",
+   "file": "13-adc.html",
+   "title": "ADC روی STM32F103",
+   "exercises": 10,
+   "solutions": 10,
+   "code_panels": 31,
+   "sections": [
+    {
+     "id": "s1_1",
+     "number": "۱.۱",
+     "title": "از ولتاژ تا عدد"
+    },
+    {
+     "id": "s1_2",
+     "number": "۱.۲",
+     "title": "یه اندازه‌گیری چطور انجام می‌شه؟"
+    },
+    {
+     "id": "s1_3",
+     "number": "۱.۳",
+     "title": "تبدیل به میلی‌ولت و درصد"
+    },
+    {
+     "id": "s1_4",
+     "number": "۱.۴",
+     "title": "پروژه‌ی پایه: سیم‌کشی و CubeMX"
+    },
+    {
+     "id": "s2_1",
+     "number": "۲.۱",
+     "title": "کدوم روش، کِی؟"
+    },
+    {
+     "id": "s2_2",
+     "number": "۲.۲",
+     "title": "Polling"
+    },
+    {
+     "id": "s2_3",
+     "number": "۲.۳",
+     "title": "Interrupt"
+    },
+    {
+     "id": "s2_4",
+     "number": "۲.۴",
+     "title": "DMA Normal"
+    },
+    {
+     "id": "s2_5",
+     "number": "۲.۵",
+     "title": "DMA Circular"
+    },
+    {
+     "id": "s2_6",
+     "number": "۲.۶",
+     "title": "اگه DMA بایسته"
+    },
+    {
+     "id": "s3_1",
+     "number": "۳.۱",
+     "title": "نویز: چرا عدد می‌لرزه؟"
+    },
+    {
+     "id": "s3_2",
+     "number": "۳.۲",
+     "title": "میانگین"
+    },
+    {
+     "id": "s3_3",
+     "number": "۳.۳",
+     "title": "EMA"
+    },
+    {
+     "id": "s3_4",
+     "number": "۳.۴",
+     "title": "تشخیص تغییر"
+    },
+    {
+     "id": "s3_5",
+     "number": "۳.۵",
+     "title": "هیسترزیس"
+    },
+    {
+     "id": "s3_6",
+     "number": "۳.۶",
+     "title": "ترتیب کنار هم گذاشتن"
+    },
+    {
+     "id": "s4_1",
+     "number": "۴.۱",
+     "title": "چند کانال با Polling"
+    },
+    {
+     "id": "s4_2",
+     "number": "۴.۲",
+     "title": "چند کانال با DMA"
+    },
+    {
+     "id": "s4_3",
+     "number": "۴.۳",
+     "title": "میانگین چند کانال"
+    },
+    {
+     "id": "s4_4",
+     "number": "۴.۴",
+     "title": "دمای داخلی و Vrefint"
+    },
+    {
+     "id": "s4_5",
+     "number": "۴.۵",
+     "title": "ولتاژ بالاتر و مشکل‌های سخت‌افزاری"
+    },
+    {
+     "id": "s4_6",
+     "number": "۴.۶",
+     "title": "Half و Full: هیچ نمونه‌ای گم نشه"
+    },
+    {
+     "id": "s4_7",
+     "number": "۴.۷",
+     "title": "پروژه‌ی آخر: داشبورد روی OLED"
+    },
+    {
+     "id": "s4_8",
+     "number": "۴.۸",
+     "title": "تله‌ها و چک‌لیست"
+    }
+   ]
+  },
+  {
+   "order": 14,
+   "group": "Peripherals",
+   "slug": "adc-codebook",
+   "file": "14-adc-codebook.html",
+   "title": "ADC Codebook",
+   "exercises": 0,
+   "solutions": 0,
+   "code_panels": 11,
+   "sections": [
+    {
+     "id": "s1_1",
+     "number": "۱.۱",
+     "title": "نمونه‌برداری با تایمر"
+    },
+    {
+     "id": "s1_2",
+     "number": "۱.۲",
+     "title": "میانگین متحرک"
+    },
+    {
+     "id": "s1_3",
+     "number": "۱.۳",
+     "title": "کالیبراسیون دونقطه‌ای"
+    },
+    {
+     "id": "s1_4",
+     "number": "۱.۴",
+     "title": "نگهبان داده"
+    },
+    {
+     "id": "s2_1",
+     "number": "۲.۱",
+     "title": "فیلتر میانه"
+    },
+    {
+     "id": "s2_2",
+     "number": "۲.۲",
+     "title": "NTC: سنسور غیرخطی با جدول"
+    },
+    {
+     "id": "s2_3",
+     "number": "۲.۳",
+     "title": "Analog Watchdog"
+    },
+    {
+     "id": "s3_1",
+     "number": "۳.۱",
+     "title": "Injected: یه اندازه‌گیری خارج از نوبت"
+    },
+    {
+     "id": "s3_2",
+     "number": "۳.۲",
+     "title": "Dual Mode: دو کانال دقیقاً هم‌زمان"
+    },
+    {
+     "id": "s4_1",
+     "number": "۴.۱",
+     "title": "قانون‌های ADC روی F103"
+    },
+    {
+     "id": "s4_2",
+     "number": "۴.۲",
+     "title": "تابع‌ها، callbackها و خطاها"
+    },
+    {
+     "id": "s4_3",
+     "number": "۴.۳",
+     "title": "پیام آماده برای agent"
+    }
+   ]
+  },
+  {
+   "order": 15,
+   "group": "Peripherals",
+   "slug": "stepper",
+   "file": "15-stepper.html",
+   "title": "استپر: دقیقاً همون‌قدر که گفتم",
+   "exercises": 16,
+   "solutions": 16,
+   "code_panels": 17,
+   "sections": [
+    {
+     "id": "s0",
+     "number": "۰",
+     "title": "قانون اصلی"
+    },
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "دیتاشیت موتور"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "ولتاژ و جریان منبع"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "انتخاب درایور"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "سیم‌کشی و VREF"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "سه عدد: PSC، ARR، CCR"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "CubeMX"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "نسخه‌ی ساده و کامل"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "نسخه‌ی 1: هر کار یه تابع"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "نسخه‌ی 2: شتاب نرم"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "نکته‌های C توی این کد"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "عیب‌یابی"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "سرعت دقیق‌تر"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "دقیقاً N قدم"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "درایور خودت: stepper.h و stepper.c"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "پروژه‌ی آخر: دقیقاً N قدم با شتاب نرم"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست اولین روشن کردن"
+    }
+   ]
+  },
+  {
+   "order": 16,
+   "group": "Communication",
+   "slug": "uart",
+   "file": "16-uart.html",
+   "title": "UART: حرف زدن با برد",
+   "exercises": 20,
+   "solutions": 20,
+   "code_panels": 33,
+   "sections": [
+    {
+     "id": "sA0",
+     "number": "A0",
+     "title": "سیم‌کشی، CubeMX و یه بایت روی سیم"
+    },
+    {
+     "id": "sA1",
+     "number": "A1",
+     "title": "فرستادن متن ثابت"
+    },
+    {
+     "id": "sA2",
+     "number": "A2",
+     "title": "فرستادن عدد"
+    },
+    {
+     "id": "sA3",
+     "number": "A3",
+     "title": "printf"
+    },
+    {
+     "id": "sA4",
+     "number": "A4",
+     "title": "گرفتن یه حرف"
+    },
+    {
+     "id": "sA5",
+     "number": "A5",
+     "title": "echo: بگیر و پس بفرست"
+    },
+    {
+     "id": "sB0",
+     "number": "B0",
+     "title": "چرا وقفه؟"
+    },
+    {
+     "id": "sB1",
+     "number": "B1",
+     "title": "گرفتن یه حرف با وقفه"
+    },
+    {
+     "id": "sB2",
+     "number": "B2",
+     "title": "echo با وقفه"
+    },
+    {
+     "id": "sB3",
+     "number": "B3",
+     "title": "فرستادن با وقفه"
+    },
+    {
+     "id": "sB4",
+     "number": "B4",
+     "title": "گرفتن رشته و دستورها"
+    },
+    {
+     "id": "sB5",
+     "number": "B5",
+     "title": "خطاها"
+    },
+    {
+     "id": "sB6",
+     "number": "B6",
+     "title": "بافر حلقوی: هیچ حرفی گم نشه"
+    },
+    {
+     "id": "sB7",
+     "number": "B7",
+     "title": "دستور با عدد: RATE 200"
+    },
+    {
+     "id": "sC0",
+     "number": "C0",
+     "title": "چرا DMA؟"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "فرستادن با DMA"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "گرفتن پیام کامل"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "دستورها با DMA"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "خطا توی DMA"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "پروژه: رابط فرمان"
+    },
+    {
+     "id": "sZ1",
+     "number": "الف",
+     "title": "تله‌ها: چی می‌بینی، چرا"
+    },
+    {
+     "id": "sZ2",
+     "number": "ب",
+     "title": "مرجع سریع"
+    }
+   ]
+  },
+  {
+   "order": 17,
+   "group": "Communication",
+   "slug": "uart-codebook",
+   "file": "17-uart-codebook.html",
+   "title": "UART Codebook",
+   "exercises": 9,
+   "solutions": 9,
+   "code_panels": 22,
+   "sections": [
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "بافر حلقوی به‌عنوان ماژول"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "دو UART: پل بین کامپیوتر و ماژول"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "درایور دستورهای AT"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "پروتکل بسته‌ای با checksum"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "خوندن GPS"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "دریافت پیوسته با DMA حلقوی"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "لاگ بدون انتظار"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "RS-485"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "شمردن نوع خطاها"
+    },
+    {
+     "id": "sZ1",
+     "number": "الف",
+     "title": "قانون‌های UART روی F103"
+    },
+    {
+     "id": "sZ2",
+     "number": "ب",
+     "title": "تله‌ها: چی می‌بینی، چرا"
+    }
+   ]
+  },
+  {
+   "order": 18,
+   "group": "Communication",
+   "slug": "i2c",
+   "file": "18-i2c.html",
+   "title": "I2C: دو سیم برای همه",
+   "exercises": 10,
+   "solutions": 10,
+   "code_panels": 27,
+   "sections": [
+    {
+     "id": "sI0",
+     "number": "I0",
+     "title": "قبل از شروع: سیم‌ها، آدرس و CubeMX"
+    },
+    {
+     "id": "sI1",
+     "number": "I1",
+     "title": "اسکن: کی روی باسه؟"
+    },
+    {
+     "id": "sI2",
+     "number": "I2",
+     "title": "دستور به OLED، بدون کتابخونه"
+    },
+    {
+     "id": "sI3",
+     "number": "I3",
+     "title": "دستور با پارامتر: روشنایی"
+    },
+    {
+     "id": "sI4",
+     "number": "I4",
+     "title": "خوندن یه رجیستر"
+    },
+    {
+     "id": "sI5",
+     "number": "I5",
+     "title": "عوض کردن یه بیت"
+    },
+    {
+     "id": "sI6",
+     "number": "I6",
+     "title": "چند بایت پشت سر هم: شتاب سه محور"
+    },
+    {
+     "id": "sI7",
+     "number": "I7",
+     "title": "درایور کوچیک"
+    },
+    {
+     "id": "sI8",
+     "number": "I8",
+     "title": "خطا و باس گیرکرده"
+    },
+    {
+     "id": "sI9",
+     "number": "I9",
+     "title": "درایور توی فایل خودش"
+    },
+    {
+     "id": "sI10",
+     "number": "I10",
+     "title": "پروژه‌ی آخر: تراز دیجیتال"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "EEPROM: یادش بمونه"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "صفحه‌ی OLED با DMA"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "دستگاه بدون رجیستر"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "دو دستگاه با یه آدرس"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "I2C، SPI یا UART؟"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 19,
+   "group": "Communication",
+   "slug": "spi",
+   "file": "19-spi.html",
+   "title": "SPI: سریع و همزمان",
+   "exercises": 10,
+   "solutions": 10,
+   "code_panels": 25,
+   "sections": [
+    {
+     "id": "sS0",
+     "number": "S0",
+     "title": "قبل از شروع: سیم‌ها، CubeMX و تست با یه سیم"
+    },
+    {
+     "id": "sS1",
+     "number": "S1",
+     "title": "خوندن شناسه: اولین تست با ماژول"
+    },
+    {
+     "id": "sS2",
+     "number": "S2",
+     "title": "نوشتن رجیستر، با تأیید"
+    },
+    {
+     "id": "sS3",
+     "number": "S3",
+     "title": "درایور کوچیک: دو تابع"
+    },
+    {
+     "id": "sS4",
+     "number": "S4",
+     "title": "عوض کردن چند بیت"
+    },
+    {
+     "id": "sS5",
+     "number": "S5",
+     "title": "چند بایت پشت سر هم، و Mode"
+    },
+    {
+     "id": "sS6",
+     "number": "S6",
+     "title": "DMA: وقتی داده زیاده"
+    },
+    {
+     "id": "sS7",
+     "number": "S7",
+     "title": "دو دستگاه روی یه SPI"
+    },
+    {
+     "id": "sS8",
+     "number": "S8",
+     "title": "درایور توی فایل خودش"
+    },
+    {
+     "id": "sS9",
+     "number": "S9",
+     "title": "پروژه‌ی آخر: نگهبان ماژول"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "حافظه‌ی فلش: یادش بمونه"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "نمایشگر SPI با DMA"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "دو Mode روی یه باس"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "سرعت: کدوم Prescaler؟"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "SPI، I2C یا UART؟"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 20,
+   "group": "Communication",
+   "slug": "can",
+   "file": "20-can.html",
+   "title": "CAN: گفتگوی بردها",
+   "exercises": 9,
+   "solutions": 9,
+   "code_panels": 24,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "CAN چیه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "حالت‌ها، سرعت و CubeMX"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "اولین پیام: Loopback با polling"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "دریافت با وقفه"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "چند پیام، دیکشنری و چک DLC"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "فیلتر سخت‌گیر"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "دو نود واقعی"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "خطاها و Bus-Off"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "کپی یا خودت؟"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "چند مقدار توی یه فریم"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "نود مرده"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "پروژه‌ی آخر: دماسنج از راه دور"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "چند ID دقیق: حالت List"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "CAN با FreeRTOS"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "اسم‌هایی که توی شرکت می‌شنوی"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "تابع‌های آماده برای بایت‌ها"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "Extended ID"
+    },
+    {
+     "id": "sC6",
+     "number": "C6",
+     "title": "خبر گرفتن از پایان ارسال"
+    },
+    {
+     "id": "sC7",
+     "number": "C7",
+     "title": "ابزارها"
+    },
+    {
+     "id": "sC8",
+     "number": "C8",
+     "title": "صف پیام‌ها بدون RTOS"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "کد کامل: دو نود با خطاها"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 21,
+   "group": "System",
+   "slug": "freertos",
+   "file": "21-freertos.html",
+   "title": "FreeRTOS: چند کار با هم",
+   "exercises": 10,
+   "solutions": 10,
+   "code_panels": 24,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "چرا RTOS؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "راه‌اندازی توی CubeMX"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "اولین task و osDelay"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "دو task، دو ریتم"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "Queue: فرستادن داده"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "از وقفه به task"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "Mutex: یه UART، چند task"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "Semaphore: فقط خبر"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "کدوم ابزار؟"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "Stack و Heap"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "زمان دقیق: osDelayUntil"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "struct توی صف: چند خبر، یه گیرنده"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "پروژه‌ی آخر: مانیتور دما با آلارم"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "stack overflow رو پیدا کن"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "Priority inversion"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "واکنش سریع‌تر"
+    },
+    {
+     "id": "sC4",
+     "number": "C4",
+     "title": "خبر فقط یه بار"
+    },
+    {
+     "id": "sC5",
+     "number": "C5",
+     "title": "همه‌ی اولویت‌ها"
+    },
+    {
+     "id": "sC6",
+     "number": "C6",
+     "title": "اسم‌های اصلی FreeRTOS"
+    },
+    {
+     "id": "sC7",
+     "number": "C7",
+     "title": "چیزهای دیگه"
+    },
+    {
+     "id": "sA1",
+     "number": "الف",
+     "title": "کد کامل: Mini Monitor"
+    },
+    {
+     "id": "sA2",
+     "number": "ب",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "ج",
+     "title": "عیب‌یابی"
+    }
+   ]
+  },
+  {
+   "order": 22,
+   "group": "System",
+   "slug": "watchdog-reset",
+   "file": "22-watchdog-reset.html",
+   "title": "Watchdog و علت Reset",
+   "exercises": 3,
+   "solutions": 3,
+   "code_panels": 10,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "watchdog چیه و چه مسئله‌ای رو حل می‌کنه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "IWDG و WWDG"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "CubeMX و حساب کردن timeout"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "کد: فقط سه تیکه"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "refresh کجا؟"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "پرچم‌های reset"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "ماژول reset_reason"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "const char * در برابر آرایه و strcpy"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "تله‌ها و چک‌لیست"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "تست روی برد"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "تمرین‌ها"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "WWDG (اهمیت کمتر برای جونیور)"
+    }
+   ]
+  },
+  {
+   "order": 23,
+   "group": "System",
+   "slug": "low-power",
+   "file": "23-low-power.html",
+   "title": "Low Power: حالت‌های کم‌مصرف",
+   "exercises": 6,
+   "solutions": 6,
+   "code_panels": 14,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "چه مسئله‌ای رو حل می‌کنه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "حالت Sleep"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "حالت Stop"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "حالت Standby"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "جدول مقایسه و قانون انتخاب"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "Low Power و watchdog"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "RTC در حد لازم"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "چی می‌تونه بیدار کنه؟"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "تست‌های عملی"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "تنظیمات CubeMX مرتبط"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "چک‌لیست قبل از خوابیدن"
+    }
+   ]
+  }
+ ],
+ "cheatsheets": [
+  {
+   "slug": "exti",
+   "file": "cheat-exti.html",
+   "title": "EXTI CheatSheet"
+  },
+  {
+   "slug": "timer",
+   "file": "cheat-timer.html",
+   "title": "Timer CheatSheet"
+  },
+  {
+   "slug": "pwm",
+   "file": "cheat-pwm.html",
+   "title": "PWM CheatSheet"
+  },
+  {
+   "slug": "adc",
+   "file": "cheat-adc.html",
+   "title": "ADC CheatSheet"
+  },
+  {
+   "slug": "uart",
+   "file": "cheat-uart.html",
+   "title": "UART CheatSheet"
+  },
+  {
+   "slug": "i2c",
+   "file": "cheat-i2c.html",
+   "title": "I2C CheatSheet"
+  },
+  {
+   "slug": "spi",
+   "file": "cheat-spi.html",
+   "title": "SPI CheatSheet"
+  },
+  {
+   "slug": "can",
+   "file": "cheat-can.html",
+   "title": "CAN CheatSheet"
+  },
+  {
+   "slug": "freertos",
+   "file": "cheat-freertos.html",
+   "title": "FreeRTOS CheatSheet"
+  }
+ ],
+ "totals": {
+  "books": 23,
+  "sections": 392,
+  "exercises": 267,
+  "solutions": 255,
+  "code_panels": 566,
+  "cheatsheets": 9
+ }
+}

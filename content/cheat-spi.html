@@ -1,0 +1,123 @@
+<!doctype html><html lang=fa dir=rtl><head><meta charset=utf-8><title>SPI CheatSheet</title><style>@font-face{font-family:V;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}@font-face{font-family:V;src:url(fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212,U+00D7}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}.b td:nth-child(3){white-space:nowrap}</style></head><body>
+<div class=pg><h1>SPI CheatSheet <small>۱. تابع‌های آماده. مثال: RC522 و ADXL345 روی SPI1</small></h1><div class=g><div class=col><div class=hd><b>اول این‌ها</b><span>سیم، شناسه، تأیید</span></div><div class=bar dir=ltr>BEGIN 2: wire PA7 - PA6, no module</div><div class=c><pre><i class=t>uint8_t</i> tx = 0xA5, rx = 0;
+<b class=f>HAL_SPI_TransmitReceive</b>(&amp;hspi1,
+                &amp;tx, &amp;rx, 1, 100);
+<b class=f>printf</b>(rx == tx ? <i class=s>&quot;SPI1 works\r\n&quot;</i>
+                : <i class=s>&quot;check wire\r\n&quot;</i>);</pre></div><div class=bar dir=ltr>BEGIN 2: is the module there?</div><div class=c><pre><b class=f>HAL_GPIO_WritePin</b>(RST_GPIO_Port,
+                RST_Pin, GPIO_PIN_SET);
+<b class=f>HAL_Delay</b>(50);
+<i class=t>uint8_t</i> id = <b class=f>reg_read</b>(0x37);
+<b class=k>if</b> (id == 0x00 || id == 0xFF)
+  <b class=f>printf</b>(<i class=s>&quot;nobody answers\r\n&quot;</i>);
+<b class=k>else</b>
+  <b class=f>printf</b>(<i class=s>&quot;id 0x%02X\r\n&quot;</i>, id);</pre></div><div class=bar dir=ltr>BEGIN 2: write, then check</div><div class=c><pre><b class=f>reg_write</b>(0x2D, 0x1E);
+<b class=k>if</b> (<b class=f>reg_read</b>(0x2D) != 0x1E)
+{
+  <b class=f>printf</b>(<i class=s>&quot;not written\r\n&quot;</i>);
+}
+<b class=f>change_bits</b>(0x14, 0x03, 0x03);</pre></div></div><div class=col><div class=hd><b>سه تابع</b><span>RC522، هر Mode 0</span></div><div class=bar dir=ltr>BEGIN 4: write</div><div class=c><pre><b class=k>void</b> <b class=f>reg_write</b>(<i class=t>uint8_t</i> reg, <i class=t>uint8_t</i> v)
+{                  <i class=c>// RC522 rule</i>
+  <i class=t>uint8_t</i> tx[2] = { reg &lt;&lt; 1, v };
+
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_RESET);
+  <b class=f>HAL_SPI_Transmit</b>(&amp;hspi1, tx, 2, 100);
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_SET);
+}</pre></div><div class=bar dir=ltr>BEGIN 4: read</div><div class=c><pre><i class=t>uint8_t</i> <b class=f>reg_read</b>(<i class=t>uint8_t</i> reg)
+{
+  <i class=t>uint8_t</i> tx[2] = { (reg &lt;&lt; 1) | 0x80 };
+  <i class=t>uint8_t</i> rx[2] = { 0 };
+
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_RESET);
+  <b class=f>HAL_SPI_TransmitReceive</b>(&amp;hspi1,
+              tx, rx, 2, 100);
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_SET);
+  <b class=k>return</b> rx[1];      <i class=c>// not rx[0]</i>
+}</pre></div><div class=bar dir=ltr>BEGIN 4: change some bits</div><div class=c><pre><b class=k>void</b> <b class=f>change_bits</b>(<i class=t>uint8_t</i> reg,
+         <i class=t>uint8_t</i> mask, <i class=t>uint8_t</i> value)
+{
+  <i class=t>uint8_t</i> v = <b class=f>reg_read</b>(reg);
+  v = (v &amp; ~mask) | (value &amp; mask);
+  <b class=f>reg_write</b>(reg, v);
+}</pre></div></div><div class=col><div class=hd><b>چند بایت</b><span>یه CS، شش بایت</span></div><div class=bar dir=ltr>ADXL345, Mode 3 (BEGIN 4)</div><div class=c><pre><b class=k>void</b> <b class=f>acc_read</b>(<i class=t>uint8_t</i> reg,
+              <i class=t>uint8_t</i> *d, <i class=t>uint8_t</i> n)
+{
+  <i class=t>uint8_t</i> a = reg | 0x80 | 0x40;
+
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_RESET);
+  <b class=f>HAL_SPI_Transmit</b>(&amp;hspi1, &amp;a, 1, 100);
+  <b class=f>HAL_SPI_Receive</b>(&amp;hspi1, d, n, 100);
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_SET);
+}</pre></div><div class=bar dir=ltr>BEGIN 2: start it</div><div class=c><pre><i class=t>uint8_t</i> on[2] = { 0x2D, 0x08 };
+<b class=f>__HAL_SPI_ENABLE</b>(&amp;hspi1); <i class=c>// SCK idle</i>
+<b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+            CS_Pin, GPIO_PIN_RESET);
+<b class=f>HAL_SPI_Transmit</b>(&amp;hspi1, on, 2, 100);
+<b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+            CS_Pin, GPIO_PIN_SET);</pre></div><div class=bar dir=ltr>BEGIN 3 (loop)</div><div class=c><pre><b class=k>if</b> (<b class=f>HAL_GetTick</b>() - last_time &gt;= 200)
+{
+  last_time = <b class=f>HAL_GetTick</b>();
+  <i class=t>uint8_t</i> b[6] = { 0 };
+  <b class=f>acc_read</b>(0x32, b, 6);
+
+  <i class=t>int16_t</i> x =        <i class=c>// low first</i>
+    (<i class=t>int16_t</i>)((b[1] &lt;&lt; 8) | b[0]);
+  <b class=f>printf</b>(<i class=s>&quot;X %d\r\n&quot;</i>, x);
+}</pre></div></div><div class=col><div class=hd><b>DMA</b><span>داده‌ی زیاد</span></div><div class=bar dir=ltr>PV</div><div class=c><pre><i class=t>uint8_t</i> tx[1024];     <i class=c>// global</i>
+<i class=t>uint8_t</i> rx[1024];
+<b class=k>volatile</b> <i class=t>uint8_t</i> spi_busy = 0;
+<b class=k>volatile</b> <i class=t>uint8_t</i> spi_done = 0;</pre></div><div class=bar dir=ltr>BEGIN 3: start</div><div class=c><pre><b class=k>if</b> (!spi_busy)
+{
+  spi_busy = 1;
+  <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_RESET);
+  <b class=k>if</b> (<b class=f>HAL_SPI_TransmitReceive_DMA</b>(
+      &amp;hspi1, tx, rx, 1024) != HAL_OK)
+  {
+    <b class=f>HAL_SPI_DMAStop</b>(&amp;hspi1);
+    <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_SET);
+    spi_busy = 0;
+  }
+}
+<b class=k>if</b> (spi_done)
+{
+  spi_done = 0;       <i class=c>// use rx here</i>
+}</pre></div><div class=bar dir=ltr>BEGIN 4: the end</div><div class=c><pre><b class=k>void</b> <b class=f>HAL_SPI_TxRxCpltCallback</b>(
+              SPI_HandleTypeDef *hspi)
+{
+  <b class=k>if</b> (hspi-&gt;Instance == SPI1)
+  {
+    <b class=f>HAL_GPIO_WritePin</b>(CS_GPIO_Port,
+              CS_Pin, GPIO_PIN_SET);
+    spi_done = 1;
+    spi_busy = 0;
+  }
+}
+<i class=c>// also: HAL_SPI_ErrorCallback</i></pre></div></div></div></div>
+<div class=pg><h1>SPI CheatSheet <small>۲. Mode، قاعده‌ها، خطاها و چک‌لیست</small></h1><div class=f2><div><div class=wave dir=ltr><div class=mc>read 0x37: answer in byte 1</div><svg viewBox="0 0 570 160"><text x="0" y="35" class="wl" fill="#33415a">CS</text><text x="0" y="65" class="wl" fill="#b86e00">SCK</text><text x="0" y="101" class="wl" fill="#2456a6">MOSI</text><text x="0" y="137" class="wl" fill="#2f7d4f">MISO</text><path d="M52 22H62.0V39H544.7V22H566" fill="none" stroke="#33415a" stroke-width="1.8"/><line x1="93.1" y1="52" x2="93.1" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="121.3" y1="52" x2="121.3" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="149.5" y1="52" x2="149.5" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="177.7" y1="52" x2="177.7" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="206.0" y1="52" x2="206.0" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="234.2" y1="52" x2="234.2" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="262.4" y1="52" x2="262.4" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="290.7" y1="52" x2="290.7" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="318.9" y1="52" x2="318.9" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="347.1" y1="52" x2="347.1" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="375.3" y1="52" x2="375.3" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="403.6" y1="52" x2="403.6" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="431.8" y1="52" x2="431.8" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="460.0" y1="52" x2="460.0" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="488.3" y1="52" x2="488.3" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><line x1="516.5" y1="52" x2="516.5" y2="141" stroke="#d6dce6" stroke-width=".7" stroke-dasharray="2 2"/><path d="M52 69H93.1V52H107.2V69H121.3V52H135.4V69H149.5V52H163.6V69H177.7V52H191.9V69H206.0V52H220.1V69H234.2V52H248.3V69H262.4V52H276.5V69H290.7V52H304.8V69H318.9V52H333.0V69H347.1V52H361.2V69H375.3V52H389.5V69H403.6V52H417.7V69H431.8V52H445.9V69H460.0V52H474.1V69H488.3V52H502.4V69H516.5V52H530.6V69H566" fill="none" stroke="#b86e00" stroke-width="1.5"/><text x="93.1" y="115" class="wt" text-anchor="middle">1</text><text x="121.3" y="115" class="wt" text-anchor="middle">1</text><text x="149.5" y="115" class="wt" text-anchor="middle">1</text><text x="177.7" y="115" class="wt" text-anchor="middle">0</text><text x="206.0" y="115" class="wt" text-anchor="middle">1</text><text x="234.2" y="115" class="wt" text-anchor="middle">1</text><text x="262.4" y="115" class="wt" text-anchor="middle">1</text><text x="290.7" y="115" class="wt" text-anchor="middle">0</text><text x="318.9" y="115" class="wt" text-anchor="middle">0</text><text x="347.1" y="115" class="wt" text-anchor="middle">0</text><text x="375.3" y="115" class="wt" text-anchor="middle">0</text><text x="403.6" y="115" class="wt" text-anchor="middle">0</text><text x="431.8" y="115" class="wt" text-anchor="middle">0</text><text x="460.0" y="115" class="wt" text-anchor="middle">0</text><text x="488.3" y="115" class="wt" text-anchor="middle">0</text><text x="516.5" y="115" class="wt" text-anchor="middle">0</text><path d="M78.9 88H107.2H135.4H163.6V105H191.9V88H220.1H248.3H276.5V105H304.8H333.0H361.2H389.5H417.7H445.9H474.1H502.4H530.6" fill="none" stroke="#2456a6" stroke-width="1.8"/><text x="93.1" y="151" class="wt" text-anchor="middle">0</text><text x="121.3" y="151" class="wt" text-anchor="middle">0</text><text x="149.5" y="151" class="wt" text-anchor="middle">0</text><text x="177.7" y="151" class="wt" text-anchor="middle">0</text><text x="206.0" y="151" class="wt" text-anchor="middle">0</text><text x="234.2" y="151" class="wt" text-anchor="middle">0</text><text x="262.4" y="151" class="wt" text-anchor="middle">0</text><text x="290.7" y="151" class="wt" text-anchor="middle">0</text><text x="318.9" y="151" class="wt" text-anchor="middle">1</text><text x="347.1" y="151" class="wt" text-anchor="middle">0</text><text x="375.3" y="151" class="wt" text-anchor="middle">0</text><text x="403.6" y="151" class="wt" text-anchor="middle">1</text><text x="431.8" y="151" class="wt" text-anchor="middle">0</text><text x="460.0" y="151" class="wt" text-anchor="middle">0</text><text x="488.3" y="151" class="wt" text-anchor="middle">1</text><text x="516.5" y="151" class="wt" text-anchor="middle">0</text><path d="M78.9 141H107.2H135.4H163.6H191.9H220.1H248.3H276.5H304.8V124H333.0V141H361.2H389.5V124H417.7V141H445.9H474.1V124H502.4V141H530.6" fill="none" stroke="#2f7d4f" stroke-width="1.8"/><line x1="78.9" y1="12" x2="78.9" y2="158" stroke="#9aa6b8" stroke-width=".8"/><text x="191.9" y="12" class="wv" text-anchor="middle">0xEE = read 0x37</text><line x1="304.8" y1="12" x2="304.8" y2="158" stroke="#9aa6b8" stroke-width=".8"/><text x="417.7" y="12" class="wv" text-anchor="middle">dummy</text></svg></div></div><div><div class=wave dir=ltr><div class=mc>SCK in the four modes. dot = the moment the bit is read</div><svg viewBox="0 0 570 176"><text x="0" y="17" class="wl" fill="#2456a6">data</text><rect x="180.0" y="4" width="87.5" height="18" fill="#cfe0f5" stroke="#33415a" stroke-width=".8"/><text x="223.8" y="17" class="wv" text-anchor="middle">1</text><line x1="223.8" y1="22" x2="223.8" y2="172" stroke="#c9d1dd" stroke-width=".8" stroke-dasharray="3 2"/><rect x="267.5" y="4" width="87.5" height="18" fill="#cfe0f5" stroke="#33415a" stroke-width=".8"/><text x="311.2" y="17" class="wv" text-anchor="middle">0</text><line x1="311.2" y1="22" x2="311.2" y2="172" stroke="#c9d1dd" stroke-width=".8" stroke-dasharray="3 2"/><rect x="355.0" y="4" width="87.5" height="18" fill="#cfe0f5" stroke="#33415a" stroke-width=".8"/><text x="398.8" y="17" class="wv" text-anchor="middle">1</text><line x1="398.8" y1="22" x2="398.8" y2="172" stroke="#c9d1dd" stroke-width=".8" stroke-dasharray="3 2"/><rect x="442.5" y="4" width="87.5" height="18" fill="#cfe0f5" stroke="#33415a" stroke-width=".8"/><text x="486.2" y="17" class="wv" text-anchor="middle">1</text><line x1="486.2" y1="22" x2="486.2" y2="172" stroke="#c9d1dd" stroke-width=".8" stroke-dasharray="3 2"/><circle cx="223.8" cy="45" r="3.4" fill="#7F0055"/><circle cx="311.2" cy="45" r="3.4" fill="#7F0055"/><circle cx="398.8" cy="45" r="3.4" fill="#7F0055"/><circle cx="486.2" cy="45" r="3.4" fill="#7F0055"/><path d="M150 54H180V54H223.8V36H267.5V54H311.2V36H355.0V54H398.8V36H442.5V54H486.2V36H530.0V54H564" fill="none" stroke="#b86e00" stroke-width="1.7"/><text x="0" y="44" class="wl">Mode 0</text><text x="0" y="55" class="wt">CPOL Low,  1 Edge</text><circle cx="223.8" cy="80" r="3.4" fill="#7F0055"/><circle cx="311.2" cy="80" r="3.4" fill="#7F0055"/><circle cx="398.8" cy="80" r="3.4" fill="#7F0055"/><circle cx="486.2" cy="80" r="3.4" fill="#7F0055"/><path d="M150 89H180V71H223.8V89H267.5V71H311.2V89H355.0V71H398.8V89H442.5V71H486.2V89H530.0V89H564" fill="none" stroke="#b86e00" stroke-width="1.7"/><text x="0" y="79" class="wl">Mode 1</text><text x="0" y="90" class="wt">CPOL Low,  2 Edge</text><circle cx="223.8" cy="115" r="3.4" fill="#7F0055"/><circle cx="311.2" cy="115" r="3.4" fill="#7F0055"/><circle cx="398.8" cy="115" r="3.4" fill="#7F0055"/><circle cx="486.2" cy="115" r="3.4" fill="#7F0055"/><path d="M150 106H180V106H223.8V124H267.5V106H311.2V124H355.0V106H398.8V124H442.5V106H486.2V124H530.0V106H564" fill="none" stroke="#b86e00" stroke-width="1.7"/><text x="0" y="114" class="wl">Mode 2</text><text x="0" y="125" class="wt">CPOL High, 1 Edge</text><circle cx="223.8" cy="150" r="3.4" fill="#7F0055"/><circle cx="311.2" cy="150" r="3.4" fill="#7F0055"/><circle cx="398.8" cy="150" r="3.4" fill="#7F0055"/><circle cx="486.2" cy="150" r="3.4" fill="#7F0055"/><path d="M150 141H180V159H223.8V141H267.5V159H311.2V141H355.0V159H398.8V141H442.5V159H486.2V141H530.0V141H564" fill="none" stroke="#b86e00" stroke-width="1.7"/><text x="0" y="149" class="wl">Mode 3</text><text x="0" y="160" class="wt">CPOL High, 2 Edge</text></svg></div></div></div><div class="b big"><div><h3>CubeMX</h3><pre>SPI1   PA5 SCK  PA6 MISO  PA7 MOSI
+Mode   Full-Duplex Master
+NSS    Disable
+Data   8 Bits, MSB First
+Presc. 16 = 4.5 <b class=f>MHz</b> (SPI2: 2.25)
+CS     GPIO_Output, level High</pre><h3 class=h2>قاعده‌ی چیپ‌ها</h3><table class=""><tr><td>RC522</td><td><code dir=ltr>(reg &lt;&lt; 1) | 0x80</code></td><td>Mode 0</td></tr><tr><td>ADXL345</td><td><code dir=ltr>reg | 0xC0</code></td><td>Mode 3</td></tr><tr><td>W25Q32</td><td><code dir=ltr>0x9F</code> شناسه</td><td>Mode 0</td></tr></table><h3 class=h2>DMA</h3><pre>SPI1_RX  DMA1 Channel 2
+SPI1_TX  DMA1 Channel 3
+NVIC     SPI1 tick: errors</pre></div><div><h3>کدوم تابع؟</h3><table class="tr"><tr><td>خوندن رجیستر</td><td><code dir=ltr>TransmitReceive</code></td></tr><tr><td>نوشتن رجیستر</td><td><code dir=ltr>Transmit</code></td></tr><tr><td>چند بایت</td><td><code dir=ltr>Transmit</code> بعد <code dir=ltr>Receive</code></td></tr><tr><td>نمایشگر با DMA</td><td><code dir=ltr>Transmit_DMA</code></td></tr><tr><td>پایانش</td><td><code dir=ltr>TxCpltCallback</code></td></tr><tr><td>رفت و برگشت با DMA</td><td><code dir=ltr>TransmitReceive_DMA</code></td></tr><tr><td>پایانش</td><td><code dir=ltr>TxRxCpltCallback</code></td></tr></table><h3 class=h2>بایت‌ها</h3><pre>(<i class=t>int16_t</i>)((b[1] &lt;&lt; 8) | b[0])  <i class=c>// low first</i>
+(<i class=t>int16_t</i>)((b[0] &lt;&lt; 8) | b[1])  <i class=c>// high first</i></pre></div><div><h3>چی می‌بینی؟</h3><table class="tr"><tr><td><code dir=ltr>0x00</code> یا <code dir=ltr>0xFF</code></td><td>کسی نیست: MISO، CS، RST، برق</td></tr><tr><td><code dir=ltr>HAL_OK</code> ولی خالی</td><td>SPI تأیید نداره، شناسه بخون</td></tr><tr><td>یه بیت جابه‌جا</td><td>Mode</td></tr><tr><td>گاهی آشغال</td><td>سرعت زیاد</td></tr><tr><td>همه یکسان</td><td>بیت <code dir=ltr>0x40</code></td></tr><tr><td>نوشتن بی‌اثر</td><td>بیت 7، یا ماژول ریست شده</td></tr><tr><td>با دومی خراب شد</td><td>دو CS با هم پایین</td></tr><tr><td>DMA یه بار کار کرد</td><td><code dir=ltr>spi_busy</code>، <code dir=ltr>DMAStop</code></td></tr></table></div><div><h3>قانون‌ها</h3><ol><li>CS پایین، تبادل، CS بالا</li><li>جواب از <code dir=ltr>rx[1]</code></li><li>برای گرفتن هم باید بفرستی</li><li>بخون، عوض کن، بنویس</li><li>DMA: CS توی callback</li><li>DMA: بافر سراسری</li></ol><h3 class=h2>قبل از Run</h3><ul><li>سیم‌ها صاف، نه ضربدری</li><li>GND مشترک، 3.3 ولت</li><li>همه‌ی CSها اول High</li><li>Mode و سرعت از دیتاشیت</li><li>بعد از قطع برق دوباره init</li></ul></div></div></div></body></html>

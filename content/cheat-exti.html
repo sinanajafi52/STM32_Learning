@@ -1,0 +1,88 @@
+<!doctype html><html lang=fa dir=rtl><head><meta charset=utf-8><title>EXTI CheatSheet</title><style>@font-face{font-family:V;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}@font-face{font-family:V;src:url(fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212,U+00D7}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.8fr 1.15fr 1.05fr .95fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}</style></head><body>
+<div class=pg><h1>EXTI CheatSheet <small>۱. چهار الگو: ISR خبر می‌ده، main کار می‌کنه. BEGIN 2 خالیه</small></h1><div class=g><div class=hd><b>دکمه</b><span>یه فشار، یه بار</span></div><div class=hd><b>STOP</b><span>فوری، وسط همه‌چیز</span></div><div class=hd><b>شمارش پالس</b><span>هیچی گم نشه</span></div><div class=hd><b>هر دو لبه</b><span>تا وقتی پایینه</span></div><div class=bar dir=ltr>CubeMX</div><div class="c cube"><table dir=ltr><tr><td>Edge</td><td class=on>Falling</td></tr><tr><td>Pull</td><td class=on>Pull-up</td></tr><tr><td>NVIC</td><td class=on>tick</td></tr></table></div><div class="c cube"><table dir=ltr><tr><td>Edge</td><td class=on>Falling</td></tr><tr><td>Pull</td><td class=on>Pull-up</td></tr><tr><td>NVIC</td><td class=on>tick, Priority 0</td></tr></table></div><div class="c cube"><table dir=ltr><tr><td>Edge</td><td class=on>Falling</td></tr><tr><td>Pull</td><td class=on>as the sensor needs</td></tr><tr><td>NVIC</td><td class=on>tick</td></tr></table></div><div class="c cube"><table dir=ltr><tr><td>Edge</td><td class=on>Rising/Falling</td></tr><tr><td>Pull</td><td class=on>Pull-up</td></tr><tr><td>NVIC</td><td class=on>tick</td></tr></table></div><div class=bar dir=ltr>USER CODE BEGIN PV</div><div class=c><pre><b class=k>volatile</b> <i class=t>uint8_t</i>  btn_edge = 0;
+<b class=k>volatile</b> <i class=t>uint32_t</i> btn_time = 0;</pre></div><div class=c><pre><b class=k>volatile</b> <i class=t>uint8_t</i> stopped = 0;</pre></div><div class=c><pre><b class=k>volatile</b> <i class=t>uint32_t</i> pulses = 0;
+<i class=t>uint32_t</i> last = 0;</pre></div><div class=c><p class=no>لازم نیست</p></div><div class=bar dir=ltr>USER CODE BEGIN 3   (main loop)</div><div class=c><pre><i class=t>uint32_t</i> t = btn_time;
+<b class=k>if</b> (btn_edge &amp;&amp;
+    <b class=f>HAL_GetTick</b>() - t &gt;= 20)
+{
+  btn_edge = 0;
+  <b class=k>if</b> (<b class=f>HAL_GPIO_ReadPin</b>(BTN_GPIO_Port,
+        BTN_Pin) == GPIO_PIN_RESET)
+  {
+    <i class=c>// one real press: work here</i>
+  }
+}</pre></div><div class=c><pre><b class=k>if</b> (stopped)
+{
+  stopped = 0;
+  <b class=f>printf</b>(<i class=s>&quot;STOP\r\n&quot;</i>);
+}</pre></div><div class=c><pre><b class=k>if</b> (<b class=f>HAL_GetTick</b>() - last &gt;= 1000)
+{
+  last = <b class=f>HAL_GetTick</b>();
+
+  <b class=f>__disable_irq</b>();
+  <i class=t>uint32_t</i> n = pulses;
+  pulses = 0;
+  <b class=f>__enable_irq</b>();
+
+  <b class=f>printf</b>(<i class=s>&quot;%lu\r\n&quot;</i>, n);
+}</pre></div><div class=c><p class=no>لازم نیست</p></div><div class=bar dir=ltr>USER CODE BEGIN 4   (callback)</div><div class=c><pre><b class=k>void</b> <b class=f>HAL_GPIO_EXTI_Callback</b>(
+        <i class=t>uint16_t</i> GPIO_Pin)
+{
+  <b class=k>if</b> (GPIO_Pin == BTN_Pin)
+  {
+    btn_edge = 1;
+    btn_time = <b class=f>HAL_GetTick</b>();
+  }
+}</pre></div><div class=c><pre><b class=k>void</b> <b class=f>HAL_GPIO_EXTI_Callback</b>(
+        <i class=t>uint16_t</i> GPIO_Pin)
+{
+  <b class=k>if</b> (GPIO_Pin == STOP_Pin)
+  {
+    <b class=f>HAL_GPIO_WritePin</b>(RELAY_GPIO_Port,
+        RELAY_Pin, GPIO_PIN_RESET);
+    stopped = 1;
+  }
+}</pre></div><div class=c><pre><b class=k>void</b> <b class=f>HAL_GPIO_EXTI_Callback</b>(
+        <i class=t>uint16_t</i> GPIO_Pin)
+{
+  <b class=k>if</b> (GPIO_Pin == PULSE_Pin)
+  {
+    pulses++;
+  }
+}</pre></div><div class=c><pre><b class=k>void</b> <b class=f>HAL_GPIO_EXTI_Callback</b>(
+        <i class=t>uint16_t</i> GPIO_Pin)
+{
+  <b class=k>if</b> (GPIO_Pin == BTN_Pin)
+  {
+    <b class=k>if</b> (<b class=f>HAL_GPIO_ReadPin</b>(BTN_GPIO_Port,
+          BTN_Pin) == GPIO_PIN_RESET)
+    {
+      <i class=c>// pressed</i>
+    }
+    <b class=k>else</b>
+    {
+      <i class=c>// released</i>
+    }
+  }
+}</pre></div><div class=nt>بعد از 20 میلی‌ثانیه آرامش، پین رو <strong>دوباره</strong> بخون</div><div class=nt>روی خط 0 تا 4. بدون debounce، چون تکرارش ضرر نداره</div><div class=nt>«بخون و صفر کن» توی critical section. چاپ بیرونش</div><div class=nt>0 یعنی پایینه، 1 یعنی ول شده</div></div></div>
+<div class=pg><h1>EXTI CheatSheet <small>۲. انتخاب، پین‌ها، قانون‌ها و چک‌لیست</small></h1><div class=f2><div><div class=wave dir=ltr><div class=mc>one press, bounce at both ends: only the second way counts 1</div><svg viewBox="0 0 570 128"><line x1="118.0" y1="4" x2="118.0" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="118.0" y="121" class="wt" text-anchor="middle">0</text><line x1="166.2" y1="4" x2="166.2" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="166.2" y="121" class="wt" text-anchor="middle">50</text><line x1="214.4" y1="4" x2="214.4" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="214.4" y="121" class="wt" text-anchor="middle">100</text><line x1="262.7" y1="4" x2="262.7" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="262.7" y="121" class="wt" text-anchor="middle">150</text><line x1="310.9" y1="4" x2="310.9" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="310.9" y="121" class="wt" text-anchor="middle">200</text><line x1="359.1" y1="4" x2="359.1" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="359.1" y="121" class="wt" text-anchor="middle">250</text><line x1="407.3" y1="4" x2="407.3" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="407.3" y="121" class="wt" text-anchor="middle">300</text><line x1="455.6" y1="4" x2="455.6" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="455.6" y="121" class="wt" text-anchor="middle">350</text><line x1="503.8" y1="4" x2="503.8" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="503.8" y="121" class="wt" text-anchor="middle">400</text><line x1="552.0" y1="4" x2="552.0" y2="108" stroke="#d6dce6" stroke-width=".7"/><text x="552.0" y="121" class="wt" text-anchor="middle">450</text><text x="0" y="24" class="wl">BTN</text><rect x="214.4" y="11" width="1.0" height="18" fill="#2456a6" opacity=".16"/><rect x="215.9" y="11" width="191.4" height="18" fill="#2456a6" opacity=".16"/><rect x="408.3" y="11" width="0.5" height="18" fill="#2456a6" opacity=".16"/><path d="M118.0 29 H214.4 V11 H215.4 V29 H215.9 V11 H407.3 V29 H408.3 V11 H408.8 V29 H552.0" fill="none" stroke="#2456a6" stroke-width="1.7"/><text x="0" y="58" class="wl">50 ms lock</text><rect x="118.0" y="45" width="96.4" height="18" fill="#fff" stroke="#b3261e" stroke-width="1.2"/><text x="166.2" y="58" class="wv" text-anchor="middle" fill="#b3261e">0</text><rect x="214.4" y="45" width="193.9" height="18" fill="#fff" stroke="#b3261e" stroke-width="1.2"/><text x="311.4" y="58" class="wv" text-anchor="middle" fill="#b3261e">1</text><rect x="408.3" y="45" width="143.7" height="18" fill="#fff" stroke="#b3261e" stroke-width="1.2"/><text x="480.1" y="58" class="wv" text-anchor="middle" fill="#b3261e">2</text><text x="0" y="92" class="wl">ask pin again</text><rect x="118.0" y="79" width="116.8" height="18" fill="#fff" stroke="#2f7d4f" stroke-width="1.2"/><text x="176.4" y="92" class="wv" text-anchor="middle" fill="#2f7d4f">0</text><rect x="234.8" y="79" width="317.2" height="18" fill="#fff" stroke="#2f7d4f" stroke-width="1.2"/><text x="393.4" y="92" class="wv" text-anchor="middle" fill="#2f7d4f">1</text><text x="0" y="121" class="wt">time (ms)</text></svg></div></div><div><div class=wave dir=ltr><div class=mc>priority: STOP 0, SLOW 2 -&gt; off at once.  Both 0 -&gt; too late</div><svg viewBox="0 0 570 162"><line x1="118.0" y1="4" x2="118.0" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="118.0" y="155" class="wt" text-anchor="middle">0</text><line x1="161.4" y1="4" x2="161.4" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="161.4" y="155" class="wt" text-anchor="middle">100</text><line x1="204.8" y1="4" x2="204.8" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="204.8" y="155" class="wt" text-anchor="middle">200</text><line x1="248.2" y1="4" x2="248.2" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="248.2" y="155" class="wt" text-anchor="middle">300</text><line x1="291.6" y1="4" x2="291.6" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="291.6" y="155" class="wt" text-anchor="middle">400</text><line x1="335.0" y1="4" x2="335.0" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="335.0" y="155" class="wt" text-anchor="middle">500</text><line x1="378.4" y1="4" x2="378.4" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="378.4" y="155" class="wt" text-anchor="middle">600</text><line x1="421.8" y1="4" x2="421.8" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="421.8" y="155" class="wt" text-anchor="middle">700</text><line x1="465.2" y1="4" x2="465.2" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="465.2" y="155" class="wt" text-anchor="middle">800</text><line x1="508.6" y1="4" x2="508.6" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="508.6" y="155" class="wt" text-anchor="middle">900</text><line x1="552.0" y1="4" x2="552.0" y2="142" stroke="#d6dce6" stroke-width=".7"/><text x="552.0" y="155" class="wt" text-anchor="middle">1000</text><text x="0" y="24" class="wl">STOP</text><rect x="291.6" y="11" width="43.4" height="18" fill="#b3261e" opacity=".16"/><path d="M118.0 29 H291.6 V11 H335.0 V29 H552.0" fill="none" stroke="#b3261e" stroke-width="1.7"/><text x="0" y="58" class="wl">SLOW ISR</text><rect x="204.8" y="45" width="217.0" height="18" fill="#b86e00" opacity=".16"/><path d="M118.0 63 H204.8 V45 H421.8 V63 H552.0" fill="none" stroke="#b86e00" stroke-width="1.7"/><text x="0" y="92" class="wl">RELAY 0 / 2</text><rect x="118.0" y="79" width="173.6" height="18" fill="#2f7d4f" opacity=".16"/><path d="M118.0 79 H291.6 V97 H552.0" fill="none" stroke="#2f7d4f" stroke-width="1.7"/><text x="0" y="126" class="wl">RELAY 0 / 0</text><rect x="118.0" y="113" width="303.8" height="18" fill="#7F0055" opacity=".16"/><path d="M118.0 113 H421.8 V131 H552.0" fill="none" stroke="#7F0055" stroke-width="1.7"/><text x="0" y="155" class="wt">time (ms)</text></svg></div></div></div><div class="b big"><div><h3>EXTI یا Polling؟</h3><table class="tr"><tr><td>دکمه‌ی منو</td><td>Polling</td></tr><tr><td>STOP</td><td>EXTI</td></tr><tr><td>سنسور پالسی</td><td>EXTI</td></tr><tr><td>روتاری</td><td>EXTI یا Timer</td></tr><tr><td>بیدار شدن از خواب</td><td>EXTI</td></tr></table><h3 class=h2>لبه با Pull-up</h3><table class="tr"><tr><td>زدن دکمه</td><td>Falling</td></tr><tr><td>ول کردن</td><td>Rising</td></tr><tr><td>هر دو</td><td>Rising/Falling</td></tr></table><h3 class=h2>هر دکمه</h3><p><code dir=ltr>edge</code> و <code dir=ltr>time</code> جدا برای هر دکمه. یه callback، چند تا <code dir=ltr>else if</code>.</p><h3 class=h2>CubeMX</h3><pre>Pin   -&gt; GPIO_EXTIx
+GPIO  -&gt; Interrupt Mode, edge
+         Pull-up, User Label
+NVIC  -&gt; tick, Priority</pre></div><div><h3>خط‌ها و هندلرها</h3><table class=""><tr><td><strong>خط</strong></td><td><strong>هندلر</strong></td><td><strong>اولویت</strong></td></tr><tr><td>0 ... 4</td><td><code dir=ltr>EXTI0_IRQHandler</code> ...</td><td>جدا</td></tr><tr><td>5 ... 9</td><td><code dir=ltr>EXTI9_5_IRQHandler</code></td><td>مشترک</td></tr><tr><td>10 ... 15</td><td><code dir=ltr>EXTI15_10_IRQHandler</code></td><td>مشترک</td></tr></table><ul><li>هر شماره‌ی پین فقط یه بار: PA5 و PB5 با هم نه</li><li>عدد کمتر = مهم‌تر</li><li>STOP روی خط 0 تا 4</li><li>PA13 و PA14 مال ST-Link هستن</li></ul><h3 class=h2>critical section</h3><pre><b class=f>__disable_irq</b>();
+<i class=c>// 2 or 3 short lines, no printf</i>
+<b class=f>__enable_irq</b>();</pre><p>لازمه برای: بخون و صفر کن، دو متغیر مرتبط، متغیری که main و ISR هر دو می‌نویسن.</p><h3 class=h2>زنجیره‌ی وقفه</h3><pre>pin edge -&gt; EXTI line -&gt; NVIC
+-&gt; <b class=f>EXTI15_10_IRQHandler</b>()
+   -&gt; <b class=f>HAL_GPIO_EXTI_IRQHandler</b>()
+      -&gt; <b class=f>HAL_GPIO_EXTI_Callback</b>()   <i class=c>// yours</i></pre></div><div><h3>قانون‌های ISR</h3><table class="tr"><tr><td><code dir=ltr>HAL_GetTick()</code></td><td>آره</td></tr><tr><td>پرچم، <code dir=ltr>++</code>، نوشتن یه پین</td><td>آره</td></tr><tr><td><code dir=ltr>HAL_Delay()</code></td><td><strong>نه</strong>، قفل می‌شه</td></tr><tr><td><code dir=ltr>printf</code></td><td><strong>نه</strong>، متن گم می‌شه</td></tr><tr><td>حلقه‌ی انتظار</td><td><strong>نه</strong></td></tr></table><h3 class=h2>چی می‌بینی؟</h3><table class="tr"><tr><td>یه فشار، چند شمارش</td><td>لرزش</td></tr><tr><td>بعد از اولین فشار قفل</td><td><code dir=ltr>HAL_Delay</code> توی ISR</td></tr><tr><td>main عوض شدن رو نمی‌بینه</td><td><code dir=ltr>volatile</code></td></tr><tr><td>شرط پین غلطه</td><td><code dir=ltr>BTN_Pin</code>، نه 12</td></tr><tr><td>STOP دیر می‌رسه</td><td>اولویت یکسان</td></tr><tr><td>وقفه بدون فشار</td><td>Pull نیست، یا نویز</td></tr></table></div><div><h3>وقفه‌م نمیاد</h3><ol><li>پین <code dir=ltr>GPIO_EXTIx</code> و لبه‌ی درست؟</li><li>تیک NVIC؟</li><li>اسم callback دقیق؟</li><li>External <strong>Interrupt</strong> Mode، نه Event؟</li><li>شماره‌ی پین تکراری نیست؟</li><li>پین واقعاً عوض می‌شه؟</li><li>breakpoint توی هندلر</li></ol><h3 class=h2>قبل از Run</h3><ul><li>متغیر مشترک: <code dir=ltr>volatile</code></li><li><code dir=ltr>GPIO_Pin</code> چک شده</li><li>پرچم اول پایین، بعد کار</li><li>بدون <code dir=ltr>HAL_Delay</code> و <code dir=ltr>printf</code> توی callback</li><li>اولویت‌ها درستن</li></ul></div></div></div></body></html>

@@ -1,0 +1,127 @@
+<!doctype html><html lang=fa dir=rtl><head><meta charset=utf-8><title>FreeRTOS CheatSheet</title><style>@font-face{font-family:V;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}@font-face{font-family:V;src:url(fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212,U+00D7}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}</style></head><body>
+<div class=pg><h1>FreeRTOS CheatSheet <small>۱. اسکلت‌های آماده با CMSIS-RTOS v2. تابع read_temp10 توی بخش ۲ فایل مرجعه</small></h1><div class=g><div class=col><div class=hd><b>ریتم</b><span>دقیق، یا دو کار با هم</span></div><div class=bar dir=ltr>tempTask</div><div class=c><pre><b class=k>void</b> <b class=f>StartTempTask</b>(<b class=k>void</b> *argument)
+{
+  <i class=c>// before for: survives</i>
+  <i class=t>uint32_t</i> next =
+        <b class=f>osKernelGetTickCount</b>();
+
+  <b class=k>for</b> (;;)
+  {
+    <b class=f>log_event</b>(EV_TEMP, <b class=f>read_temp10</b>());
+
+    next += 1000;     <i class=c>// exact rhythm</i>
+    <b class=f>osDelayUntil</b>(next);
+  }
+}</pre></div><div class=bar dir=ltr>ledtask: two jobs</div><div class=c><pre><b class=k>void</b> <b class=f>StartledTask</b>(<b class=k>void</b> *argument)
+{
+  <i class=t>uint32_t</i> period = 500;
+
+  <b class=k>for</b> (;;)
+  {
+    <i class=t>uint8_t</i> msg;
+    <b class=k>if</b> (<b class=f>osMessageQueueGet</b>(
+          ledQueueHandle, &amp;msg, NULL,
+          period) == osOK)
+    {
+      <b class=k>if</b> (period == 500) period = 100;
+      <b class=k>else</b>               period = 500;
+    }
+    <b class=k>else</b>             <i class=c>// timeout: blink</i>
+    {
+      <b class=f>HAL_GPIO_TogglePin</b>(LED_GPIO_Port,
+                         LED_Pin);
+    }
+  }
+}</pre></div></div><div class=col><div class=hd><b>دکمه</b><span>ISR خبر می‌ده، task کار می‌کنه</span></div><div class=bar dir=ltr>BEGIN 4: ISR</div><div class=c><pre><b class=k>void</b> <b class=f>HAL_GPIO_EXTI_Callback</b>(
+                 <i class=t>uint16_t</i> GPIO_Pin)
+{
+  <b class=k>if</b> (GPIO_Pin == BTN_Pin)
+    <b class=f>osSemaphoreRelease</b>(btnSemHandle);
+}</pre></div><div class=bar dir=ltr>btnTask</div><div class=c><pre><b class=k>void</b> <b class=f>StartBtnTask</b>(<b class=k>void</b> *argument)
+{
+  <i class=t>int32_t</i> count = 0;
+
+  <i class=c>// throw away the first token</i>
+  <b class=f>osSemaphoreAcquire</b>(btnSemHandle, 0);
+
+  <b class=k>for</b> (;;)
+  {
+    <b class=f>osSemaphoreAcquire</b>(btnSemHandle,
+                       osWaitForever);
+    <b class=f>osDelay</b>(20);         <i class=c>// debounce</i>
+    <b class=f>osSemaphoreAcquire</b>(btnSemHandle, 0);
+
+    <b class=k>if</b> (<b class=f>HAL_GPIO_ReadPin</b>(BTN_GPIO_Port,
+          BTN_Pin) == GPIO_PIN_RESET)
+    {
+      <i class=t>uint8_t</i> msg = 1;
+      <b class=f>osMessageQueuePut</b>(ledQueueHandle,
+                        &amp;msg, 0, 0);
+      <b class=f>log_event</b>(EV_BUTTON, ++count);
+    }
+  }
+}</pre></div></div><div class=col><div class=hd><b>صف با struct</b><span>فقط یه task چاپ می‌کنه</span></div><div class=bar dir=ltr>PTD</div><div class=c><pre><b class=k>typedef</b> <b class=k>enum</b> { EV_TEMP, EV_BUTTON }
+                       <i class=t>EventType_t</i>;
+<b class=k>typedef</b> <b class=k>struct</b>
+{
+  <i class=t>EventType_t</i> type;
+  <i class=t>int32_t</i>     value;
+} <i class=t>Event_t</i>;</pre></div><div class=bar dir=ltr>BEGIN 4: sender</div><div class=c><pre><b class=k>void</b> <b class=f>log_event</b>(<i class=t>EventType_t</i> type,
+               <i class=t>int32_t</i> value)
+{
+  <i class=t>Event_t</i> e = { type, value };
+  <b class=f>osMessageQueuePut</b>(logQueueHandle,
+                    &amp;e, 0, 0);
+}</pre></div><div class=bar dir=ltr>logTask: only waits</div><div class=c><pre><b class=k>void</b> <b class=f>StartLogTask</b>(<b class=k>void</b> *argument)
+{
+  <i class=t>Event_t</i> e;
+
+  <b class=k>for</b> (;;)
+  {
+    <b class=k>if</b> (<b class=f>osMessageQueueGet</b>(
+          logQueueHandle, &amp;e, NULL,
+          osWaitForever) == osOK)
+    {
+      <b class=f>printf</b>(<i class=s>&quot;%d: %ld\r\n&quot;</i>,
+             e.type, e.value);
+    }
+  }
+}</pre></div></div><div class=col><div class=hd><b>mutex و حافظه</b><span>محافظت و اندازه‌گیری</span></div><div class=bar dir=ltr>inside any task</div><div class=c><pre><i class=c>// short work only, never in an ISR</i>
+<b class=f>osMutexAcquire</b>(uartMutexHandle,
+               osWaitForever);
+<b class=f>printf</b>(<i class=s>&quot;hello\r\n&quot;</i>);
+<b class=f>osMutexRelease</b>(uartMutexHandle);</pre></div><div class=bar dir=ltr>BEGIN RTOS_THREADS</div><div class=c><pre><b class=k>if</b> (tempTaskHandle == NULL ||
+    logTaskHandle  == NULL)
+{
+  <b class=f>Error_Handler</b>();  <i class=c>// heap too small</i>
+}</pre></div><div class=bar dir=ltr>free stack, in bytes</div><div class=c><pre><b class=f>printf</b>(<i class=s>&quot;free: %lu\r\n&quot;</i>,
+  <b class=f>osThreadGetStackSpace</b>(
+                  logTaskHandle));</pre></div><div class=bar dir=ltr>stack overflow alarm</div><div class=c><pre><b class=k>void</b> <b class=f>vApplicationStackOverflowHook</b>(
+    xTaskHandle xTask,
+    <b class=k>signed</b> <b class=k>char</b> *pcTaskName)
+{
+  <b class=f>__disable_irq</b>();
+  <b class=f>HAL_GPIO_WritePin</b>(LED_GPIO_Port,
+       LED_Pin, GPIO_PIN_RESET);
+  <b class=k>while</b> (1) { }
+}</pre></div></div></div></div>
+<div class=pg><h1>FreeRTOS CheatSheet <small>۲. انتخاب، تنظیم، قانون‌ها و عیب‌یابی</small></h1><div class=f2><div><div class=wave dir=ltr><div class=mc>the more important task cuts in at once</div><svg viewBox="0 0 570 115"><line x1="92.0" y1="4" x2="92.0" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="92.0" y="110" class="wt" text-anchor="middle">0</text><line x1="185.6" y1="4" x2="185.6" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="185.6" y="110" class="wt" text-anchor="middle">20</text><line x1="279.2" y1="4" x2="279.2" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="279.2" y="110" class="wt" text-anchor="middle">40</text><line x1="372.8" y1="4" x2="372.8" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="372.8" y="110" class="wt" text-anchor="middle">60</text><line x1="466.4" y1="4" x2="466.4" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="466.4" y="110" class="wt" text-anchor="middle">80</text><line x1="560.0" y1="4" x2="560.0" y2="97" stroke="#d6dce6" stroke-width=".7"/><text x="560.0" y="110" class="wt" text-anchor="middle">100</text><text x="0" y="21" class="wl">ledTask</text><rect x="106.0" y="6" width="14.2" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><rect x="213.7" y="6" width="14.2" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><rect x="321.3" y="6" width="14.2" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><rect x="429.0" y="6" width="14.2" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><rect x="536.6" y="6" width="14.2" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><text x="0" y="52" class="wl">longWork</text><rect x="120.2" y="37" width="32.7" height="22" fill="#d5ead9" stroke="#33415a" stroke-width=".8"/><rect x="269.8" y="37" width="51.5" height="22" fill="#d5ead9" stroke="#33415a" stroke-width=".8"/><rect x="335.5" y="37" width="74.8" height="22" fill="#d5ead9" stroke="#33415a" stroke-width=".8"/><rect x="527.2" y="37" width="9.4" height="22" fill="#d5ead9" stroke="#33415a" stroke-width=".8"/><rect x="550.8" y="37" width="9.2" height="22" fill="#d5ead9" stroke="#33415a" stroke-width=".8"/><text x="0" y="83" class="wl">idle</text><rect x="153.1" y="68" width="60.6" height="22" fill="#eceff4" stroke="#33415a" stroke-width=".8"/><rect x="227.9" y="68" width="42.0" height="22" fill="#eceff4" stroke="#33415a" stroke-width=".8"/><rect x="410.3" y="68" width="18.6" height="22" fill="#eceff4" stroke="#33415a" stroke-width=".8"/><rect x="443.2" y="68" width="84.1" height="22" fill="#eceff4" stroke="#33415a" stroke-width=".8"/><text x="0" y="110" class="wt">time (ms)</text></svg></div></div><div><div class=wave dir=ltr><div class=mc>why mutex: how long the important task waits for the key</div><svg viewBox="0 0 570 84"><line x1="92.0" y1="4" x2="92.0" y2="66" stroke="#d6dce6" stroke-width=".7"/><text x="92.0" y="79" class="wt" text-anchor="middle">0</text><line x1="225.7" y1="4" x2="225.7" y2="66" stroke="#d6dce6" stroke-width=".7"/><text x="225.7" y="79" class="wt" text-anchor="middle">20</text><line x1="359.4" y1="4" x2="359.4" y2="66" stroke="#d6dce6" stroke-width=".7"/><text x="359.4" y="79" class="wt" text-anchor="middle">40</text><line x1="493.1" y1="4" x2="493.1" y2="66" stroke="#d6dce6" stroke-width=".7"/><text x="493.1" y="79" class="wt" text-anchor="middle">60</text><text x="0" y="21" class="wl">mutex</text><rect x="92.0" y="6" width="107.0" height="22" fill="#fdf0c4" stroke="#33415a" stroke-width=".8"/><text x="145.5" y="20.5" class="wt" text-anchor="middle" style="fill:#1d2738">waits 16 ms</text><text x="0" y="52" class="wl">semaphore</text><rect x="92.0" y="37" width="434.6" height="22" fill="#f6c9c6" stroke="#33415a" stroke-width=".8"/><text x="309.3" y="51.5" class="wt" text-anchor="middle" style="fill:#1d2738">waits 65 ms: a task without the key ran first</text><text x="0" y="79" class="wt">time (ms)</text></svg></div></div></div><div class="b big"><div><h3>کدوم ابزار؟</h3><table class="tr"><tr><td>ریتم خودش</td><td>Task</td></tr><tr><td>داده</td><td>Queue</td></tr><tr><td>فقط خبر</td><td>Semaphore</td></tr><tr><td>چیز مشترک</td><td>Mutex</td></tr></table><h3 class=h2>timeout</h3><table class="tr"><tr><td>فقط منتظره</td><td><code dir=ltr>osWaitForever</code></td></tr><tr><td>کار دیگه هم داره</td><td><code dir=ltr>0</code> یا <code dir=ltr>period</code></td></tr><tr><td>توی ISR</td><td><code dir=ltr>0</code></td></tr></table><h3 class=h2>اولویت task</h3><p>Low، Normal، High. عدد <strong>بزرگ‌تر</strong> مهم‌تره. توی NVIC برعکس.</p></div><div><h3>CubeMX</h3><pre>SYS        Timebase: TIM4
+FREERTOS   CMSIS_V2
+           TOTAL_HEAP_SIZE  8192
+           USE_NEWLIB_REENTRANT
+Task       Low / Normal, 256 words
+Queue      Size, Item Size = type
+EXTI       both edges, Pull-up
+NVIC       EXTI priority 5 ... 15</pre><h3 class=h2>heap (تقریبی)</h3><table class="tr"><tr><td>task با 256 word</td><td>1208 بایت</td></tr><tr><td>task با 128 word</td><td>696 بایت</td></tr><tr><td>صف 8 تایی int32</td><td>120 بایت</td></tr><tr><td>mutex، semaphore</td><td>88 بایت</td></tr></table><h3 class=h2>زمان</h3><table class="tr"><tr><td><code dir=ltr>osDelay(T)</code></td><td>T بعد از پایان کار</td></tr><tr><td><code dir=ltr>osDelayUntil</code></td><td>دقیقاً هر T</td></tr></table></div><div><h3>چی می‌بینی؟</h3><table class="tr"><tr><td>با دکمه یخ می‌زنه</td><td>NVIC کمتر از 5</td></tr><tr><td>یه task اجرا نمی‌شه</td><td>starvation یا <code dir=ltr>NULL</code></td></tr><tr><td>متن نصفه یا گم</td><td>چاپ بدون mutex</td></tr><tr><td>یه task ساکت شد</td><td>Release فراموش شده</td></tr><tr><td>نصف داده‌ها نیست</td><td>دو گیرنده، یه صف</td></tr><tr><td>پیام ISR نمی‌رسه</td><td>timeout غیر صفر</td></tr><tr><td>خبر بدون اتفاق</td><td>ژتون اول</td></tr><tr><td>عدد تصادفی، قفل</td><td>stack overflow</td></tr><tr><td>زمان عقب می‌مونه</td><td><code dir=ltr>osDelayUntil</code></td></tr><tr><td>LED ایستاده</td><td><code dir=ltr>osWaitForever</code></td></tr></table></div><div><h3>قانون‌ها</h3><ol><li>هر task یه جایی می‌خوابه</li><li>توی task نه <code dir=ltr>HAL_Delay</code></li><li>هر صف یه گیرنده</li><li>اول داده، بعد کلید</li><li>هر Acquire یه Release</li><li>متغیر ماندگار قبل از <code dir=ltr>for</code></li><li><code dir=ltr>printf</code> یعنی Stack 256</li></ol><h3 class=h2>توی ISR</h3><ul><li>timeout همیشه صفر</li><li>نه mutex</li><li>نه <code dir=ltr>osDelay</code></li><li>نه <code dir=ltr>printf</code></li></ul><h3 class=h2>قبل از Run</h3><ul><li>Timebase روی TIM4</li><li>Heap Usage قرمز نیست</li><li>handleها <code dir=ltr>NULL</code> نیستن</li><li>Build بدون warning</li></ul></div></div></div></body></html>

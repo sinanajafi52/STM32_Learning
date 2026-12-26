@@ -1,0 +1,146 @@
+<!doctype html><html lang=fa dir=rtl><head><meta charset=utf-8><title>UART CheatSheet</title><style>@font-face{font-family:V;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}@font-face{font-family:V;src:url(fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212,U+00D7}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400}@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700}@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}.b td:nth-child(3){white-space:nowrap}</style></head><body>
+<div class=pg><h1>UART CheatSheet <small>۱. کدهای آماده. USART1: PA9 و PA10، 115200</small></h1><div class=g><div class=col><div class=hd><b>فرستادن</b><span>printf، پشت صحنه</span></div><div class=bar dir=ltr>BEGIN 0: printf goes to USART1</div><div class=c><pre><b class=k>int</b> <b class=f>__io_putchar</b>(<b class=k>int</b> ch)
+{
+  <b class=f>HAL_UART_Transmit</b>(&amp;huart1,
+   (<i class=t>uint8_t</i> *)&amp;ch, 1, HAL_MAX_DELAY);
+  <b class=k>return</b> ch;
+}</pre></div><div class=bar dir=ltr>BEGIN 3: number -> text -> send</div><div class=c><pre><b class=k>char</b> buf[32];
+<b class=f>snprintf</b>(buf, <b class=k>sizeof</b>(buf),
+         <i class=s>&quot;x = %lu\r\n&quot;</i>, x);
+<b class=f>HAL_UART_Transmit</b>(&amp;huart1,
+   (<i class=t>uint8_t</i> *)buf, <b class=f>strlen</b>(buf), 100);</pre></div><div class=bar dir=ltr>BEGIN 3: one character, polling</div><div class=c><pre><b class=k>if</b> (<b class=f>HAL_UART_Receive</b>(&amp;huart1,
+                &amp;rx, 1, 10) == HAL_OK)
+{
+  <b class=k>if</b> (rx == <i class=s>&#x27;1&#x27;</i>) <b class=f>printf</b>(<i class=s>&quot;one\r\n&quot;</i>);
+}</pre></div><div class=bar dir=ltr>PV: send in the background</div><div class=c><pre><b class=k>char</b> txbuf[64];          <i class=c>// global!</i>
+<b class=k>volatile</b> <i class=t>uint8_t</i> tx_busy = 0;</pre></div><div class=bar dir=ltr>BEGIN 4: send_async, 0 = busy</div><div class=c><pre><i class=t>uint8_t</i> <b class=f>send_async</b>(<b class=k>const</b> <b class=k>char</b> *s)
+{
+  <b class=k>if</b> (tx_busy) <b class=k>return</b> 0;
+  <b class=f>snprintf</b>(txbuf, <b class=k>sizeof</b>(txbuf),
+           <i class=s>&quot;%s&quot;</i>, s);
+  tx_busy = 1;
+  <b class=f>HAL_UART_Transmit_IT</b>(&amp;huart1,
+   (<i class=t>uint8_t</i> *)txbuf, <b class=f>strlen</b>(txbuf));
+  <b class=k>return</b> 1;       <i class=c>// or Transmit_DMA</i>
+}
+<b class=k>void</b> <b class=f>HAL_UART_TxCpltCallback</b>(
+              <i class=t>UART_HandleTypeDef</i> *h)
+{
+  <b class=k>if</b> (h-&gt;Instance == USART1)
+    tx_busy = 0;
+}</pre></div></div><div class=col><div class=hd><b>گرفتن با وقفه</b><span>بافر حلقوی</span></div><div class=bar dir=ltr>PV</div><div class=c><pre><b class=k>#define</b> SIZE 256
+<i class=t>uint8_t</i> rx;
+<b class=k>volatile</b> <i class=t>uint8_t</i>  ring[SIZE];
+<b class=k>volatile</b> <i class=t>uint16_t</i> head = 0; <i class=c>// callback</i>
+<b class=k>volatile</b> <i class=t>uint16_t</i> tail = 0; <i class=c>// main</i>
+<b class=k>volatile</b> <i class=t>uint32_t</i> lost = 0;</pre></div><div class=bar dir=ltr>BEGIN 2: NVIC USART1 on</div><div class=c><pre><b class=f>HAL_UART_Receive_IT</b>(&amp;huart1, &amp;rx, 1);</pre></div><div class=bar dir=ltr>BEGIN 4: save, then listen again</div><div class=c><pre><b class=k>void</b> <b class=f>HAL_UART_RxCpltCallback</b>(
+              <i class=t>UART_HandleTypeDef</i> *h)
+{
+  <b class=k>if</b> (h-&gt;Instance != USART1) <b class=k>return</b>;
+  <i class=t>uint16_t</i> next = (head + 1) % SIZE;
+  <b class=k>if</b> (next != tail)
+  {
+    ring[head] = rx;
+    head = next;
+  }
+  <b class=k>else</b> lost++;
+  <b class=f>HAL_UART_Receive_IT</b>(&amp;huart1, &amp;rx, 1);
+}
+<b class=k>void</b> <b class=f>HAL_UART_ErrorCallback</b>(
+              <i class=t>UART_HandleTypeDef</i> *h)
+{
+  <b class=k>if</b> (h-&gt;Instance == USART1)
+    <b class=f>HAL_UART_Receive_IT</b>(&amp;huart1,&amp;rx,1);
+}
+<i class=t>uint8_t</i> <b class=f>ring_get</b>(<i class=t>uint8_t</i> *c)
+{
+  <b class=k>if</b> (tail == head) <b class=k>return</b> 0;
+  *c   = ring[tail];
+  tail = (tail + 1) % SIZE;
+  <b class=k>return</b> 1;
+}</pre></div><div class=bar dir=ltr>BEGIN 3</div><div class=c><pre><i class=t>uint8_t</i> c;
+<b class=k>while</b> (<b class=f>ring_get</b>(&amp;c)) { <i class=c>/* use c */</i> }</pre></div></div><div class=col><div class=hd><b>گرفتن با DMA</b><span>پیام کامل</span></div><div class=bar dir=ltr>PV</div><div class=c><pre><i class=t>uint8_t</i> rxbuf[64];
+<b class=k>char</b>    cmd[64];
+<b class=k>volatile</b> <i class=t>uint8_t</i>  cmd_ready = 0;
+<b class=k>volatile</b> <i class=t>uint32_t</i> errors = 0;</pre></div><div class=bar dir=ltr>BEGIN 2</div><div class=c><pre><b class=f>start_listening</b>();</pre></div><div class=bar dir=ltr>BEGIN 4: RX = DMA1 Ch5, Normal, Byte</div><div class=c><pre><b class=k>void</b> <b class=f>start_listening</b>(<b class=k>void</b>)
+{
+  <b class=f>HAL_UARTEx_ReceiveToIdle_DMA</b>(&amp;huart1,
+           rxbuf, <b class=k>sizeof</b>(rxbuf) - 1);
+  <b class=f>__HAL_DMA_DISABLE_IT</b>(huart1.hdmarx,
+                       DMA_IT_HT);
+}
+<b class=k>void</b> <b class=f>HAL_UARTEx_RxEventCallback</b>(
+  <i class=t>UART_HandleTypeDef</i> *h, <i class=t>uint16_t</i> Size)
+{
+  <b class=k>if</b> (h-&gt;Instance != USART1) <b class=k>return</b>;
+  <b class=f>memcpy</b>(cmd, rxbuf, Size);
+  cmd[Size] = <i class=s>&#x27;\0&#x27;</i>;
+  cmd_ready = 1;
+  <b class=f>start_listening</b>();
+}
+<b class=k>void</b> <b class=f>HAL_UART_ErrorCallback</b>(
+              <i class=t>UART_HandleTypeDef</i> *h)
+{                 <i class=c>// never forget this</i>
+  <b class=k>if</b> (h-&gt;Instance != USART1) <b class=k>return</b>;
+  errors++;
+  <b class=f>start_listening</b>();
+}</pre></div><div class=bar dir=ltr>BEGIN 3: several commands in one</div><div class=c><pre><b class=k>if</b> (cmd_ready)
+{
+  cmd_ready = 0;
+  <b class=k>char</b> *p = <b class=f>strtok</b>(cmd, <i class=s>&quot;\r\n&quot;</i>);
+  <b class=k>while</b> (p != NULL)
+  {
+    <b class=f>handle</b>(p);
+    p = <b class=f>strtok</b>(NULL, <i class=s>&quot;\r\n&quot;</i>);
+  }
+}</pre></div></div><div class=col><div class=hd><b>دستورها</b><span>متن، عدد، خطا</span></div><div class=bar dir=ltr>PV: ring -> line</div><div class=c><pre><b class=k>char</b>    line[32];
+<i class=t>uint8_t</i> idx = 0;</pre></div><div class=bar dir=ltr>BEGIN 3: inside while (ring_get(&c))</div><div class=c><pre><b class=k>if</b> (c == <i class=s>&#x27;\r&#x27;</i> || c == <i class=s>&#x27;\n&#x27;</i>)
+{
+  line[idx] = <i class=s>&#x27;\0&#x27;</i>;
+  <b class=k>if</b> (idx &gt; 0) <b class=f>handle</b>(line);
+  idx = 0;
+}
+<b class=k>else</b> <b class=k>if</b> (idx &lt; <b class=k>sizeof</b>(line) - 1)
+  line[idx++] = c;</pre></div><div class=bar dir=ltr>BEGIN 4: understand a command</div><div class=c><pre><b class=k>void</b> <b class=f>handle</b>(<b class=k>const</b> <b class=k>char</b> *s)
+{
+  <b class=k>if</b> (<b class=f>strcmp</b>(s, <i class=s>&quot;ON&quot;</i>) == 0)
+  {
+    <b class=f>HAL_GPIO_WritePin</b>(LED_GPIO_Port,
+             LED_Pin, GPIO_PIN_RESET);
+    <b class=f>printf</b>(<i class=s>&quot;LED on\r\n&quot;</i>);
+  }
+  <b class=k>else</b> <b class=k>if</b> (<b class=f>strncmp</b>(s, <i class=s>&quot;RATE &quot;</i>, 5) == 0)
+  {
+    <b class=k>int</b> ms = <b class=f>atoi</b>(&amp;s[5]);  <i class=c>// stdlib.h</i>
+    <b class=k>if</b> (ms &gt;= 50 &amp;&amp; ms &lt;= 5000)
+    {
+      rate = ms;
+      <b class=f>printf</b>(<i class=s>&quot;rate %lu\r\n&quot;</i>, rate);
+    }
+    <b class=k>else</b> <b class=f>printf</b>(<i class=s>&quot;50..5000\r\n&quot;</i>);
+  }
+  <b class=k>else</b> <b class=f>printf</b>(<i class=s>&quot;unknown: %s\r\n&quot;</i>, s);
+}</pre></div><div class=bar dir=ltr>BEGIN 4: which error? ask first</div><div class=c><pre><i class=c>// top of HAL_UART_RxCpltCallback,</i>
+<i class=c>// BEFORE listening again:</i>
+<i class=t>uint32_t</i> e = <b class=f>HAL_UART_GetError</b>(h);
+<b class=k>if</b> (e &amp; HAL_UART_ERROR_ORE) ore++;
+<b class=k>if</b> (e &amp; HAL_UART_ERROR_FE)  fe++;</pre></div></div></div></div>
+<div class=pg><h1>UART CheatSheet <small>۲. انتخاب روش، پین‌ها، خطاها و قانون‌ها</small></h1><div class=f2><div><div class=wave dir=ltr><div class=mc>letter A (0x41): start, 1 0 0 0 0 0 1 0, stop = 87 us</div><svg viewBox="0 0 570 56"><line x1="151.7" y1="4" x2="151.7" y2="40" stroke="#d6dce6" stroke-width=".7"/><text x="151.7" y="52" class="wt" text-anchor="middle">17.4</text><line x1="188.1" y1="4" x2="188.1" y2="40" stroke="#d6dce6" stroke-width=".7"/><text x="188.1" y="52" class="wt" text-anchor="middle">26</text><line x1="335.6" y1="4" x2="335.6" y2="40" stroke="#d6dce6" stroke-width=".7"/><text x="335.6" y="52" class="wt" text-anchor="middle">60.8</text><line x1="482.5" y1="4" x2="482.5" y2="40" stroke="#d6dce6" stroke-width=".7"/><text x="482.5" y="52" class="wt" text-anchor="middle">95.5</text><line x1="519.4" y1="4" x2="519.4" y2="40" stroke="#d6dce6" stroke-width=".7"/><text x="519.4" y="52" class="wt" text-anchor="middle">104.2</text><path d="M78.0 8.0H151.5V26.0H188.3V8.0H225.1V26.0H408.9V8.0H445.7V26.0H482.5V8.0H556V26H78Z" fill="#7F0055" opacity=".16"/><path d="M78.0 8.0H151.5V26.0H188.3V8.0H225.1V26.0H408.9V8.0H445.7V26.0H482.5V8.0H556" fill="none" stroke="#7F0055" stroke-width="1.5" stroke-linejoin="round"/><text x="0" y="21.0" class="wl" fill="#7F0055">TX</text><text x="0" y="52" class="wt">time (us)</text></svg></div></div><div><div class=wave dir=ltr><div class=mc>ReceiveToIdle: one callback after the line goes quiet</div><svg viewBox="0 0 570 90"><line x1="78.0" y1="4" x2="78.0" y2="74" stroke="#d6dce6" stroke-width=".7"/><text x="78.0" y="86" class="wt" text-anchor="middle">0</text><line x1="197.5" y1="4" x2="197.5" y2="74" stroke="#d6dce6" stroke-width=".7"/><text x="197.5" y="86" class="wt" text-anchor="middle">200</text><line x1="337.3" y1="4" x2="337.3" y2="74" stroke="#d6dce6" stroke-width=".7"/><text x="337.3" y="86" class="wt" text-anchor="middle">434</text><line x1="389.3" y1="4" x2="389.3" y2="74" stroke="#d6dce6" stroke-width=".7"/><text x="389.3" y="86" class="wt" text-anchor="middle">521</text><line x1="556.0" y1="4" x2="556.0" y2="74" stroke="#d6dce6" stroke-width=".7"/><text x="556.0" y="86" class="wt" text-anchor="middle">800</text><text x="0" y="25" class="wl">RX</text><rect x="78.0" y="10" width="51.9" height="21" fill="#2456a6" fill-opacity=".14" stroke="#2456a6" stroke-width="1.1"/><text x="103.9" y="24.5" class="wv" text-anchor="middle" fill="#2456a6">h</text><rect x="129.9" y="10" width="51.9" height="21" fill="#2456a6" fill-opacity=".14" stroke="#2456a6" stroke-width="1.1"/><text x="155.8" y="24.5" class="wv" text-anchor="middle" fill="#2456a6">e</text><rect x="181.7" y="10" width="51.9" height="21" fill="#2456a6" fill-opacity=".14" stroke="#2456a6" stroke-width="1.1"/><text x="207.7" y="24.5" class="wv" text-anchor="middle" fill="#2456a6">l</text><rect x="233.6" y="10" width="51.9" height="21" fill="#2456a6" fill-opacity=".14" stroke="#2456a6" stroke-width="1.1"/><text x="259.5" y="24.5" class="wv" text-anchor="middle" fill="#2456a6">l</text><rect x="285.5" y="10" width="51.9" height="21" fill="#2456a6" fill-opacity=".14" stroke="#2456a6" stroke-width="1.1"/><text x="311.4" y="24.5" class="wv" text-anchor="middle" fill="#2456a6">o</text><text x="0" y="59" class="wl">callback</text><rect x="389.2" y="44" width="77.7" height="21" fill="#2f7d4f" fill-opacity=".14" stroke="#2f7d4f" stroke-width="1.1"/><text x="428.0" y="58.5" class="wv" text-anchor="middle" fill="#2f7d4f">Size = 5</text><text x="0" y="86" class="wt">time (us)</text></svg></div></div></div><div class="b big"><div><h3>کدوم روش؟</h3><table class=""><tr><td>چاپ ساده</td><td dir=ltr style="text-align:right"><code dir=ltr>printf</code></td></tr><tr><td>یه حرف، عجله نیست</td><td dir=ltr style="text-align:right"><code dir=ltr>Receive</code></td></tr><tr><td>تایپ دستی</td><td>وقفه + صف</td></tr><tr><td>ماژول، پیام بلند</td><td dir=ltr style="text-align:right">DMA</td></tr><tr><td>main نباید بایسته</td><td dir=ltr style="text-align:right"><code dir=ltr>Transmit_IT</code></td></tr></table><h3 class=h2>علامت printf</h3><table class=""><tr><td dir=ltr style="text-align:right"><code dir=ltr>%u</code></td><td dir=ltr style="text-align:right">uint8_t, uint16_t</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>%lu</code></td><td dir=ltr style="text-align:right">uint32_t</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>%ld</code></td><td dir=ltr style="text-align:right">int32_t</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>%s</code>  <code dir=ltr>%c</code></td><td>رشته، حرف</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>%02X</code></td><td>هگز دو رقمی</td></tr></table><h3 class=h2>کد حرف‌ها</h3><pre><i class=s>&#x27;0&#x27;</i>..<i class=s>&#x27;9&#x27;</i>    48..57
+<i class=s>&#x27;A&#x27;</i>..<i class=s>&#x27;Z&#x27;</i>    65..90
+<i class=s>&#x27;a&#x27;</i>..<i class=s>&#x27;z&#x27;</i>    97..122
+<i class=s>&#x27;\r&#x27;</i> 13      <i class=s>&#x27;\n&#x27;</i> 10</pre></div><div><h3>CubeMX</h3><pre>Mode         Asynchronous
+Baud Rate    115200, 8N1
+NVIC         USARTx global interrupt
+DMA          Normal, Byte</pre><h3 class=h2>پین‌ها و کانال‌های DMA</h3><table class=""><tr><td dir=ltr style="text-align:right"></td><td dir=ltr style="text-align:right">TX</td><td dir=ltr style="text-align:right">RX</td><td dir=ltr style="text-align:right">DMA TX</td><td dir=ltr style="text-align:right">DMA RX</td><td dir=ltr style="text-align:right">5 V</td></tr><tr><td dir=ltr style="text-align:right">USART1</td><td dir=ltr style="text-align:right">PA9</td><td dir=ltr style="text-align:right">PA10</td><td dir=ltr style="text-align:right">Ch4</td><td dir=ltr style="text-align:right">Ch5</td><td dir=ltr style="text-align:right">yes</td></tr><tr><td dir=ltr style="text-align:right">USART2</td><td dir=ltr style="text-align:right">PA2</td><td dir=ltr style="text-align:right">PA3</td><td dir=ltr style="text-align:right">Ch7</td><td dir=ltr style="text-align:right">Ch6</td><td dir=ltr style="text-align:right">no</td></tr><tr><td dir=ltr style="text-align:right">USART3</td><td dir=ltr style="text-align:right">PB10</td><td dir=ltr style="text-align:right">PB11</td><td dir=ltr style="text-align:right">Ch2</td><td dir=ltr style="text-align:right">Ch3</td><td dir=ltr style="text-align:right">yes</td></tr></table><p>115200 یعنی حداکثر 11520 حرف در ثانیه.</p><h3 class=h2>رشته‌ها</h3><table class=""><tr><td dir=ltr style="text-align:right"><code dir=ltr>strcmp(a, b) == 0</code></td><td>یکی‌ان</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>strncmp(a, b, 5) == 0</code></td><td>5 حرف اول یکیه</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>strcpy(to, from)</code></td><td>کپی تا <code dir=ltr>&#x27;\0&#x27;</code></td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>memcpy(to, from, n)</code></td><td>کپی n بایت</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>strtok(s, &quot;\r\n&quot;)</code></td><td>تیکه کردن</td></tr><tr><td dir=ltr style="text-align:right"><code dir=ltr>atoi(s)</code></td><td>متن به عدد</td></tr></table></div><div><h3>چی می‌بینی؟</h3><table class="tr"><tr><td>هیچی نمیاد</td><td>سیم ضربدری، GND</td></tr><tr><td>حرف‌های درهم</td><td>baud دو طرف</td></tr><tr><td>printf ساکته</td><td><code dir=ltr>\n</code> آخر خط</td></tr><tr><td>callback نمیاد</td><td>NVIC، اسم تابع</td></tr><tr><td>فقط اولین حرف</td><td>دوباره گوش بده</td></tr><tr><td>حرف‌ها گم می‌شن</td><td>بافر حلقوی</td></tr><tr><td>دستور شناخته نمی‌شه</td><td><code dir=ltr>\r\n</code> آخرش مونده</td></tr><tr><td>متن آشغال می‌ره</td><td>بافر محلی</td></tr><tr><td>بعد از مدتی کر شد</td><td dir=ltr style="text-align:right"><code dir=ltr>ErrorCallback</code></td></tr></table><h3 class=h2>فرستادن پشت صحنه</h3><ol><li>بافر سراسری</li><li>تا تموم نشده دستش نزن</li><li>یکی‌یکی، با <code dir=ltr>tx_busy</code></li><li>printf رو قاطی نکن</li></ol></div><div><h3>قانون‌ها</h3><ol><li>ذخیره، پرچم، دوباره گوش کن</li><li>توی callback نه printf، نه صبر</li><li><code dir=ltr>&#x27;1&#x27;</code> حرفه، 1 عدد</li><li>نوشتن <code dir=ltr>sizeof</code>، فرستادن <code dir=ltr>strlen</code></li><li>رشته با <code dir=ltr>strcmp(...) == 0</code></li><li>همیشه جای <code dir=ltr>&#x27;\0&#x27;</code></li><li>عدد بیرونی: اول چک بازه</li><li><code dir=ltr>Instance</code> رو چک کن</li></ol><h3 class=h2>قبل از Run</h3><ul><li>TX به RX، و GND</li><li>ترمینال 115200، 8N1</li><li>NVIC روشن</li><li>DMA: هر دو کانال، Normal</li><li>گوش دادن توی BEGIN 2</li><li><code dir=ltr>ErrorCallback</code> هست</li></ul></div></div></div></body></html>
