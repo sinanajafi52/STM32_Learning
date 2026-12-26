@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CubeMX و حساب کردن timeout | Watchdog و علت Reset</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Watchdog و علت Reset</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s3"><h1><span class="num">۳</span><span>CubeMX و حساب کردن timeout</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> timeout کوتاه باشه، دستگاه سالم هم reset می‌شه. بلند باشه، دستگاه گیرکرده دیر نجات پیدا می‌کنه.</p><pre class="dia" dir="ltr" id="b2">System Core  -&gt;  IWDG
+  Activated                               tick
+  IWDG counter clock prescaler:           32
+  IWDG down-counter reload value:         1249
+Generate Code</pre><pre class="dia" dir="ltr" id="b3">timeout [s] = prescaler * (reload + 1) / 40000
+
+32  * (1249 + 1) / 40000  =  1.0 s
+64  * ( 624 + 1) / 40000  =  1.0 s
+256 * (4095 + 1) / 40000  =  26.2 s     (maximum)</pre><p id="b4">هر دو مثال اول ۱ ثانیه می‌دن. چرا prescaler یه <code dir="ltr">+ 1</code> نداره؟ چون از یه لیست انتخابش می‌کنی و خود عدد تقسیمه. توی تایمر عدد رجیستر رو می‌نویسی، برای همین اونجا <code dir="ltr">PSC + 1</code> هست.</p><h2 id="b5">LSI دقیق نیست</h2><p id="b6">عدد <code dir="ltr">40 kHz</code> فقط اسمیه. روی یه چیپ ممکنه 30 باشه و روی یکی دیگه 60:</p><div class="tw" data-w=""><table class="nar"><thead><tr id="b7"><th>LSI واقعی</th><th>به جای <code dir="ltr">1.0 s</code></th><th>به جای <code dir="ltr">26.2 s</code></th></tr></thead><tbody><tr id="b8"><td class="l">30 kHz</td><td class="l">1.33 s</td><td class="l">35.0 s</td></tr><tr id="b9"><td class="l">40 kHz</td><td class="l">1.00 s</td><td class="l">26.2 s</td></tr><tr id="b10"><td class="l">60 kHz</td><td class="l"><strong>0.67 s</strong></td><td class="l"><strong>17.5 s</strong></td></tr></tbody></table></div><div class="rule" id="b11"><strong>قانون</strong><p id="b12">بدترین حالت رو حساب کن: timeout اسمی ضربدر 0.67. همین باید با فاصله از کندترین دور حلقه‌ت بیشتر باشه.</p></div><div class="try"><p id="b13"><strong>خودت امتحان کن:</strong> کندترین دور حلقه‌ت 400 میلی‌ثانیه‌ست. timeout اسمی 500 میلی‌ثانیه خوبه؟</p><p class="ta" id="b14"><strong>جواب:</strong> نه. روی چیپی با LSI سریع می‌شه 500 × 0.67 = 335 میلی‌ثانیه، و دستگاه سالم reset می‌شه.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="watchdog-reset/s3" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../watchdog-reset/s2.html"><small>قبلی</small><bdi dir="rtl">IWDG و WWDG</bdi></a><a class="next" rel="next" href="../watchdog-reset/s4.html"><small>بعدی</small><bdi dir="rtl">کد: فقط سه تیکه</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Watchdog و علت Reset</a></h2><span class="prog" data-book="watchdog-reset"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="watchdog-reset/s1"><a href="s1.html"><span class="n">۱</span><span>watchdog چیه و چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s2"><a href="s2.html"><span class="n">۲</span><span>IWDG و WWDG</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s3"><a href="s3.html" aria-current=page><span class="n">۳</span><span>CubeMX و حساب کردن timeout</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s4"><a href="s4.html"><span class="n">۴</span><span>کد: فقط سه تیکه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s5"><a href="s5.html"><span class="n">۵</span><span>refresh کجا؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s6"><a href="s6.html"><span class="n">۶</span><span>پرچم‌های reset</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s7"><a href="s7.html"><span class="n">۷</span><span>ماژول reset_reason</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s8"><a href="s8.html"><span class="n">۸</span><span>const char * در برابر آرایه و strcpy</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s9"><a href="s9.html"><span class="n">۹</span><span>تله‌ها و چک‌لیست</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست روی برد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s11"><a href="s11.html"><span class="n">۱۱</span><span>تمرین‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s12"><a href="s12.html"><span class="n">۱۲</span><span>WWDG (اهمیت کمتر برای جونیور)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

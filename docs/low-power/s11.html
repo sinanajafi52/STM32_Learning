@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تنظیمات CubeMX مرتبط | Low Power: حالت‌های کم‌مصرف</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Low Power: حالت‌های کم‌مصرف</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s11"><h1><span class="num">۱۱</span><span>تنظیمات CubeMX مرتبط</span></h1><h2 id="b1">پایه‌های بلااستفاده</h2><pre class="dia" dir="ltr" id="b2">Project Manager  -&gt;  Code Generator
+  Set all free pins as analog (to optimize the power consumption)    tick</pre><p id="b3">پایه‌ی رها بین HIGH و LOW نوسان می‌کنه و جریان می‌کشه. حالت آنالوگ ورودی دیجیتالش رو قطع می‌کنه.</p><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b4">قبل از زدن این تیک، چک کن دیباگ روشن باشه، وگرنه پایه‌های PA13 و PA14 هم آنالوگ می‌شن و پروگرامر دیگه وصل نمی‌شه.</p></div></div><pre class="dia" dir="ltr" id="b5">System Core  -&gt;  SYS
+  Debug:   Serial Wire</pre><h2 id="b6">دیباگ موقع خواب</h2><p id="b7">اگه حتماً باید توی خواب دیباگ کنی، این‌ها رو توی <code dir="ltr">BEGIN 2</code> بذار. مصرف رو بالا می‌برن، پس توی نسخه‌ی نهایی نباشن:</p><div class="ide" dir="ltr" id="b9"><div class="tabs" id="b8"><span class="tab"><span class="fico">c</span>main.c<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"><b class="f">HAL_DBGMCU_EnableDBGStopMode</b>();</span></div><div class="ln"><span class="g">2</span><span class="x"><b class="f">HAL_DBGMCU_EnableDBGStandbyMode</b>();</span></div></div></div><h2 id="b10">کم کردن مصرف بدون خواب</h2><ul><li id="b11">ساعت پریفرال‌هایی که لازم نداری رو روشن نکن.</li><li id="b12">اگه 72 مگاهرتز لازم نیست، فرکانس رو توی Clock Configuration پایین بیار.</li></ul></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="low-power/s11" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../low-power/s10.html"><small>قبلی</small><bdi dir="rtl">تست‌های عملی</bdi></a><a class="next" rel="next" href="../low-power/s12.html"><small>بعدی</small><bdi dir="rtl">چک‌لیست قبل از خوابیدن</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Low Power: حالت‌های کم‌مصرف</a></h2><span class="prog" data-book="low-power"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="low-power/s1"><a href="s1.html"><span class="n">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s2"><a href="s2.html"><span class="n">۲</span><span>حالت Sleep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s3"><a href="s3.html"><span class="n">۳</span><span>حالت Stop</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s4"><a href="s4.html"><span class="n">۴</span><span>حالت Standby</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s5"><a href="s5.html"><span class="n">۵</span><span>جدول مقایسه و قانون انتخاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s6"><a href="s6.html"><span class="n">۶</span><span>Low Power و watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s7"><a href="s7.html"><span class="n">۷</span><span>RTC در حد لازم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s8"><a href="s8.html"><span class="n">۸</span><span>چی می‌تونه بیدار کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s9"><a href="s9.html"><span class="n">۹</span><span>نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست‌های عملی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s11"><a href="s11.html" aria-current=page><span class="n">۱۱</span><span>تنظیمات CubeMX مرتبط</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s12"><a href="s12.html"><span class="n">۱۲</span><span>چک‌لیست قبل از خوابیدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قانون‌های UART روی F103 | UART Codebook</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">UART Codebook</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="sZ1"><h1><span class="num">الف</span><span>قانون‌های UART روی F103</span></h1><div class="tw" data-w=""><table class=""><thead><tr id="b1"><th>قانون</th><th>جزئیات</th></tr></thead><tbody><tr id="b2"><td>سه UART داریم</td><td>کلاک USART1 دو برابر دو تای دیگه‌ست</td></tr><tr id="b3"><td>یه callback برای همه</td><td>همیشه <code dir="ltr">huart-&gt;Instance</code> رو چک کن</td></tr><tr id="b4"><td>توی هر لحظه یه ارسال و یه دریافت</td><td>دومی <code dir="ltr">HAL_BUSY</code> می‌گیره و هیچ کاری نمی‌کنه</td></tr><tr id="b5"><td>DMA برای UART از نوع Byte</td><td>نه Half Word مثل ADC</td></tr><tr id="b6"><td>NVIC خود USART همیشه لازمه</td><td>حتی با DMA: سکوت خط و پایان ارسال از اونجا میاد</td></tr><tr id="b7"><td><code dir="ltr">HAL_UART_Transmit</code> تا آخرین بیت صبر می‌کنه</td><td>برای RS-485 مهمه</td></tr><tr id="b8"><td>تابع <code dir="ltr">ReceiveToIdle</code> پیدا نشد؟</td><td>پکیج F1 قدیمیه؛ از CubeMX آپدیتش کن</td></tr></tbody></table></div><div class="tw" data-w=""><table class=""><thead><tr id="b9"><th class="l"></th><th class="l">TX</th><th class="l">RX</th><th class="l">DMA TX</th><th class="l">DMA RX</th><th class="l">5 V</th></tr></thead><tbody><tr id="b10"><td class="l">USART1</td><td class="l">PA9</td><td class="l">PA10</td><td class="l">Channel 4</td><td class="l">Channel 5</td><td class="l">yes</td></tr><tr id="b11"><td class="l">USART2</td><td class="l">PA2</td><td class="l">PA3</td><td class="l">Channel 7</td><td class="l">Channel 6</td><td class="l">no</td></tr><tr id="b12"><td class="l">USART3</td><td class="l">PB10</td><td class="l">PB11</td><td class="l">Channel 2</td><td class="l">Channel 3</td><td class="l">yes</td></tr></tbody></table></div><p id="b13">هر کانال DMA فقط به یه نفر می‌رسه. مثلاً Channel 1 مال ADC1 هست و Channel 2 و 3 با SPI1 مشترکن.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="uart-codebook/sZ1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../uart-codebook/s13.html"><small>قبلی</small><bdi dir="rtl">شمردن نوع خطاها</bdi></a><a class="next" rel="next" href="../uart-codebook/sZ2.html"><small>بعدی</small><bdi dir="rtl">تله‌ها: چی می‌بینی، چرا</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">UART Codebook</a></h2><span class="prog" data-book="uart-codebook"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="uart-codebook/s5"><a href="s5.html"><span class="n">۵</span><span>بافر حلقوی به‌عنوان ماژول</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s6"><a href="s6.html"><span class="n">۶</span><span>دو UART: پل بین کامپیوتر و ماژول</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s7"><a href="s7.html"><span class="n">۷</span><span>درایور دستورهای AT</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s8"><a href="s8.html"><span class="n">۸</span><span>پروتکل بسته‌ای با checksum</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s9"><a href="s9.html"><span class="n">۹</span><span>خوندن GPS</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s10"><a href="s10.html"><span class="n">۱۰</span><span>دریافت پیوسته با DMA حلقوی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s11"><a href="s11.html"><span class="n">۱۱</span><span>لاگ بدون انتظار</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s12"><a href="s12.html"><span class="n">۱۲</span><span>RS-485</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/s13"><a href="s13.html"><span class="n">۱۳</span><span>شمردن نوع خطاها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/sZ1"><a href="sZ1.html" aria-current=page><span class="n">الف</span><span>قانون‌های UART روی F103</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart-codebook/sZ2"><a href="sZ2.html"><span class="n">ب</span><span>تله‌ها: چی می‌بینی، چرا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

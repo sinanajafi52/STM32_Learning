@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پروژه‌ی جدید STM32 به GitHub | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s3"><h1><span class="num">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> پروژه فقط روی لپ‌تاپه. می‌خوای تاریخچه و پشتیبان داشته باشه.</p><div class="step" id="b2"><b>قدم ۱</b><span>پروژه رو بساز و build کن</span></div><p id="b3">Generate Code و build با <code dir="ltr">0 errors</code>. اولین commit باید یه پروژه‌ی سالم باشه.</p><div class="step" id="b4"><b>قدم ۲</b><span>repo خالی روی GitHub</span></div><pre class="dia" dir="ltr" id="b5">github.com  -&gt;  "+" (top right)  -&gt;  New repository
+  Repository name:   MotorControl
+  Private
+  README, .gitignore, license:   leave everything empty
+Create repository   -&gt;   copy the HTTPS address</pre><p id="b6"><strong>چرا خالی؟</strong> اگه GitHub از اول README داشته باشه، دو تاریخچه‌ی جدا داری و اولین push رد می‌شه.</p><div class="step" id="b7"><b>قدم ۳</b><span>repo روی لپ‌تاپ</span></div><div class="term"><div class="tt0" id="b8"><i>C:\</i>Command Prompt</div><pre id="b9"><span class="p">C:\work\MotorControl&gt;</span><span class="cm">git init -b main</span>
+Initialized empty Git repository in C:/work/MotorControl/.git/</pre></div><div class="step" id="b10"><b>قدم ۴</b><span>فایل .gitignore</span></div><div class="tw" data-w=""><table class="cmds"><tr id="b11"><td class="cc">notepad .gitignore</td><td class="cn">اگه پرسید فایل بسازه، Yes</td></tr></table></div><div class="ide" dir="ltr" id="b13"><div class="tabs" id="b12"><span class="tab"><span class="fico">c</span>.gitignore<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"># build output, recreated on every build</span></div><div class="ln"><span class="g">2</span><span class="x">Debug/</span></div><div class="ln"><span class="g">3</span><span class="x">Release/</span></div><div class="ln"><span class="g">4</span><span class="x"> </span></div><div class="ln"><span class="g">5</span><span class="x"># personal IDE settings</span></div><div class="ln"><span class="g">6</span><span class="x">.settings/</span></div><div class="ln"><span class="g">7</span><span class="x">*.launch</span></div></div></div><p id="b14">داخل این فایل <code dir="ltr">#</code> درسته، چون اینجا Git می‌خونه نه <code dir="ltr">cmd</code>. فقط باید اول خط باشه.</p><div class="tw" data-w=""><table class=""><thead><tr id="b15"><th>commit کن</th><th>commit نکن</th></tr></thead><tbody><tr id="b16"><td><code dir="ltr">Core/</code> کد خودت</td><td><code dir="ltr">Debug/</code> و <code dir="ltr">Release/</code> خروجی build</td></tr><tr id="b17"><td><code dir="ltr">Drivers/</code> شامل HAL و کتابخونه‌ها</td><td><code dir="ltr">.settings/</code> تنظیم شخصی IDE</td></tr><tr id="b18"><td><code dir="ltr">*.ioc</code> تنظیم CubeMX</td><td><code dir="ltr">*.launch</code> تنظیم دیباگر</td></tr><tr id="b19"><td><code dir="ltr">.project</code>، <code dir="ltr">.cproject</code>، <code dir="ltr">.mxproject</code></td><td class="l"></td></tr><tr id="b20"><td><code dir="ltr">*.ld</code> و خود <code dir="ltr">.gitignore</code></td><td class="l"></td></tr></tbody></table></div><div class="step" id="b21"><b>قدم ۵</b><span>اولین commit</span></div><div class="term"><div class="tt0" id="b22"><i>C:\</i>Command Prompt</div><pre id="b23"><span class="p">C:\work\MotorControl&gt;</span><span class="cm">git status</span>
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	<span class="a31">.cproject</span>
+	<span class="a31">.gitignore</span>
+	<span class="a31">.project</span>
+	<span class="a31">Core/</span>
+	<span class="a31">Drivers/</span>
+	<span class="a31">MotorControl.ioc</span>
+	<span class="a31">STM32F103C8TX_FLASH.ld</span>
+
+nothing added to commit but untracked files present (use "git add" to track)</pre></div><p id="b24"><code dir="ltr">Debug/</code> و <code dir="ltr">.settings/</code> نباید توی لیست باشن. اگه هستن، اول <code dir="ltr">.gitignore</code> رو درست کن. اگه به‌جاش <code dir="ltr">.gitignore.txt</code> می‌بینی، اسمش رو عوض کن.</p><div class="term"><div class="tt0" id="b25"><i>C:\</i>Command Prompt</div><pre id="b26"><span class="p">C:\work\MotorControl&gt;</span><span class="cm">git add .</span>
+
+<span class="p">C:\work\MotorControl&gt;</span><span class="cm">git commit -m "Initial CubeMX setup for Blue Pill"</span>
+[main (root-commit) 5f46051] Initial CubeMX setup for Blue Pill
+ 7 files changed, 13 insertions(+)
+ create mode 100644 .cproject
+ create mode 100644 .gitignore
+ create mode 100644 .project
+ create mode 100644 Core/Src/main.c
+ create mode 100644 Drivers/hal.txt
+ create mode 100644 MotorControl.ioc
+ create mode 100644 STM32F103C8TX_FLASH.ld</pre></div><div class="step" id="b27"><b>قدم ۶</b><span>وصل کردن به GitHub</span></div><div class="term"><div class="tt0" id="b28"><i>C:\</i>Command Prompt</div><pre id="b29"><span class="p">C:\work\MotorControl&gt;</span><span class="cm">git remote add origin https://github.com/&lt;you&gt;/MotorControl.git</span>
+
+<span class="p">C:\work\MotorControl&gt;</span><span class="cm">git remote -v</span>
+origin	https://github.com/&lt;you&gt;/MotorControl.git (fetch)
+origin	https://github.com/&lt;you&gt;/MotorControl.git (push)
+
+<span class="p">C:\work\MotorControl&gt;</span><span class="cm">git push -u origin main</span>
+To https://github.com/&lt;you&gt;/MotorControl.git
+ * [new branch]      main -&gt; main
+branch 'main' set up to track 'origin/main'.</pre></div><p id="b30">بار اول یه پنجره‌ی ورود باز می‌شه: <code dir="ltr">Sign in with your browser</code>. بعد صفحه‌ی repo رو Refresh کن. <code dir="ltr">Core</code> و <code dir="ltr">Drivers</code> و <code dir="ltr">.ioc</code> باید باشن و <code dir="ltr">Debug</code> نه.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s3" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s2.html"><small>قبلی</small><bdi dir="rtl">تنظیم یک‌باره روی لپ‌تاپ</bdi></a><a class="next" rel="next" href="../git/s4.html"><small>بعدی</small><bdi dir="rtl">چرخه‌ی روزانه</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html" aria-current=page><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html"><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html"><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html"><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html"><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html"><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

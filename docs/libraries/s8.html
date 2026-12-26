@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>پورت کردن به یه میکرو یا پریفرال دیگه | کار با کتابخونه‌ها</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">کار با کتابخونه‌ها</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s8"><h1><span class="num">۸</span><span>پورت کردن به یه میکرو یا پریفرال دیگه</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> برد یا نمایشگر عوض شده. نباید از اول شروع کنی، فقط باید بدونی کدوم خط عوض می‌شه.</p><div class="tw" data-w=""><table class=""><thead><tr id="b2"><th>چی عوض شده؟</th><th>چی رو عوض می‌کنی؟</th><th>کجا</th></tr></thead><tbody><tr id="b3"><td>STM32 دیگه، با u8g2</td><td>هیچی، چون پل از <code dir="ltr">main.h</code> استفاده می‌کنه</td><td class="l">-</td></tr><tr id="b4"><td>STM32 دیگه، با <code dir="ltr">stm32-ssd1306</code></td><td><code dir="ltr">STM32F1</code> به خانواده‌ی جدید، مثل <code dir="ltr">STM32F4</code></td><td class="l"><code dir="ltr">ssd1306_conf.h</code></td></tr><tr id="b5"><td>I2C دیگه</td><td><code dir="ltr">hi2c1</code> به <code dir="ltr">hi2c2</code></td><td>پل (دو جا) یا فایل تنظیمات</td></tr><tr id="b6"><td>پین‌های دیگه</td><td>اسم پورت و پین</td><td>بالای <code dir="ltr">.h</code> کتابخونه</td></tr><tr id="b7"><td>چیپ نمایشگر دیگه</td><td>اسم تابع Setup</td><td>جایی که Setup صدا زده شده</td></tr><tr id="b8"><td>میکروی غیر STM32</td><td>خط‌های <code dir="ltr">HAL_...</code></td><td>فقط داخل پل</td></tr></tbody></table></div><p id="b9">ببین چقدر کمه. این نتیجه‌ی جدا بودن کتابخونه و پله.</p><h2 id="b10">اگه فایل HAL رو مستقیم include کرده</h2><p id="b11">بعضی کتابخونه‌ها به‌جای <code dir="ltr">main.h</code> نوشتن <code dir="ltr">stm32f4xx_hal.h</code>. روی F103 این فایل وجود نداره. اسم درست رو از پوشه‌ی HAL پروژه‌ی خودت بخون:</p><pre class="dia" dir="ltr" id="b12">Drivers/STM32F1xx_HAL_Driver     -&gt;     #include "stm32f1xx_hal.h"
+or, works on every STM32:               #include "main.h"</pre><div class="try"><p id="b13"><strong>خودت امتحان کن:</strong> نمایشگرت رو از PB6/PB7 به I2C2 بردی. توی پل u8g2 کدوم دو جا عوض می‌شه؟</p><p class="ta" id="b14"><strong>جواب:</strong> خط <code dir="ltr">extern</code> توی <code dir="ltr">u8g2_stm32_hal.h</code> و آرگومان اول <code dir="ltr">HAL_I2C_Master_Transmit</code> توی <code dir="ltr">u8g2_stm32_hal.c</code>.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="libraries/s8" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../libraries/s7.html"><small>قبلی</small><bdi dir="rtl">نمونه‌ی د: از طریق CubeMX (FreeRTOS)</bdi></a><a class="next" rel="next" href="../libraries/s9.html"><small>بعدی</small><bdi dir="rtl">انتخاب کتابخونه</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">کار با کتابخونه‌ها</a></h2><span class="prog" data-book="libraries"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="libraries/s1"><a href="s1.html"><span class="n">۱</span><span>کتابخونه، پل و فایل تنظیمات چیه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s2"><a href="s2.html"><span class="n">۲</span><span>دستورالعمل ۷ قدمی اضافه کردن کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s3"><a href="s3.html"><span class="n">۳</span><span>تله‌ها: وقتی build یا برنامه کار نمی‌کنه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s4"><a href="s4.html"><span class="n">۴</span><span>نمونه‌ی الف: کتابخونه‌ی کوچیک (RC522، SPI)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s5"><a href="s5.html"><span class="n">۵</span><span>نمونه‌ی ب: کتابخونه‌ی بزرگ با پل (u8g2، روی I2C)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s6"><a href="s6.html"><span class="n">۶</span><span>نمونه‌ی ج: با فایل تنظیمات (stm32-ssd1306)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s7"><a href="s7.html"><span class="n">۷</span><span>نمونه‌ی د: از طریق CubeMX (FreeRTOS)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s8"><a href="s8.html" aria-current=page><span class="n">۸</span><span>پورت کردن به یه میکرو یا پریفرال دیگه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s9"><a href="s9.html"><span class="n">۹</span><span>انتخاب کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s10"><a href="s10.html"><span class="n">۱۰</span><span>روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s11"><a href="s11.html"><span class="n">۱۱</span><span>چک‌لیست یه‌صفحه‌ای</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

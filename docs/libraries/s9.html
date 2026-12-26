@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>انتخاب کتابخونه | کار با کتابخونه‌ها</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">کار با کتابخونه‌ها</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s9"><h1><span class="num">۹</span><span>انتخاب کتابخونه</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> برای هر ماژول چند کتابخونه هست. کدومش ارزش وقتت رو داره؟</p><p id="b2">قبل از دانلود، این سؤال‌ها رو جواب بده. معمولاً پنج دقیقه با صفحه‌ی GitHub کافیه:</p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th>سؤال</th><th>کجا رو نگاه کنی؟</th></tr></thead><tbody><tr id="b4"><td>ماژول و میکروی من رو پشتیبانی می‌کنه؟</td><td class="l">README</td></tr><tr id="b5"><td>برای HAL نوشته شده یا Arduino؟</td><td>فایل‌های <code dir="ltr">.cpp</code> و <code dir="ltr">Wire.h</code> یعنی Arduino</td></tr><tr id="b6"><td>هنوز نگهداری می‌شه؟</td><td>تاریخ آخرین تغییر، جواب دادن به issueها</td></tr><tr id="b7"><td>مثال داره؟</td><td>پوشه‌ی <code dir="ltr">examples</code></td></tr><tr id="b8"><td>توی Flash و RAM من جا می‌شه؟</td><td>یه build آزمایشی</td></tr><tr id="b9"><td>اجازه‌ی استفاده‌ی تجاری می‌ده؟</td><td>فایل <code dir="ltr">LICENSE</code>. اگه نیست، اجازه‌ای هم داده نشده</td></tr><tr id="b10"><td>توی شرکت قبلاً چی استفاده شده؟</td><td>از همکارت بپرس. معمولاً همون</td></tr></tbody></table></div><h2 id="b11">برای نمایشگر</h2><div class="tw" data-w=""><table class="nar"><thead><tr id="b12"><th>گزینه</th><th>کِی</th></tr></thead><tbody><tr id="b13"><td class="l">u8g2</td><td>نمایشگر تک‌رنگ، متن و منو، فونت‌های زیاد</td></tr><tr id="b14"><td class="l">stm32-ssd1306</td><td>فقط SSD1306 روی STM32، ساده و کوچیک</td></tr><tr id="b15"><td class="l">LVGL</td><td>نمایشگر رنگی و لمسی با دکمه و منوی گرافیکی</td></tr><tr id="b16"><td>کد خودت</td><td>فقط چند عدد، یا وقتی کتابخونه‌ی مناسبی نیست</td></tr></tbody></table></div><div class="try"><p id="b17"><strong>خودت امتحان کن:</strong> سه تا کتابخونه‌ی RC522 پیدا کردی: یکی <code dir="ltr">.cpp</code> با ۵۰۰۰ ستاره، یکی برای HAL بدون <code dir="ltr">LICENSE</code>، یکی برای HAL با MIT و بدون ستاره. برای پروژه‌ای که توی GitHub می‌ذاری کدوم؟</p><p class="ta" id="b18"><strong>جواب:</strong> سومی. اولی برای Arduino هست و دومی اجازه‌ی استفاده نداده. چون سومی ستاره نداره، کدش رو قبل از استفاده بخون.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="libraries/s9" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../libraries/s8.html"><small>قبلی</small><bdi dir="rtl">پورت کردن به یه میکرو یا پریفرال دیگه</bdi></a><a class="next" rel="next" href="../libraries/s10.html"><small>بعدی</small><bdi dir="rtl">روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">کار با کتابخونه‌ها</a></h2><span class="prog" data-book="libraries"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="libraries/s1"><a href="s1.html"><span class="n">۱</span><span>کتابخونه، پل و فایل تنظیمات چیه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s2"><a href="s2.html"><span class="n">۲</span><span>دستورالعمل ۷ قدمی اضافه کردن کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s3"><a href="s3.html"><span class="n">۳</span><span>تله‌ها: وقتی build یا برنامه کار نمی‌کنه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s4"><a href="s4.html"><span class="n">۴</span><span>نمونه‌ی الف: کتابخونه‌ی کوچیک (RC522، SPI)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s5"><a href="s5.html"><span class="n">۵</span><span>نمونه‌ی ب: کتابخونه‌ی بزرگ با پل (u8g2، روی I2C)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s6"><a href="s6.html"><span class="n">۶</span><span>نمونه‌ی ج: با فایل تنظیمات (stm32-ssd1306)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s7"><a href="s7.html"><span class="n">۷</span><span>نمونه‌ی د: از طریق CubeMX (FreeRTOS)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s8"><a href="s8.html"><span class="n">۸</span><span>پورت کردن به یه میکرو یا پریفرال دیگه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s9"><a href="s9.html" aria-current=page><span class="n">۹</span><span>انتخاب کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s10"><a href="s10.html"><span class="n">۱۰</span><span>روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s11"><a href="s11.html"><span class="n">۱۱</span><span>چک‌لیست یه‌صفحه‌ای</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

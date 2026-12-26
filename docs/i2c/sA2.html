@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چک‌لیست قبل از Run | I2C: دو سیم برای همه</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">I2C: دو سیم برای همه</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="sA2"><h1><span class="num">ب</span><span>چک‌لیست قبل از Run</span></h1><h2 id="b1">سیم</h2><ul><li id="b2">SCL به SCL و SDA به SDA. اینجا چیزی ضربدری نیست.</li><li id="b3">GND مشترک و تغذیه‌ی 3.3 ولت.</li><li id="b4">pull-up روی ماژول هست، یا خودت 4.7k گذاشتی.</li></ul><h2 id="b5">کد</h2><ul><li id="b6">اسکن اجرا شده و آدرس رو دیدی.</li><li id="b7"><code dir="ltr">&lt;&lt; 1</code> توی همه‌ی صدا زدن‌ها هست، یا فقط داخل درایور.</li><li id="b8">جواب هر تابع با <code dir="ltr">== HAL_OK</code> چک شده.</li><li id="b9">اول رجیستر شناسه خونده شده، بعد داده.</li><li id="b10">سنسور بیدار شده.</li><li id="b11">بایت بالا و پایین درست چسبیدن، با <code dir="ltr">(int16_t)</code>.</li></ul><h2 id="b12">محصول</h2><ul><li id="b13"><code dir="ltr">i2c_recover</code> هم اول برنامه هست، هم بعد از خطا.</li><li id="b14">معلومه اگه سنسور قطع شد چی نشون داده می‌شه.</li></ul></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="i2c/sA2" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../i2c/sA1.html"><small>قبلی</small><bdi dir="rtl">مرجع سریع</bdi></a><a class="next" rel="next" href="../i2c/sA3.html"><small>بعدی</small><bdi dir="rtl">عیب‌یابی</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">I2C: دو سیم برای همه</a></h2><span class="prog" data-book="i2c"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="i2c/sI0"><a href="sI0.html"><span class="n">I0</span><span>قبل از شروع: سیم‌ها، آدرس و CubeMX</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI1"><a href="sI1.html"><span class="n">I1</span><span>اسکن: کی روی باسه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI2"><a href="sI2.html"><span class="n">I2</span><span>دستور به OLED، بدون کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI3"><a href="sI3.html"><span class="n">I3</span><span>دستور با پارامتر: روشنایی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI4"><a href="sI4.html"><span class="n">I4</span><span>خوندن یه رجیستر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI5"><a href="sI5.html"><span class="n">I5</span><span>عوض کردن یه بیت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI6"><a href="sI6.html"><span class="n">I6</span><span>چند بایت پشت سر هم: شتاب سه محور</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI7"><a href="sI7.html"><span class="n">I7</span><span>درایور کوچیک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI8"><a href="sI8.html"><span class="n">I8</span><span>خطا و باس گیرکرده</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI9"><a href="sI9.html"><span class="n">I9</span><span>درایور توی فایل خودش</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sI10"><a href="sI10.html"><span class="n">I10</span><span>پروژه‌ی آخر: تراز دیجیتال</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sC1"><a href="sC1.html"><span class="n">C1</span><span>EEPROM: یادش بمونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sC2"><a href="sC2.html"><span class="n">C2</span><span>صفحه‌ی OLED با DMA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sC3"><a href="sC3.html"><span class="n">C3</span><span>دستگاه بدون رجیستر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sC4"><a href="sC4.html"><span class="n">C4</span><span>دو دستگاه با یه آدرس</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sC5"><a href="sC5.html"><span class="n">C5</span><span>I2C، SPI یا UART؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sA1"><a href="sA1.html"><span class="n">الف</span><span>مرجع سریع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sA2"><a href="sA2.html" aria-current=page><span class="n">ب</span><span>چک‌لیست قبل از Run</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="i2c/sA3"><a href="sA3.html"><span class="n">ج</span><span>عیب‌یابی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

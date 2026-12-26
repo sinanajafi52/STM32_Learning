@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>refresh کجا؟ | Watchdog و علت Reset</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Watchdog و علت Reset</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s5"><h1><span class="num">۵</span><span>refresh کجا؟</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> جای اشتباه یعنی watchdog روشنه، ولی هیچ‌وقت گیر کردن رو نمی‌فهمه.</p><div class="rule" id="b2"><strong>قانون</strong><p id="b3">یه جا، آخر حلقه‌ی اصلی، بعد از همه‌ی کارها. یعنی «این دور سالم تموم شد».</p></div><div class="tw" data-w=""><table class=""><thead><tr id="b4"><th>جای اشتباه</th><th>چرا؟</th></tr></thead><tbody><tr id="b5"><td>داخل وقفه‌ی تایمر</td><td>وقفه حتی وقتی حلقه گیر کرده اجرا می‌شه. پس watchdog هیچ‌وقت خبردار نمی‌شه</td></tr><tr id="b6"><td>داخل یه <code dir="ltr">while</code> که منتظر چیزیه</td><td>اگه اون چیز هیچ‌وقت نیاد، تا ابد refresh می‌شه</td></tr><tr id="b7"><td>چند جا توی کد</td><td>معلوم نیست کدوم بخش گیر کرده و کدوم داره نجاتش می‌ده</td></tr></tbody></table></div><p id="b8">کد زیر ظاهراً بی‌ضرره، ولی watchdog رو بی‌فایده می‌کنه:</p><div class="ide" dir="ltr" id="b10"><div class="tabs" id="b9"><span class="tab"><span class="fico">c</span>main.c<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"><i class="c">// WRONG: the timer interrupt keeps running while the main loop is stuck</i></span></div><div class="ln"><span class="g">2</span><span class="x"><b class="k">void</b> <b class="f">HAL_TIM_PeriodElapsedCallback</b>(TIM_HandleTypeDef *htim)</span></div><div class="ln"><span class="g">3</span><span class="x">{</span></div><div class="ln"><span class="g">4</span><span class="x">    <b class="f">HAL_IWDG_Refresh</b>(&amp;hiwdg);</span></div><div class="ln"><span class="g">5</span><span class="x">}</span></div></div></div><p id="b11"><strong>یه کار واقعاً طولانیه؟</strong> مثلاً پاک کردن چند صفحه‌ی Flash. کار رو تیکه‌تیکه کن و بین تیکه‌ها refresh بزن. هر تیکه باید پایان مشخص داشته باشه.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="watchdog-reset/s5" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../watchdog-reset/s4.html"><small>قبلی</small><bdi dir="rtl">کد: فقط سه تیکه</bdi></a><a class="next" rel="next" href="../watchdog-reset/s6.html"><small>بعدی</small><bdi dir="rtl">پرچم‌های reset</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Watchdog و علت Reset</a></h2><span class="prog" data-book="watchdog-reset"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="watchdog-reset/s1"><a href="s1.html"><span class="n">۱</span><span>watchdog چیه و چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s2"><a href="s2.html"><span class="n">۲</span><span>IWDG و WWDG</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s3"><a href="s3.html"><span class="n">۳</span><span>CubeMX و حساب کردن timeout</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s4"><a href="s4.html"><span class="n">۴</span><span>کد: فقط سه تیکه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s5"><a href="s5.html" aria-current=page><span class="n">۵</span><span>refresh کجا؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s6"><a href="s6.html"><span class="n">۶</span><span>پرچم‌های reset</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s7"><a href="s7.html"><span class="n">۷</span><span>ماژول reset_reason</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s8"><a href="s8.html"><span class="n">۸</span><span>const char * در برابر آرایه و strcpy</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s9"><a href="s9.html"><span class="n">۹</span><span>تله‌ها و چک‌لیست</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست روی برد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s11"><a href="s11.html"><span class="n">۱۱</span><span>تمرین‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="watchdog-reset/s12"><a href="s12.html"><span class="n">۱۲</span><span>WWDG (اهمیت کمتر برای جونیور)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

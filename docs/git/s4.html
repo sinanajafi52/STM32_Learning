@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چرخه‌ی روزانه | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s4"><h1><span class="num">۴</span><span>چرخه‌ی روزانه</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> بیشتر روزها فقط همین چهار دستور رو لازم داری.</p><div class="tw" data-w=""><table class="cmds"><tr id="b2"><td class="cc">git status</td><td class="cn">چی عوض شده؟</td></tr><tr id="b3"><td class="cc">git add .</td><td class="cn">همه رو انتخاب کن، به‌جز چیزهای <code dir="ltr">.gitignore</code></td></tr><tr id="b4"><td class="cc">git commit -m "Add display module"</td><td class="cn">عکس بگیر</td></tr><tr id="b5"><td class="cc">git push</td><td class="cn">بفرست به GitHub</td></tr></table></div><h2 id="b6">کِی commit کنم؟</h2><ul><li id="b7">یه قدم کوچیک تموم شد و build می‌شه. مثلاً «OLED متن نشون می‌ده».</li><li id="b8">کدی که build نمی‌شه رو روی <code dir="ltr">main</code> نذار. branch جدا یا stash.</li><li id="b9">آخر هر جلسه حتماً push کن. لپ‌تاپ خراب می‌شه، GitHub می‌مونه.</li></ul><h2 id="b10">پیام خوب</h2><div class="tw" data-w=""><table class="nar"><thead><tr id="b11"><th>خوب</th><th>بد</th></tr></thead><tbody><tr id="b12"><td class="l"><code dir="ltr">Add display module</code></td><td class="l"><code dir="ltr">update</code></td></tr><tr id="b13"><td class="l"><code dir="ltr">Fix timeout bug in edit mode</code></td><td class="l"><code dir="ltr">fixed stuff</code></td></tr><tr id="b14"><td class="l"><code dir="ltr">Move motor control to PWM</code></td><td class="l"><code dir="ltr">changes</code></td></tr><tr id="b15"><td class="l"><code dir="ltr">Add u8g2 library and OLED test</code></td><td class="l"><code dir="ltr">final version 2 really final</code></td></tr></tbody></table></div><p id="b16">یه تست ساده: پیام باید جمله‌ی «این commit قراره ...» رو کامل کنه.</p><h2 id="b17">تمرین‌های این فایل</h2><p id="b18">چهار تمرین پشت سر هم هستن و همه توی یه پوشه‌ی آزمایشی انجام می‌شن. هیچ‌کدوم به GitHub یا پروژه‌ی واقعی دست نمی‌زنن.</p><div class="ex"><div class="exh" id="b19"><span class="exn">تمرین 1</span><span class="ext">اولین commit</span></div><p id="b20">یه پوشه به اسم <code dir="ltr">git-test</code> بساز و توش <code dir="ltr">git init -b main</code> بزن.</p><p id="b21">یه فایل <code dir="ltr">config.h</code> با یه خط بساز: <code dir="ltr">#define MAX_RPM 300</code>. ته خط Enter بزن و ذخیره کن.</p><p id="b22">فایل رو commit کن و تاریخچه رو ببین.</p><p class="ch" id="b23"><strong>چالش:</strong> اگه <code dir="ltr">git add</code> رو یادت بره و مستقیم commit بزنی، چی می‌شه؟</p></div><button aria-expanded="false" class="solbtn" data-ui="" type="button">نمایش راه‌حل</button><div class="solution"><div class="sol" id="b24">حل مسئله</div><div class="tw" data-w=""><table class="cmds"><tr id="b25"><td class="cc">mkdir git-test</td><td class="cn"></td></tr><tr id="b26"><td class="cc">cd git-test</td><td class="cn"></td></tr><tr id="b27"><td class="cc">git init -b main</td><td class="cn">پوشه حالا یه repo هست</td></tr><tr id="b28"><td class="cc">notepad config.h</td><td class="cn">خط رو بنویس، Enter، ذخیره</td></tr></table></div><div class="term"><div class="tt0" id="b29"><i>C:\</i>Command Prompt</div><pre id="b30"><span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -m "Add speed limit"</span>
+On branch main
+
+Initial commit
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	<span class="a31">config.h</span>
+
+nothing added to commit but untracked files present (use "git add" to track)</pre></div><p class="ans" id="b31"><strong>جواب چالش:</strong> هیچ commitی ساخته نمی‌شه و Git خودش می‌گه چی کم بوده. این خطا چیزی رو خراب نمی‌کنه.</p></div><div class="term"><div class="tt0" id="b32"><i>C:\</i>Command Prompt</div><pre id="b33"><span class="p">C:\work\git-test&gt;</span><span class="cm">git add .</span>
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -m "Add speed limit"</span>
+[main (root-commit) 56c5544] Add speed limit
+ 1 file changed, 1 insertion(+)
+ create mode 100644 config.h
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git log --oneline</span>
+<span class="a33">56c5544</span> Add speed limit</pre></div><p id="b34">عدد اول خط آخر hash هست. مال تو فرق داره، چون از اسم و زمان هم ساخته می‌شه.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s4" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s3.html"><small>قبلی</small><bdi dir="rtl">پروژه‌ی جدید STM32 به GitHub</bdi></a><a class="next" rel="next" href="../git/s5.html"><small>بعدی</small><bdi dir="rtl">دیدن تاریخچه و تغییرها</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html"><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html" aria-current=page><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html"><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html"><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html"><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html"><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

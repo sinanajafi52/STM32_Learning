@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>کارآگاه باش، حدس نزن | عیب‌یابی: پیداش کن، حدس نزن</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">عیب‌یابی: پیداش کن، حدس نزن</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s1"><h1><span class="num">۱</span><span>کارآگاه باش، حدس نزن</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> برنامه کار نمی‌کرد. سه جا رو عوض کردم، حالا یه چیز دیگه هم خراب شده.</p><p id="b2">باگ همیشه دلیل داره، حتی اگه عجیب به نظر بیاد. به جای عوض کردن شانسی کد، مثل کارآگاه جلو برو: مدرک جمع کن، دایره رو کوچیک کن، بعد دستگیرش کن.</p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th>قدم</th><th>سؤال</th><th>مثال</th></tr></thead><tbody><tr id="b4"><td>1. دقیق توصیف کن</td><td>چی باید بشه و چی می‌شه؟</td><td>باید 100 چاپ کنه، 36 چاپ می‌کنه</td></tr><tr id="b5"><td>2. تکرارش کن</td><td>هر بار می‌شه یا گاهی؟ با چه کاری؟</td><td>هر بار، از همون اول</td></tr><tr id="b6"><td>3. نصف کن</td><td>تا کجای مسیر درسته؟</td><td>نمونه‌ها درستن، میانگین غلطه</td></tr><tr id="b7"><td>4. یه تغییر، یه آزمایش</td><td>حدسم درست بود؟</td><td>نوع <code dir="ltr">sum</code> رو عوض کردم، 100 شد</td></tr></tbody></table></div><h2 id="b8">نصف کردن</h2><p id="b9">هر برنامه یه مسیره. به جای نگاه کردن از اول تا آخر، <strong>وسط</strong> مسیر رو چک کن. نصف مسیر با یه نگاه کنار می‌ره.</p><pre class="dia" dir="ltr" id="b10">pot  -&gt;  ADC  -&gt;  calculation  -&gt;  CCR  -&gt;  pin  -&gt;  LED
+
+                  look here first
+                  number right?  the bug is on the right side
+                  number wrong?  the bug is on the left side</pre><div class="rule" id="b11"><strong>قانون</strong><p id="b12">هر بار فقط <strong>یه</strong> چیز رو عوض کن. اگه کمکی نکرد، برش گردون، بعد سراغ حدس بعدی برو.</p></div><h2 id="b13">«دیروز کار می‌کرد»</h2><p id="b14">پس باگ توی چیزیه که از دیروز عوض شده. Git دقیقاً همون رو نشونت می‌ده:</p><pre class="dia" dir="ltr" id="b15">git diff            what changed since the last commit
+git stash           put my changes away, build and test the old version
+git stash pop       bring my changes back</pre><div class="ex"><div class="exh" id="b16"><span class="exn">تمرین 1</span><span class="ext">کجای مسیر؟</span></div><p id="b17">دکمه رو می‌زنی و باید توی ترمینال <code dir="ltr">pressed</code> بیاد. هیچی نمیاد.</p><p id="b18">مسیر: دکمه، پین، وقفه، پرچم، main، printf، ترمینال. اولین جایی که چک می‌کنی کجاست و چطور؟</p><p class="ch" id="b19"><strong>چالش:</strong> اگه توی callback یه LED روشن کنی و روشن بشه، کدوم نصف سالمه؟</p></div><button aria-expanded="false" class="solbtn" data-ui="" type="button">نمایش راه‌حل</button><div class="solution"><div class="sol" id="b20">حل مسئله</div><p id="b21">وسط مسیر، یعنی پرچم. توی callback یه breakpoint بذار و دکمه رو بزن:</p><div class="tw" data-w=""><table class=""><thead><tr id="b22"><th>چی شد؟</th><th>یعنی</th><th>بعد کجا؟</th></tr></thead><tbody><tr id="b23"><td>برنامه ایستاد</td><td>دکمه، پین و وقفه سالمن</td><td>main و printf</td></tr><tr id="b24"><td>نایستاد</td><td>مشکل قبل از پرچمه</td><td>پین، EXTI، NVIC</td></tr></tbody></table></div><p class="ans" id="b25"><strong>جواب چالش:</strong> نصف اول: دکمه، پین، وقفه و اسم callback. باگ توی پرچم، main یا printf هست.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="debugging/s1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../uart/sZ2.html"><small>قبلی</small><bdi dir="rtl">UART</bdi>: <bdi dir="rtl">مرجع سریع</bdi></a><a class="next" rel="next" href="../debugging/s2.html"><small>بعدی</small><bdi dir="rtl">پیام‌های کامپایلر</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">عیب‌یابی: پیداش کن، حدس نزن</a></h2><span class="prog" data-book="debugging"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="debugging/s1"><a href="s1.html" aria-current=page><span class="n">۱</span><span>کارآگاه باش، حدس نزن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s2"><a href="s2.html"><span class="n">۲</span><span>پیام‌های کامپایلر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s3"><a href="s3.html"><span class="n">۳</span><span>نگه‌داشتن و قدم زدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s4"><a href="s4.html"><span class="n">۴</span><span>دیدن و عوض کردن متغیرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s5"><a href="s5.html"><span class="n">۵</span><span>breakpoint هوشمند</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s6"><a href="s6.html"><span class="n">۶</span><span>نگاه به رجیسترها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s7"><a href="s7.html"><span class="n">۷</span><span>HardFault، با دیباگر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s8"><a href="s8.html"><span class="n">۸</span><span>HardFault، بدون دیباگر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s9"><a href="s9.html"><span class="n">۹</span><span>گیر کردن بدون HardFault</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s10"><a href="s10.html"><span class="n">۱۰</span><span>printf با حساب و کتاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s11"><a href="s11.html"><span class="n">۱۱</span><span>دیدن سیگنال روی پین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s12"><a href="s12.html"><span class="n">۱۲</span><span>تله‌های خود دیباگر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s13"><a href="s13.html"><span class="n">۱۳</span><span>شش پرونده</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/s14"><a href="s14.html"><span class="n">۱۴</span><span>پروژه: پنج باگ در یک برنامه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/sZ1"><a href="sZ1.html"><span class="n">الف</span><span>علامت، اولین چک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="debugging/sZ2"><a href="sZ2.html"><span class="n">ب</span><span>کلیدها و پنجره‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

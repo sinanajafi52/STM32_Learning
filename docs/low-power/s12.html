@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چک‌لیست قبل از خوابیدن | Low Power: حالت‌های کم‌مصرف</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Low Power: حالت‌های کم‌مصرف</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s12"><h1><span class="num">۱۲</span><span>چک‌لیست قبل از خوابیدن</span></h1><div class="tw" data-w=""><table class=""><thead><tr id="b1"><th class="l"></th><th>چک کن</th></tr></thead><tbody><tr id="b2"><td><strong>حالت</strong></td><td>سرعت جواب، حفظ حافظه و مصرف رو سنجیدم؟</td></tr><tr id="b3"><td><strong>بیدارکننده</strong></td><td>برای Stop روی EXTI هست؟ برای Standby روی PA0 یا RTC؟</td></tr><tr id="b4"><td class="l"><strong>watchdog</strong></td><td>خواب کوتاه‌تر از timeout هست، با فاصله‌ی کافی؟</td></tr><tr id="b5"><td><strong>کار نیمه‌تموم</strong></td><td>ارسال <code dir="ltr">_IT</code> یا DMA تموم شده؟ موتور خاموشه؟</td></tr><tr id="b6"><td><strong>تیک</strong></td><td><code dir="ltr">HAL_SuspendTick</code> قبل و <code dir="ltr">HAL_ResumeTick</code> بعد؟</td></tr><tr id="b7"><td><strong>بعد از Stop</strong></td><td><code dir="ltr">SystemClock_Config</code> قبل از هر printf؟</td></tr><tr id="b8"><td><strong>قبل از Standby</strong></td><td>داده ذخیره شده؟ پرچم <code dir="ltr">WU</code> پاک شده؟</td></tr><tr id="b9"><td><strong>اول برنامه</strong></td><td>پرچم <code dir="ltr">SB</code> چک و پاک می‌شه؟</td></tr><tr id="b10"><td><strong>تست</strong></td><td>با Run، نه Debug، و روی UART؟</td></tr></tbody></table></div><h2 id="b11">گیر کردی؟</h2><div class="tw" data-w=""><table class=""><thead><tr id="b12"><th>چی می‌بینی؟</th><th>احتمالاً</th></tr></thead><tbody><tr id="b13"><td>اصلاً نمی‌خوابه</td><td>SysTick روشنه، یا پرچم <code dir="ltr">WU</code> پاک نشده</td></tr><tr id="b14"><td>بعد از بیدار شدن گیر می‌کنه</td><td><code dir="ltr">HAL_ResumeTick</code> فراموش شده و توی <code dir="ltr">HAL_Delay</code> مونده</td></tr><tr id="b15"><td>بعد از بیدار شدن حروف درهم میاد</td><td><code dir="ltr">SystemClock_Config</code> فراموش شده</td></tr><tr id="b16"><td>با دکمه بیدار نمی‌شه</td><td>پایه روی EXTI نیست، یا NVIC تیک نخورده</td></tr><tr id="b17"><td>هر چند ثانیه خودش reset می‌شه</td><td class="l">watchdog</td></tr><tr id="b18"><td>پروگرامر وصل نمی‌شه</td><td>چیپ خوابه. RESET رو نگه دار و Run بزن</td></tr><tr id="b19"><td>مصرف هنوز چند میلی‌آمپره</td><td>LED و رگولاتور خود برد</td></tr></tbody></table></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="low-power/s12" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../low-power/s11.html"><small>قبلی</small><bdi dir="rtl">تنظیمات CubeMX مرتبط</bdi></a><a class="next" rel="next" href="../python/s1.html"><small>بعدی</small><bdi dir="rtl">Python برای Embedded</bdi>: <bdi dir="rtl">پایه: C در برابر Python</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Low Power: حالت‌های کم‌مصرف</a></h2><span class="prog" data-book="low-power"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="low-power/s1"><a href="s1.html"><span class="n">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s2"><a href="s2.html"><span class="n">۲</span><span>حالت Sleep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s3"><a href="s3.html"><span class="n">۳</span><span>حالت Stop</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s4"><a href="s4.html"><span class="n">۴</span><span>حالت Standby</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s5"><a href="s5.html"><span class="n">۵</span><span>جدول مقایسه و قانون انتخاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s6"><a href="s6.html"><span class="n">۶</span><span>Low Power و watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s7"><a href="s7.html"><span class="n">۷</span><span>RTC در حد لازم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s8"><a href="s8.html"><span class="n">۸</span><span>چی می‌تونه بیدار کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s9"><a href="s9.html"><span class="n">۹</span><span>نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست‌های عملی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s11"><a href="s11.html"><span class="n">۱۱</span><span>تنظیمات CubeMX مرتبط</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s12"><a href="s12.html" aria-current=page><span class="n">۱۲</span><span>چک‌لیست قبل از خوابیدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>حل کردن merge conflict | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s11"><h1><span class="num">۱۱</span><span>حل کردن merge conflict</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> دو branch یه خط رو دو جور عوض کردن. Git نمی‌تونه حدس بزنه کدوم درسته و از تو می‌پرسه.</p><p id="b2">conflict خطا نیست، یه سؤاله. بهترین راه یاد گرفتنش اینه که یه بار خودت بسازیش:</p><div class="ex"><div class="exh" id="b3"><span class="exn">تمرین 4</span><span class="ext">ساختن و حل کردن یه conflict</span></div><p id="b4">توی <code dir="ltr">git-test</code>، branch <code dir="ltr">fix/limit</code> رو بساز و <code dir="ltr">MAX_RPM</code> رو بکن 250. commit کن.</p><p id="b5">برگرد به <code dir="ltr">main</code> و همون خط رو بکن 280. اینجا هم commit کن.</p><p id="b6">حالا <code dir="ltr">fix/limit</code> رو merge کن و conflict رو حل کن.</p><p class="ch" id="b7"><strong>چالش:</strong> کدوم عدد درسته، 250 یا 280؟</p></div><button aria-expanded="false" class="solbtn" data-ui="" type="button">نمایش راه‌حل</button><div class="solution"><div class="sol" id="b8">حل مسئله</div><p id="b9"><strong>ساختنش:</strong></p><div class="term"><div class="tt0" id="b10"><i>C:\</i>Command Prompt</div><pre id="b11"><span class="p">C:\work\git-test&gt;</span><span class="cm">git switch -c fix/limit</span>
+Switched to a new branch 'fix/limit'</pre></div><p id="b12"><code dir="ltr">MAX_RPM</code> رو بکن 250 و ذخیره کن.</p><div class="term"><div class="tt0" id="b13"><i>C:\</i>Command Prompt</div><pre id="b14"><span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -am "Lower speed limit to 250"</span>
+[fix/limit 9d71700] Lower speed limit to 250
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git switch main</span>
+Switched to branch 'main'</pre></div><p id="b15">حالا همون خط رو بکن 280 و ذخیره کن.</p><div class="term"><div class="tt0" id="b16"><i>C:\</i>Command Prompt</div><pre id="b17"><span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -am "Set speed limit to 280"</span>
+[main c2a88f5] Set speed limit to 280
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git merge fix/limit</span>
+Auto-merging config.h
+CONFLICT (content): Merge conflict in config.h
+Automatic merge failed; fix conflicts and then commit the result.</pre></div><p id="b18"><strong>خوندنش:</strong> Git هر دو نسخه رو توی فایل گذاشته.</p><div class="term"><div class="tt0" id="b19"><i>C:\</i>Command Prompt</div><pre id="b20"><span class="p">C:\work\git-test&gt;</span><span class="cm">type config.h</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+#define MAX_RPM 280
+=======
+#define MAX_RPM 250
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; fix/limit
+#define MIN_RPM 20
+#define RAMP_MS 500</pre></div><div class="tw" data-w=""><table class="nar"><thead><tr id="b21"><th>خط</th><th>یعنی</th></tr></thead><tbody><tr id="b22"><td>از <code dir="ltr">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> تا <code dir="ltr">=======</code></td><td>نسخه‌ی جایی که هستی، اینجا <code dir="ltr">main</code></td></tr><tr id="b23"><td>از <code dir="ltr">=======</code> تا <code dir="ltr">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code></td><td>نسخه‌ای که داره میاد</td></tr></tbody></table></div><p id="b24"><strong>حلش:</strong> فایل رو باز کن، خط درست رو نگه دار و هر سه خط علامت رو پاک کن. اینجا 250 رو نگه می‌داریم:</p><div class="ide" dir="ltr" id="b26"><div class="tabs" id="b25"><span class="tab"><span class="fico">c</span>config.h<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"><b class="k">#define</b> MAX_RPM 250</span></div><div class="ln"><span class="g">2</span><span class="x"><b class="k">#define</b> MIN_RPM 20</span></div><div class="ln"><span class="g">3</span><span class="x"><b class="k">#define</b> RAMP_MS 500</span></div></div></div><p id="b27">توی پروژه‌ی واقعی، همین‌جا build کن. بعد به Git بگو حل شد:</p><div class="term"><div class="tt0" id="b28"><i>C:\</i>Command Prompt</div><pre id="b29"><span class="p">C:\work\git-test&gt;</span><span class="cm">git add config.h</span>
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -m "Merge fix/limit, keep 250"</span>
+[main 191dd29] Merge fix/limit, keep 250
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git log --oneline --graph</span>
+*   <span class="a33">191dd29</span> Merge fix/limit, keep 250
+<span class="a31">|</span><span class="a32">\</span>  
+<span class="a31">|</span> * <span class="a33">9d71700</span> Lower speed limit to 250
+* <span class="a32">|</span> <span class="a33">c2a88f5</span> Set speed limit to 280
+<span class="a32">|</span><span class="a32">/</span>  
+* <span class="a33">640a5ce</span> Add ramp time
+* <span class="a33">f71ff7b</span> Add minimum speed
+* <span class="a33">56c5544</span> Add speed limit</pre></div><p class="ans" id="b30"><strong>جواب چالش:</strong> Git نمی‌دونه و از کد هم معلوم نیست. باید بدونی چرا هر کدوم عوض شده: دیتاشیت موتور، تست روی برد، یا سؤال از همکارت. گاهی هم جواب ترکیب هر دو طرفه.</p></div><p id="b31">پشیمون شدی و هنوز commit نکردی؟</p><div class="tw" data-w=""><table class="cmds"><tr id="b32"><td class="cc">git merge --abort</td><td class="cn">merge لغو می‌شه و برمی‌گردی به قبلش</td></tr></table></div><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b33">جا گذاشتن یکی از خط‌های <code dir="ltr">&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>، <code dir="ltr">=======</code> یا <code dir="ltr">&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>: کد build نمی‌شه.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b34">«همیشه نسخه‌ی من رو نگه دار»: ممکنه رفع باگ همکارت رو پاک کنی.</p></div></div><p id="b35">برای کمتر شدنش: commit کوچیک، branch کوتاه، و pull قبل از شروع کار.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s11" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s10.html"><small>قبلی</small><bdi dir="rtl">عیب‌یابی: پیام‌های خطا</bdi></a><a class="next" rel="next" href="../git/s12.html"><small>بعدی</small><bdi dir="rtl">کدبوک</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html"><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html"><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html"><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html"><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html" aria-current=page><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html"><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="cheat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>I2C CheatSheet</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style media="screen">.cheat .pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;display:flex;flex-direction:column;overflow:hidden}
+.cheat .pg:last-child{}
+.cheat h1{font-size:1.667rem;margin:0 0 0.575rem;color:var(--f-1f3a5f);display:flex;align-items:baseline;gap:1.15rem;line-height:1.3}
+.cheat h1 small{font-size:1.058rem;font-weight:500;color:var(--f-5b677a)}
+.cheat .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0.805rem;direction:ltr}
+.cheat .bar{grid-column:1/-1;font:700 0.7935rem/1.5 J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.069rem 0.805rem;direction:ltr!important}
+.cheat .h2{margin-top:0.805rem}
+.cheat .b h3,.cheat .b p{}
+.cheat .g>*{direction:rtl;border-left:1px solid var(--l-cfd7e3);border-right:1px solid var(--l-cfd7e3)}
+.cheat .hd{background:var(--b-1f3a5f);color:var(--f-ffffff);padding:0.345rem 0.805rem;display:flex;justify-content:space-between;align-items:baseline;gap:0.69rem}
+.cheat .hd b{font-size:1.219rem;white-space:nowrap}
+.cheat .hd span{font-size:0.92rem;color:var(--f-dbe5f2);text-align:left}
+.cheat .c{padding:0.2875rem 0.69rem 0.345rem;position:relative;border-bottom:1px solid var(--l-dde3ec)}
+.cheat .lab{position:absolute;top:0.23rem;right:0.46rem;font:700 0.782rem J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.115rem 0.46rem;border-radius:0.23rem}
+.cheat pre{margin:0;font:400 0.8912rem/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}
+.cheat pre i,.cheat pre b{font-style:normal}
+.cheat .k{color:var(--f-7f0055);font-weight:700}
+.cheat .c i.c,.cheat pre i.c{color:var(--f-3f7f5f)}
+.cheat pre .s{color:var(--f-2a00ff)}
+.cheat pre .t{color:var(--f-005032)}
+.cheat pre .f{font-weight:700}
+.cheat pre i.c{padding:0;border:0;position:static}
+.cheat .cube{background:var(--b-f6f8fb)}
+.cheat .cube table{width:100%;border-collapse:collapse;font:400 0.8912rem/1.5 J}
+.cheat .cube td{padding:0}
+.cheat .cube .on{font-weight:700;color:var(--f-7f0055)}
+.cheat .cube td+td{text-align:right}
+.cheat .no{margin:0;color:var(--f-8791a0);font-size:0.92rem}
+.cheat .nt{background:var(--b-fdf6df);padding:0.345rem 0.805rem;font-size:0.943rem;border-bottom:1px solid var(--l-cfd7e3)}
+.cheat code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:var(--f-7f0055);background:var(--b-f6eef4);padding:0 0.23rem;border-radius:0.23rem;direction:ltr;unicode-bidi:isolate}
+.cheat .b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:0.805rem;margin-top:0.92rem;flex:1}
+.cheat .b>div{border:1px solid var(--l-cfd7e3);padding:0.575rem 0.92rem}
+.cheat h3{margin:0 0 0.345rem;font-size:1.15rem;color:var(--f-1f3a5f)}
+.cheat .b p{margin:0.345rem 0}
+.cheat .b table{border-collapse:collapse;width:100%}
+.cheat .b td{padding:0.1265rem 0.345rem;border-bottom:1px solid var(--l-e6eaf0);font-size:0.9545rem}
+.cheat .b ul,.cheat .b ol{margin:0;padding-right:1.38rem}
+.cheat .b li{margin:0.1725rem 0}
+.cheat .mc td+td{text-align:center}
+.cheat .f2{display:grid;grid-template-columns:1fr 1fr;gap:0.805rem}
+.cheat .wave{padding:0.575rem 1.035rem 0.23rem;background:var(--b-f6f8fb);border-left:3px solid var(--l-9fb2cf);height:100%}
+.cheat .wave svg{display:block;width:100%;max-height:44mm}
+.cheat .wave text{font-family:J;font-variant-ligatures:none}
+.cheat .mc{white-space:pre;font:700 0.966rem/1.5 J;color:var(--f-1f2733)}
+.cheat .wl{font-size:11px;font-weight:700;fill:var(--f-1f2733)}
+.cheat .wt{font-size:9px;fill:var(--f-6b7482)}
+.cheat .wv{font-size:11px;font-weight:700}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.035rem!important}
+.cheat .big td{padding:0.1955rem 0.345rem}
+.cheat .big{margin-top:0.805rem}
+.cheat .col{border:1px solid var(--l-cfd7e3);border-top:0}
+.cheat .g>.col{direction:rtl}
+.cheat .g{flex:1}
+.cheat .col .c{border-bottom:0;padding:0.345rem 0.69rem 0.575rem}
+.cheat .col pre{font-size:0.92rem;line-height:1.43}
+.cheat .bar{padding:0.138rem 0.805rem}
+.cheat .hd span{font-size:0.874rem}
+.cheat .col pre{font-size:0.8855rem;line-height:1.38}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.115rem!important;line-height:1.65}
+.cheat .big td{padding:0.299rem 0.345rem}
+.cheat .big li{margin:0.299rem 0}
+.cheat .big h3{font-size:1.323rem}
+.cheat .big .h2{margin-top:1.38rem}
+.cheat .big pre{font-size:0.989rem;line-height:1.55}
+.cheat .col pre{font-size:0.8625rem!important;line-height:1.45!important}
+.cheat .low{margin-top:3mm}</style>
+<style media="print">@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}.low{margin-top:3mm}</style>
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat">
+<div class="pg"><h1>I2C CheatSheet <small>۱. تابع‌های آماده. مثال: MPU6050 و OLED روی I2C1</small></h1><div class="g"><div class="col"><div class="hd"><b>اول این‌ها</b><span>اسکن، شناسه، OLED</span></div><div class="bar" dir="ltr">BEGIN 2: scan first</div><div class="c"><pre><b class="k">for</b> (<i class="t">uint8_t</i> a = 0x08; a &lt;= 0x77; a++)
+{
+  <b class="k">if</b> (<b class="f">HAL_I2C_IsDeviceReady</b>(&amp;hi2c1,
+        a &lt;&lt; 1, 2, 10) == HAL_OK)
+  {
+    <b class="f">printf</b>(<i class="s">"found 0x%02X\r\n"</i>, a);
+  }
+}</pre></div><div class="bar" dir="ltr">BEGIN 2: is it the right chip?</div><div class="c"><pre><i class="t">uint8_t</i> id;
+<b class="k">if</b> (<b class="f">i2c_read_regs</b>(0x68, 0x75, &amp;id, 1)
+      == HAL_OK)
+{
+  <b class="f">printf</b>(<i class="s">"id 0x%02X\r\n"</i>, id);
+}
+<b class="k">else</b>
+{
+  <b class="f">printf</b>(<i class="s">"error 0x%02lX\r\n"</i>,
+         <b class="f">HAL_I2C_GetError</b>(&amp;hi2c1));
+}</pre></div><div class="bar" dir="ltr">OLED command (BEGIN 4)</div><div class="c"><pre><i class="t">HAL_StatusTypeDef</i> <b class="f">oled_cmd</b>(<i class="t">uint8_t</i> c)
+{
+  <i class="c">// 0x00 = a command follows</i>
+  <b class="k">return</b> <b class="f">HAL_I2C_Mem_Write</b>(&amp;hi2c1,
+      0x3C &lt;&lt; 1, 0x00,
+      I2C_MEMADD_SIZE_8BIT,
+      &amp;c, 1, 100);
+}
+<i class="c">// 0xAF on     0xAE off</i>
+<i class="c">// 0x81, then 0..255: contrast</i></pre></div></div><div class="col"><div class="hd"><b>سه تابع</b><span>توی هر پروژه‌ای کپی کن</span></div><div class="bar" dir="ltr">BEGIN 4: write</div><div class="c"><pre><i class="t">HAL_StatusTypeDef</i> <b class="f">i2c_write_reg</b>(
+    <i class="t">uint8_t</i> addr, <i class="t">uint8_t</i> reg,
+    <i class="t">uint8_t</i> v)
+{
+  <b class="k">return</b> <b class="f">HAL_I2C_Mem_Write</b>(&amp;hi2c1,
+      addr &lt;&lt; 1, reg,
+      I2C_MEMADD_SIZE_8BIT,
+      &amp;v, 1, 100);
+}</pre></div><div class="bar" dir="ltr">BEGIN 4: read n bytes</div><div class="c"><pre><i class="t">HAL_StatusTypeDef</i> <b class="f">i2c_read_regs</b>(
+    <i class="t">uint8_t</i> addr, <i class="t">uint8_t</i> reg,
+    <i class="t">uint8_t</i> *buf, <i class="t">uint8_t</i> n)
+{
+  <b class="k">return</b> <b class="f">HAL_I2C_Mem_Read</b>(&amp;hi2c1,
+      addr &lt;&lt; 1, reg,
+      I2C_MEMADD_SIZE_8BIT,
+      buf, n, 100);
+}</pre></div><div class="bar" dir="ltr">BEGIN 4: change some bits</div><div class="c"><pre><i class="t">HAL_StatusTypeDef</i> <b class="f">i2c_change_bits</b>(
+    <i class="t">uint8_t</i> addr, <i class="t">uint8_t</i> reg,
+    <i class="t">uint8_t</i> mask, <i class="t">uint8_t</i> value)
+{
+  <i class="t">uint8_t</i> v;
+  <i class="t">HAL_StatusTypeDef</i> st =
+      <b class="f">i2c_read_regs</b>(addr, reg, &amp;v, 1);
+  <b class="k">if</b> (st != HAL_OK) <b class="k">return</b> st;
+  v = (v &amp; ~mask) | (value &amp; mask);
+  <b class="k">return</b> <b class="f">i2c_write_reg</b>(addr, reg, v);
+}</pre></div></div><div class="col"><div class="hd"><b>خوندن مداوم</b><span>با چک خطا</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><i class="t">uint32_t</i> last_time = 0;
+<i class="t">uint32_t</i> fails     = 0;</pre></div><div class="bar" dir="ltr">BEGIN 2: wake the sensor</div><div class="c"><pre><b class="f">i2c_change_bits</b>(0x68, 0x6B, 1 &lt;&lt; 6, 0);</pre></div><div class="bar" dir="ltr">BEGIN 3 (loop)</div><div class="c"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last_time &gt;= 200)
+{
+  last_time = <b class="f">HAL_GetTick</b>();
+  <i class="t">uint8_t</i> b[6];
+
+  <b class="k">if</b> (fails &gt; 0)     <i class="c">// back? wake it</i>
+    <b class="f">i2c_write_reg</b>(0x68, 0x6B, 0x00);
+
+  <b class="k">if</b> (<b class="f">i2c_read_regs</b>(0x68, 0x3B, b, 6)
+        == HAL_OK)
+  {
+    <i class="t">int16_t</i> ax =
+      (<i class="t">int16_t</i>)((b[0] &lt;&lt; 8) | b[1]);
+    <i class="t">int32_t</i> mg =
+      (<i class="t">int32_t</i>)ax * 1000 / 16384;
+    <b class="f">printf</b>(<i class="s">"X %ld mg\r\n"</i>, mg);
+    fails = 0;
+  }
+  <b class="k">else</b>
+  {
+    fails++;
+    <b class="k">if</b> (fails == 3) <b class="f">printf</b>(<i class="s">"LOST\r\n"</i>);
+    <b class="f">i2c_recover</b>();
+  }
+}</pre></div></div><div class="col"><div class="hd"><b>باس گیرکرده</b><span>اول برنامه و بعد از هر خطا</span></div><div class="bar" dir="ltr">BEGIN 4: free a stuck bus</div><div class="c"><pre><b class="k">void</b> <b class="f">i2c_recover</b>(<b class="k">void</b>)
+{
+  <i class="t">GPIO_InitTypeDef</i> g = {0};
+  <b class="f">HAL_I2C_DeInit</b>(&amp;hi2c1);
+
+  <b class="f">HAL_GPIO_WritePin</b>(GPIOB,
+    GPIO_PIN_6 | GPIO_PIN_7,
+    GPIO_PIN_SET);
+  g.Pin   = GPIO_PIN_6 | GPIO_PIN_7;
+  g.Mode  = GPIO_MODE_OUTPUT_OD;
+  g.Speed = GPIO_SPEED_FREQ_LOW;
+  <b class="f">HAL_GPIO_Init</b>(GPIOB, &amp;g);
+
+  <b class="k">for</b> (<b class="k">int</b> i = 0; i &lt; 9; i++)
+  {
+    <b class="k">if</b> (<b class="f">HAL_GPIO_ReadPin</b>(GPIOB,
+          GPIO_PIN_7) == GPIO_PIN_SET)
+      <b class="k">break</b>;         <i class="c">// SDA free</i>
+    <b class="f">HAL_GPIO_WritePin</b>(GPIOB,
+        GPIO_PIN_6, GPIO_PIN_RESET);
+    <b class="f">HAL_Delay</b>(1);
+    <b class="f">HAL_GPIO_WritePin</b>(GPIOB,
+        GPIO_PIN_6, GPIO_PIN_SET);
+    <b class="f">HAL_Delay</b>(1);
+  }
+
+  <b class="f">HAL_GPIO_WritePin</b>(GPIOB, GPIO_PIN_7,
+                    GPIO_PIN_RESET);
+  <b class="f">HAL_Delay</b>(1);        <i class="c">// STOP</i>
+  <b class="f">HAL_GPIO_WritePin</b>(GPIOB, GPIO_PIN_7,
+                    GPIO_PIN_SET);
+  <b class="f">HAL_Delay</b>(1);
+
+  <b class="f">HAL_I2C_Init</b>(&amp;hi2c1);
+}</pre></div></div></div></div>
+<div class="pg"><h1>I2C CheatSheet <small>۲. آدرس، بایت‌ها، خطاها و چک‌لیست</small></h1><div class="f2"><div><div class="wave" dir="ltr"><div class="mc" id="b1">Mem_Read: blue = STM32, green = sensor</div><svg id="b2" viewbox="0 0 570 50"><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="56.8" x="1.0" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="29.4" y="22">START</text><text class="wt" text-anchor="middle" x="29.4" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="84.0" x="57.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="99.8" y="22">0x68 W</text><text class="wt" text-anchor="middle" x="99.8" y="45">device</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="27.2" x="141.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="155.3" y="22">A</text><text class="wt" text-anchor="middle" x="155.3" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="64.2" x="168.9" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="201.0" y="22">0x75</text><text class="wt" text-anchor="middle" x="201.0" y="45">register</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="27.2" x="233.1" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="246.7" y="22">A</text><text class="wt" text-anchor="middle" x="246.7" y="45"></text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="56.8" x="260.3" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="288.7" y="22">START</text><text class="wt" text-anchor="middle" x="288.7" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="84.0" x="317.1" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="359.1" y="22">0x68 R</text><text class="wt" text-anchor="middle" x="359.1" y="45">device</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="27.2" x="401.1" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="414.7" y="22">A</text><text class="wt" text-anchor="middle" x="414.7" y="45"></text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="64.2" x="428.2" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="460.3" y="22">0x68</text><text class="wt" text-anchor="middle" x="460.3" y="45">answer</text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="27.2" x="492.4" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="506.0" y="22">N</text><text class="wt" text-anchor="middle" x="506.0" y="45"></text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="49.4" x="519.6" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="544.3" y="22">STOP</text><text class="wt" text-anchor="middle" x="544.3" y="45"></text></svg></div></div><div><div class="wave" dir="ltr"><div class="mc" id="b3">Mem_Write to the OLED</div><svg id="b4" viewbox="0 0 570 50"><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="59.8" x="1.0" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="30.9" y="22">START</text><text class="wt" text-anchor="middle" x="30.9" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="88.4" x="60.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="105.0" y="22">0x3C W</text><text class="wt" text-anchor="middle" x="105.0" y="45">OLED</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="28.6" x="149.2" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="163.5" y="22">A</text><text class="wt" text-anchor="middle" x="163.5" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="67.6" x="177.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="211.6" y="22">0x00</text><text class="wt" text-anchor="middle" x="211.6" y="45">command</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="28.6" x="245.4" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="259.7" y="22">A</text><text class="wt" text-anchor="middle" x="259.7" y="45"></text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="67.6" x="274.0" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="307.8" y="22">0xAE</text><text class="wt" text-anchor="middle" x="307.8" y="45">display off</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="28.6" x="341.6" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="355.9" y="22">A</text><text class="wt" text-anchor="middle" x="355.9" y="45"></text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="52.0" x="370.2" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:9.6px" text-anchor="middle" x="396.2" y="22">STOP</text><text class="wt" text-anchor="middle" x="396.2" y="45"></text></svg></div></div></div><div class="b big"><div><h3 id="b5">CubeMX</h3><pre id="b6">I2C1     PB6 = SCL   PB7 = SDA
+Speed    Standard 100 kHz
+         Fast     400 kHz
+Address  7-bit
+NVIC     DMA only</pre><h3 class="h2" id="b7">آدرس‌ها</h3><table class=""><tr id="b8"><td>OLED</td><td><code dir="ltr">0x3C</code></td></tr><tr id="b9"><td>MPU6050</td><td><code dir="ltr">0x68</code>, <code dir="ltr">0x69</code></td></tr><tr id="b10"><td>EEPROM</td><td><code dir="ltr">0x50</code></td></tr><tr id="b11"><td>DS3231</td><td><code dir="ltr">0x68</code></td></tr><tr id="b12"><td>PCF8574</td><td><code dir="ltr">0x20</code></td></tr></table><p id="b13">پشت OLED نوشته <code dir="ltr">0x78</code>؟ همون <code dir="ltr">0x3C &lt;&lt; 1</code> هست.</p></div><div><h3 id="b14">بایت‌ها</h3><pre id="b15"><i class="c">// high byte first (MPU6050)</i>
+x = (<i class="t">int16_t</i>)((b[0] &lt;&lt; 8) | b[1]);
+
+<i class="c">// low byte first (some sensors)</i>
+x = (<i class="t">int16_t</i>)((b[1] &lt;&lt; 8) | b[0]);</pre><h3 class="h2" id="b16">بیت‌ها</h3><pre id="b17">v |=  (1 &lt;&lt; n);              <i class="c">// set</i>
+v &amp;= ~(1 &lt;&lt; n);              <i class="c">// clear</i>
+v = (v &amp; ~(3 &lt;&lt; 3)) | (1 &lt;&lt; 3);
+                             <i class="c">// 2 bits = 01</i></pre><h3 class="h2" id="b18">کدوم تابع؟</h3><table class="tr"><tr id="b19"><td>رجیستر داره</td><td><code dir="ltr">Mem_Read</code> / <code dir="ltr">Mem_Write</code></td></tr><tr id="b20"><td>رجیستر نداره</td><td><code dir="ltr">Master_Receive</code> / <code dir="ltr">Transmit</code></td></tr><tr id="b21"><td>EEPROM</td><td><code dir="ltr">I2C_MEMADD_SIZE_16BIT</code></td></tr><tr id="b22"><td>صفحه‌ی OLED</td><td>108 ms با 100k، 27 با 400k</td></tr></table></div><div><h3 id="b23">کد خطا</h3><table class="tr"><tr id="b24"><td><code dir="ltr">0x04</code></td><td>کسی جواب نداد</td></tr><tr id="b25"><td><code dir="ltr">0x20</code></td><td>باس گیر کرده</td></tr><tr id="b26"><td><code dir="ltr">0x01</code></td><td>نویز</td></tr><tr id="b27"><td><code dir="ltr">0x02</code></td><td>تداخل</td></tr></table><h3 class="h2" id="b28">چی می‌بینی؟</h3><table class="tr"><tr id="b29"><td>اسکن خالی، سریع</td><td>سیم یا برق</td></tr><tr id="b30"><td>اسکن خالی، 3 ثانیه</td><td>pull-up</td></tr><tr id="b31"><td>خوندن خطا می‌ده</td><td><code dir="ltr">&lt;&lt; 1</code></td></tr><tr id="b32"><td>شرط برعکسه</td><td><code dir="ltr">== HAL_OK</code></td></tr><tr id="b33"><td>شتاب همیشه صفر</td><td>سنسور خوابه</td></tr><tr id="b34"><td>حدود 65000</td><td><code dir="ltr">(int16_t)</code></td></tr><tr id="b35"><td>عددهای پرشی</td><td>ترتیب بایت‌ها</td></tr></table></div><div><h3 id="b36">قانون‌ها</h3><ol><li id="b37">اول اسکن، بعد شناسه، بعد داده</li><li id="b38"><code dir="ltr">&lt;&lt; 1</code> فقط یه جا، داخل تابع</li><li id="b39">هر جواب با <code dir="ltr">== HAL_OK</code></li><li id="b40">بخون، عوض کن، بنویس</li><li id="b41">خوندن خراب شد؟ ننویس</li><li id="b42">بعد از برگشتن سنسور، دوباره init</li></ol><h3 class="h2" id="b43">قبل از Run</h3><ul><li id="b44">SCL به SCL، SDA به SDA</li><li id="b45">GND مشترک، 3.3 ولت</li><li id="b46">pull-up روی ماژول هست</li><li id="b47">دو دستگاه با یه آدرس نیستن</li><li id="b48"><code dir="ltr">i2c_recover</code> اول برنامه</li></ul></div></div><div class="f2 low"><div><div class="wave" dir="ltr"><div class="mc" id="b49">two wires for everybody</div><svg id="b50" viewbox="0 0 570 134"><text class="wt" style="font-weight:700;fill:#b3261e" x="4" y="14">3.3V</text><line stroke="#b3261e" stroke-width="1.6" x1="36" x2="150" y1="10" y2="10"></line><line stroke="#33415a" x1="70" x2="70" y1="10" y2="20"></line><rect fill="#fff" height="24" stroke="#33415a" width="12" x="64" y="20"></rect><line stroke="#33415a" x1="70" x2="70" y1="44" y2="62"></line><circle cx="70" cy="62" fill="#33415a" r="2.2"></circle><text class="wt" x="80" y="36">4.7k</text><line stroke="#33415a" x1="130" x2="130" y1="10" y2="20"></line><rect fill="#fff" height="24" stroke="#33415a" width="12" x="124" y="20"></rect><line stroke="#33415a" x1="130" x2="130" y1="44" y2="80"></line><circle cx="130" cy="80" fill="#33415a" r="2.2"></circle><text class="wt" x="140" y="36">4.7k</text><line stroke="#b86e00" stroke-width="2.2" x1="30" x2="560" y1="62" y2="62"></line><line stroke="#2456a6" stroke-width="2.2" x1="30" x2="560" y1="80" y2="80"></line><text class="wt" style="fill:#b86e00;font-weight:700" x="4" y="65">SCL</text><text class="wt" style="fill:#2456a6;font-weight:700" x="4" y="83">SDA</text><line stroke="#b86e00" stroke-width="1.5" x1="215" x2="215" y1="62" y2="100"></line><line stroke="#2456a6" stroke-width="1.5" x1="250" x2="250" y1="80" y2="100"></line><rect fill="#cfe0f5" height="30" rx="3" stroke="#33415a" width="105" x="180" y="100"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="232" y="113">Blue Pill</text><text class="wt" text-anchor="middle" x="232" y="125">master  PB6 PB7</text><line stroke="#b86e00" stroke-width="1.5" x1="345" x2="345" y1="62" y2="100"></line><line stroke="#2456a6" stroke-width="1.5" x1="380" x2="380" y1="80" y2="100"></line><rect fill="#d5ead9" height="30" rx="3" stroke="#33415a" width="105" x="310" y="100"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="362" y="113">OLED</text><text class="wt" text-anchor="middle" x="362" y="125">0x3C</text><line stroke="#b86e00" stroke-width="1.5" x1="475" x2="475" y1="62" y2="100"></line><line stroke="#2456a6" stroke-width="1.5" x1="510" x2="510" y1="80" y2="100"></line><rect fill="#d5ead9" height="30" rx="3" stroke="#33415a" width="105" x="440" y="100"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="492" y="113">MPU6050</text><text class="wt" text-anchor="middle" x="492" y="125">0x68</text></svg></div></div><div><div class="wave" dir="ltr"><div class="mc" id="b51">stuck bus: i2c_recover sends clocks until SDA is free</div><svg id="b52" viewbox="0 0 570 94"><line stroke="#d6dce6" stroke-width=".7" x1="118.0" x2="118.0" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="118.0" y="87">0</text><line stroke="#d6dce6" stroke-width=".7" x1="157.5" x2="157.5" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="157.5" y="87">2</text><line stroke="#d6dce6" stroke-width=".7" x1="196.9" x2="196.9" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="196.9" y="87">4</text><line stroke="#d6dce6" stroke-width=".7" x1="236.4" x2="236.4" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="236.4" y="87">6</text><line stroke="#d6dce6" stroke-width=".7" x1="275.8" x2="275.8" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="275.8" y="87">8</text><line stroke="#d6dce6" stroke-width=".7" x1="315.3" x2="315.3" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="315.3" y="87">10</text><line stroke="#d6dce6" stroke-width=".7" x1="354.7" x2="354.7" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="354.7" y="87">12</text><line stroke="#d6dce6" stroke-width=".7" x1="394.2" x2="394.2" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="394.2" y="87">14</text><line stroke="#d6dce6" stroke-width=".7" x1="433.6" x2="433.6" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="433.6" y="87">16</text><line stroke="#d6dce6" stroke-width=".7" x1="473.1" x2="473.1" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="473.1" y="87">18</text><line stroke="#d6dce6" stroke-width=".7" x1="512.5" x2="512.5" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="512.5" y="87">20</text><line stroke="#d6dce6" stroke-width=".7" x1="552.0" x2="552.0" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="552.0" y="87">22</text><text class="wl" x="0" y="24">SCL</text><rect fill="#b86e00" height="18" opacity=".16" width="71.0" x="118.0" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="19.7" x="208.7" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="19.7" x="248.2" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="19.7" x="287.7" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="19.7" x="327.1" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="19.7" x="366.6" y="11"></rect><rect fill="#b86e00" height="18" opacity=".16" width="146.0" x="406.0" y="11"></rect><path d="M118.0 11 H189.0 V29 H208.7 V11 H228.5 V29 H248.2 V11 H267.9 V29 H287.7 V11 H307.4 V29 H327.1 V11 H346.8 V29 H366.6 V11 H386.3 V29 H406.0 V11 H552.0" fill="none" stroke="#b86e00" stroke-width="1.7"></path><text class="wl" x="0" y="58">SDA</text><rect fill="#2456a6" height="18" opacity=".16" width="146.0" x="406.0" y="45"></rect><path d="M118.0 63 H406.0 V45 H552.0" fill="none" stroke="#2456a6" stroke-width="1.7"></path><text class="wt" x="0" y="87">time (ms)</text></svg></div></div></div></div></main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

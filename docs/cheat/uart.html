@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="cheat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UART CheatSheet</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style media="screen">.cheat .pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;display:flex;flex-direction:column;overflow:hidden}
+.cheat .pg:last-child{}
+.cheat h1{font-size:1.667rem;margin:0 0 0.575rem;color:var(--f-1f3a5f);display:flex;align-items:baseline;gap:1.15rem;line-height:1.3}
+.cheat h1 small{font-size:1.058rem;font-weight:500;color:var(--f-5b677a)}
+.cheat .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0.805rem;direction:ltr}
+.cheat .bar{grid-column:1/-1;font:700 0.7935rem/1.5 J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.069rem 0.805rem;direction:ltr!important}
+.cheat .h2{margin-top:0.805rem}
+.cheat .b h3,.cheat .b p{}
+.cheat .g>*{direction:rtl;border-left:1px solid var(--l-cfd7e3);border-right:1px solid var(--l-cfd7e3)}
+.cheat .hd{background:var(--b-1f3a5f);color:var(--f-ffffff);padding:0.345rem 0.805rem;display:flex;justify-content:space-between;align-items:baseline;gap:0.69rem}
+.cheat .hd b{font-size:1.219rem;white-space:nowrap}
+.cheat .hd span{font-size:0.92rem;color:var(--f-dbe5f2);text-align:left}
+.cheat .c{padding:0.2875rem 0.69rem 0.345rem;position:relative;border-bottom:1px solid var(--l-dde3ec)}
+.cheat .lab{position:absolute;top:0.23rem;right:0.46rem;font:700 0.782rem J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.115rem 0.46rem;border-radius:0.23rem}
+.cheat pre{margin:0;font:400 0.8912rem/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}
+.cheat pre i,.cheat pre b{font-style:normal}
+.cheat .k{color:var(--f-7f0055);font-weight:700}
+.cheat .c i.c,.cheat pre i.c{color:var(--f-3f7f5f)}
+.cheat pre .s{color:var(--f-2a00ff)}
+.cheat pre .t{color:var(--f-005032)}
+.cheat pre .f{font-weight:700}
+.cheat pre i.c{padding:0;border:0;position:static}
+.cheat .cube{background:var(--b-f6f8fb)}
+.cheat .cube table{width:100%;border-collapse:collapse;font:400 0.8912rem/1.5 J}
+.cheat .cube td{padding:0}
+.cheat .cube .on{font-weight:700;color:var(--f-7f0055)}
+.cheat .cube td+td{text-align:right}
+.cheat .no{margin:0;color:var(--f-8791a0);font-size:0.92rem}
+.cheat .nt{background:var(--b-fdf6df);padding:0.345rem 0.805rem;font-size:0.943rem;border-bottom:1px solid var(--l-cfd7e3)}
+.cheat code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:var(--f-7f0055);background:var(--b-f6eef4);padding:0 0.23rem;border-radius:0.23rem;direction:ltr;unicode-bidi:isolate}
+.cheat .b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:0.805rem;margin-top:0.92rem;flex:1}
+.cheat .b>div{border:1px solid var(--l-cfd7e3);padding:0.575rem 0.92rem}
+.cheat h3{margin:0 0 0.345rem;font-size:1.15rem;color:var(--f-1f3a5f)}
+.cheat .b p{margin:0.345rem 0}
+.cheat .b table{border-collapse:collapse;width:100%}
+.cheat .b td{padding:0.1265rem 0.345rem;border-bottom:1px solid var(--l-e6eaf0);font-size:0.9545rem}
+.cheat .b ul,.cheat .b ol{margin:0;padding-right:1.38rem}
+.cheat .b li{margin:0.1725rem 0}
+.cheat .mc td+td{text-align:center}
+.cheat .f2{display:grid;grid-template-columns:1fr 1fr;gap:0.805rem}
+.cheat .wave{padding:0.575rem 1.035rem 0.23rem;background:var(--b-f6f8fb);border-left:3px solid var(--l-9fb2cf);height:100%}
+.cheat .wave svg{display:block;width:100%;max-height:44mm}
+.cheat .wave text{font-family:J;font-variant-ligatures:none}
+.cheat .mc{white-space:pre;font:700 0.966rem/1.5 J;color:var(--f-1f2733)}
+.cheat .wl{font-size:11px;font-weight:700;fill:var(--f-1f2733)}
+.cheat .wt{font-size:9px;fill:var(--f-6b7482)}
+.cheat .wv{font-size:11px;font-weight:700}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.035rem!important}
+.cheat .big td{padding:0.1955rem 0.345rem}
+.cheat .big{margin-top:0.805rem}
+.cheat .col{border:1px solid var(--l-cfd7e3);border-top:0}
+.cheat .g>.col{direction:rtl}
+.cheat .g{flex:1}
+.cheat .col .c{border-bottom:0;padding:0.345rem 0.69rem 0.575rem}
+.cheat .col pre{font-size:0.92rem;line-height:1.43}
+.cheat .bar{padding:0.138rem 0.805rem}
+.cheat .hd span{font-size:0.874rem}
+.cheat .col pre{font-size:0.8855rem;line-height:1.38}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.115rem!important;line-height:1.65}
+.cheat .big td{padding:0.299rem 0.345rem}
+.cheat .big li{margin:0.299rem 0}
+.cheat .big h3{font-size:1.323rem}
+.cheat .big .h2{margin-top:1.38rem}
+.cheat .big pre{font-size:0.989rem;line-height:1.55}
+.cheat .col pre{font-size:0.8625rem!important;line-height:1.45!important}
+.cheat .b td:nth-child(3){white-space:nowrap}</style>
+<style media="print">@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.9fr 1.15fr 1.05fr .85fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}.b td:nth-child(3){white-space:nowrap}</style>
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat">
+<div class="pg"><h1>UART CheatSheet <small>۱. کدهای آماده. USART1: PA9 و PA10، 115200</small></h1><div class="g"><div class="col"><div class="hd"><b>فرستادن</b><span>printf، پشت صحنه</span></div><div class="bar" dir="ltr">BEGIN 0: printf goes to USART1</div><div class="c"><pre><b class="k">int</b> <b class="f">__io_putchar</b>(<b class="k">int</b> ch)
+{
+  <b class="f">HAL_UART_Transmit</b>(&amp;huart1,
+   (<i class="t">uint8_t</i> *)&amp;ch, 1, HAL_MAX_DELAY);
+  <b class="k">return</b> ch;
+}</pre></div><div class="bar" dir="ltr">BEGIN 3: number -&gt; text -&gt; send</div><div class="c"><pre><b class="k">char</b> buf[32];
+<b class="f">snprintf</b>(buf, <b class="k">sizeof</b>(buf),
+         <i class="s">"x = %lu\r\n"</i>, x);
+<b class="f">HAL_UART_Transmit</b>(&amp;huart1,
+   (<i class="t">uint8_t</i> *)buf, <b class="f">strlen</b>(buf), 100);</pre></div><div class="bar" dir="ltr">BEGIN 3: one character, polling</div><div class="c"><pre><b class="k">if</b> (<b class="f">HAL_UART_Receive</b>(&amp;huart1,
+                &amp;rx, 1, 10) == HAL_OK)
+{
+  <b class="k">if</b> (rx == <i class="s">'1'</i>) <b class="f">printf</b>(<i class="s">"one\r\n"</i>);
+}</pre></div><div class="bar" dir="ltr">PV: send in the background</div><div class="c"><pre><b class="k">char</b> txbuf[64];          <i class="c">// global!</i>
+<b class="k">volatile</b> <i class="t">uint8_t</i> tx_busy = 0;</pre></div><div class="bar" dir="ltr">BEGIN 4: send_async, 0 = busy</div><div class="c"><pre><i class="t">uint8_t</i> <b class="f">send_async</b>(<b class="k">const</b> <b class="k">char</b> *s)
+{
+  <b class="k">if</b> (tx_busy) <b class="k">return</b> 0;
+  <b class="f">snprintf</b>(txbuf, <b class="k">sizeof</b>(txbuf),
+           <i class="s">"%s"</i>, s);
+  tx_busy = 1;
+  <b class="f">HAL_UART_Transmit_IT</b>(&amp;huart1,
+   (<i class="t">uint8_t</i> *)txbuf, <b class="f">strlen</b>(txbuf));
+  <b class="k">return</b> 1;       <i class="c">// or Transmit_DMA</i>
+}
+<b class="k">void</b> <b class="f">HAL_UART_TxCpltCallback</b>(
+              <i class="t">UART_HandleTypeDef</i> *h)
+{
+  <b class="k">if</b> (h-&gt;Instance == USART1)
+    tx_busy = 0;
+}</pre></div></div><div class="col"><div class="hd"><b>گرفتن با وقفه</b><span>بافر حلقوی</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><b class="k">#define</b> SIZE 256
+<i class="t">uint8_t</i> rx;
+<b class="k">volatile</b> <i class="t">uint8_t</i>  ring[SIZE];
+<b class="k">volatile</b> <i class="t">uint16_t</i> head = 0; <i class="c">// callback</i>
+<b class="k">volatile</b> <i class="t">uint16_t</i> tail = 0; <i class="c">// main</i>
+<b class="k">volatile</b> <i class="t">uint32_t</i> lost = 0;</pre></div><div class="bar" dir="ltr">BEGIN 2: NVIC USART1 on</div><div class="c"><pre><b class="f">HAL_UART_Receive_IT</b>(&amp;huart1, &amp;rx, 1);</pre></div><div class="bar" dir="ltr">BEGIN 4: save, then listen again</div><div class="c"><pre><b class="k">void</b> <b class="f">HAL_UART_RxCpltCallback</b>(
+              <i class="t">UART_HandleTypeDef</i> *h)
+{
+  <b class="k">if</b> (h-&gt;Instance != USART1) <b class="k">return</b>;
+  <i class="t">uint16_t</i> next = (head + 1) % SIZE;
+  <b class="k">if</b> (next != tail)
+  {
+    ring[head] = rx;
+    head = next;
+  }
+  <b class="k">else</b> lost++;
+  <b class="f">HAL_UART_Receive_IT</b>(&amp;huart1, &amp;rx, 1);
+}
+<b class="k">void</b> <b class="f">HAL_UART_ErrorCallback</b>(
+              <i class="t">UART_HandleTypeDef</i> *h)
+{
+  <b class="k">if</b> (h-&gt;Instance == USART1)
+    <b class="f">HAL_UART_Receive_IT</b>(&amp;huart1,&amp;rx,1);
+}
+<i class="t">uint8_t</i> <b class="f">ring_get</b>(<i class="t">uint8_t</i> *c)
+{
+  <b class="k">if</b> (tail == head) <b class="k">return</b> 0;
+  *c   = ring[tail];
+  tail = (tail + 1) % SIZE;
+  <b class="k">return</b> 1;
+}</pre></div><div class="bar" dir="ltr">BEGIN 3</div><div class="c"><pre><i class="t">uint8_t</i> c;
+<b class="k">while</b> (<b class="f">ring_get</b>(&amp;c)) { <i class="c">/* use c */</i> }</pre></div></div><div class="col"><div class="hd"><b>گرفتن با DMA</b><span>پیام کامل</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><i class="t">uint8_t</i> rxbuf[64];
+<b class="k">char</b>    cmd[64];
+<b class="k">volatile</b> <i class="t">uint8_t</i>  cmd_ready = 0;
+<b class="k">volatile</b> <i class="t">uint32_t</i> errors = 0;</pre></div><div class="bar" dir="ltr">BEGIN 2</div><div class="c"><pre><b class="f">start_listening</b>();</pre></div><div class="bar" dir="ltr">BEGIN 4: RX = DMA1 Ch5, Normal, Byte</div><div class="c"><pre><b class="k">void</b> <b class="f">start_listening</b>(<b class="k">void</b>)
+{
+  <b class="f">HAL_UARTEx_ReceiveToIdle_DMA</b>(&amp;huart1,
+           rxbuf, <b class="k">sizeof</b>(rxbuf) - 1);
+  <b class="f">__HAL_DMA_DISABLE_IT</b>(huart1.hdmarx,
+                       DMA_IT_HT);
+}
+<b class="k">void</b> <b class="f">HAL_UARTEx_RxEventCallback</b>(
+  <i class="t">UART_HandleTypeDef</i> *h, <i class="t">uint16_t</i> Size)
+{
+  <b class="k">if</b> (h-&gt;Instance != USART1) <b class="k">return</b>;
+  <b class="f">memcpy</b>(cmd, rxbuf, Size);
+  cmd[Size] = <i class="s">'\0'</i>;
+  cmd_ready = 1;
+  <b class="f">start_listening</b>();
+}
+<b class="k">void</b> <b class="f">HAL_UART_ErrorCallback</b>(
+              <i class="t">UART_HandleTypeDef</i> *h)
+{                 <i class="c">// never forget this</i>
+  <b class="k">if</b> (h-&gt;Instance != USART1) <b class="k">return</b>;
+  errors++;
+  <b class="f">start_listening</b>();
+}</pre></div><div class="bar" dir="ltr">BEGIN 3: several commands in one</div><div class="c"><pre><b class="k">if</b> (cmd_ready)
+{
+  cmd_ready = 0;
+  <b class="k">char</b> *p = <b class="f">strtok</b>(cmd, <i class="s">"\r\n"</i>);
+  <b class="k">while</b> (p != NULL)
+  {
+    <b class="f">handle</b>(p);
+    p = <b class="f">strtok</b>(NULL, <i class="s">"\r\n"</i>);
+  }
+}</pre></div></div><div class="col"><div class="hd"><b>دستورها</b><span>متن، عدد، خطا</span></div><div class="bar" dir="ltr">PV: ring -&gt; line</div><div class="c"><pre><b class="k">char</b>    line[32];
+<i class="t">uint8_t</i> idx = 0;</pre></div><div class="bar" dir="ltr">BEGIN 3: inside while (ring_get(&amp;c))</div><div class="c"><pre><b class="k">if</b> (c == <i class="s">'\r'</i> || c == <i class="s">'\n'</i>)
+{
+  line[idx] = <i class="s">'\0'</i>;
+  <b class="k">if</b> (idx &gt; 0) <b class="f">handle</b>(line);
+  idx = 0;
+}
+<b class="k">else</b> <b class="k">if</b> (idx &lt; <b class="k">sizeof</b>(line) - 1)
+  line[idx++] = c;</pre></div><div class="bar" dir="ltr">BEGIN 4: understand a command</div><div class="c"><pre><b class="k">void</b> <b class="f">handle</b>(<b class="k">const</b> <b class="k">char</b> *s)
+{
+  <b class="k">if</b> (<b class="f">strcmp</b>(s, <i class="s">"ON"</i>) == 0)
+  {
+    <b class="f">HAL_GPIO_WritePin</b>(LED_GPIO_Port,
+             LED_Pin, GPIO_PIN_RESET);
+    <b class="f">printf</b>(<i class="s">"LED on\r\n"</i>);
+  }
+  <b class="k">else</b> <b class="k">if</b> (<b class="f">strncmp</b>(s, <i class="s">"RATE "</i>, 5) == 0)
+  {
+    <b class="k">int</b> ms = <b class="f">atoi</b>(&amp;s[5]);  <i class="c">// stdlib.h</i>
+    <b class="k">if</b> (ms &gt;= 50 &amp;&amp; ms &lt;= 5000)
+    {
+      rate = ms;
+      <b class="f">printf</b>(<i class="s">"rate %lu\r\n"</i>, rate);
+    }
+    <b class="k">else</b> <b class="f">printf</b>(<i class="s">"50..5000\r\n"</i>);
+  }
+  <b class="k">else</b> <b class="f">printf</b>(<i class="s">"unknown: %s\r\n"</i>, s);
+}</pre></div><div class="bar" dir="ltr">BEGIN 4: which error? ask first</div><div class="c"><pre><i class="c">// top of HAL_UART_RxCpltCallback,</i>
+<i class="c">// BEFORE listening again:</i>
+<i class="t">uint32_t</i> e = <b class="f">HAL_UART_GetError</b>(h);
+<b class="k">if</b> (e &amp; HAL_UART_ERROR_ORE) ore++;
+<b class="k">if</b> (e &amp; HAL_UART_ERROR_FE)  fe++;</pre></div></div></div></div>
+<div class="pg"><h1>UART CheatSheet <small>۲. انتخاب روش، پین‌ها، خطاها و قانون‌ها</small></h1><div class="f2"><div><div class="wave" dir="ltr"><div class="mc" id="b1">letter A (0x41): start, 1 0 0 0 0 0 1 0, stop = 87 us</div><svg id="b2" viewbox="0 0 570 56"><line stroke="#d6dce6" stroke-width=".7" x1="151.7" x2="151.7" y1="4" y2="40"></line><text class="wt" text-anchor="middle" x="151.7" y="52">17.4</text><line stroke="#d6dce6" stroke-width=".7" x1="188.1" x2="188.1" y1="4" y2="40"></line><text class="wt" text-anchor="middle" x="188.1" y="52">26</text><line stroke="#d6dce6" stroke-width=".7" x1="335.6" x2="335.6" y1="4" y2="40"></line><text class="wt" text-anchor="middle" x="335.6" y="52">60.8</text><line stroke="#d6dce6" stroke-width=".7" x1="482.5" x2="482.5" y1="4" y2="40"></line><text class="wt" text-anchor="middle" x="482.5" y="52">95.5</text><line stroke="#d6dce6" stroke-width=".7" x1="519.4" x2="519.4" y1="4" y2="40"></line><text class="wt" text-anchor="middle" x="519.4" y="52">104.2</text><path d="M78.0 8.0H151.5V26.0H188.3V8.0H225.1V26.0H408.9V8.0H445.7V26.0H482.5V8.0H556V26H78Z" fill="#7F0055" opacity=".16"></path><path d="M78.0 8.0H151.5V26.0H188.3V8.0H225.1V26.0H408.9V8.0H445.7V26.0H482.5V8.0H556" fill="none" stroke="#7F0055" stroke-linejoin="round" stroke-width="1.5"></path><text class="wl" fill="#7F0055" x="0" y="21.0">TX</text><text class="wt" x="0" y="52">time (us)</text></svg></div></div><div><div class="wave" dir="ltr"><div class="mc" id="b3">ReceiveToIdle: one callback after the line goes quiet</div><svg id="b4" viewbox="0 0 570 90"><line stroke="#d6dce6" stroke-width=".7" x1="78.0" x2="78.0" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="78.0" y="86">0</text><line stroke="#d6dce6" stroke-width=".7" x1="197.5" x2="197.5" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="197.5" y="86">200</text><line stroke="#d6dce6" stroke-width=".7" x1="337.3" x2="337.3" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="337.3" y="86">434</text><line stroke="#d6dce6" stroke-width=".7" x1="389.3" x2="389.3" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="389.3" y="86">521</text><line stroke="#d6dce6" stroke-width=".7" x1="556.0" x2="556.0" y1="4" y2="74"></line><text class="wt" text-anchor="middle" x="556.0" y="86">800</text><text class="wl" x="0" y="25">RX</text><rect fill="#2456a6" fill-opacity=".14" height="21" stroke="#2456a6" stroke-width="1.1" width="51.9" x="78.0" y="10"></rect><text class="wv" fill="#2456a6" text-anchor="middle" x="103.9" y="24.5">h</text><rect fill="#2456a6" fill-opacity=".14" height="21" stroke="#2456a6" stroke-width="1.1" width="51.9" x="129.9" y="10"></rect><text class="wv" fill="#2456a6" text-anchor="middle" x="155.8" y="24.5">e</text><rect fill="#2456a6" fill-opacity=".14" height="21" stroke="#2456a6" stroke-width="1.1" width="51.9" x="181.7" y="10"></rect><text class="wv" fill="#2456a6" text-anchor="middle" x="207.7" y="24.5">l</text><rect fill="#2456a6" fill-opacity=".14" height="21" stroke="#2456a6" stroke-width="1.1" width="51.9" x="233.6" y="10"></rect><text class="wv" fill="#2456a6" text-anchor="middle" x="259.5" y="24.5">l</text><rect fill="#2456a6" fill-opacity=".14" height="21" stroke="#2456a6" stroke-width="1.1" width="51.9" x="285.5" y="10"></rect><text class="wv" fill="#2456a6" text-anchor="middle" x="311.4" y="24.5">o</text><text class="wl" x="0" y="59">callback</text><rect fill="#2f7d4f" fill-opacity=".14" height="21" stroke="#2f7d4f" stroke-width="1.1" width="77.7" x="389.2" y="44"></rect><text class="wv" fill="#2f7d4f" text-anchor="middle" x="428.0" y="58.5">Size = 5</text><text class="wt" x="0" y="86">time (us)</text></svg></div></div></div><div class="b big"><div><h3 id="b5">کدوم روش؟</h3><table class=""><tr id="b6"><td>چاپ ساده</td><td dir="ltr" style="text-align:right"><code dir="ltr">printf</code></td></tr><tr id="b7"><td>یه حرف، عجله نیست</td><td dir="ltr" style="text-align:right"><code dir="ltr">Receive</code></td></tr><tr id="b8"><td>تایپ دستی</td><td>وقفه + صف</td></tr><tr id="b9"><td>ماژول، پیام بلند</td><td dir="ltr" style="text-align:right">DMA</td></tr><tr id="b10"><td>main نباید بایسته</td><td dir="ltr" style="text-align:right"><code dir="ltr">Transmit_IT</code></td></tr></table><h3 class="h2" id="b11">علامت printf</h3><table class=""><tr id="b12"><td dir="ltr" style="text-align:right"><code dir="ltr">%u</code></td><td dir="ltr" style="text-align:right">uint8_t, uint16_t</td></tr><tr id="b13"><td dir="ltr" style="text-align:right"><code dir="ltr">%lu</code></td><td dir="ltr" style="text-align:right">uint32_t</td></tr><tr id="b14"><td dir="ltr" style="text-align:right"><code dir="ltr">%ld</code></td><td dir="ltr" style="text-align:right">int32_t</td></tr><tr id="b15"><td dir="ltr" style="text-align:right"><code dir="ltr">%s</code>  <code dir="ltr">%c</code></td><td>رشته، حرف</td></tr><tr id="b16"><td dir="ltr" style="text-align:right"><code dir="ltr">%02X</code></td><td>هگز دو رقمی</td></tr></table><h3 class="h2" id="b17">کد حرف‌ها</h3><pre id="b18"><i class="s">'0'</i>..<i class="s">'9'</i>    48..57
+<i class="s">'A'</i>..<i class="s">'Z'</i>    65..90
+<i class="s">'a'</i>..<i class="s">'z'</i>    97..122
+<i class="s">'\r'</i> 13      <i class="s">'\n'</i> 10</pre></div><div><h3 id="b19">CubeMX</h3><pre id="b20">Mode         Asynchronous
+Baud Rate    115200, 8N1
+NVIC         USARTx global interrupt
+DMA          Normal, Byte</pre><h3 class="h2" id="b21">پین‌ها و کانال‌های DMA</h3><table class=""><tr id="b22"><td dir="ltr" style="text-align:right"></td><td dir="ltr" style="text-align:right">TX</td><td dir="ltr" style="text-align:right">RX</td><td dir="ltr" style="text-align:right">DMA TX</td><td dir="ltr" style="text-align:right">DMA RX</td><td dir="ltr" style="text-align:right">5 V</td></tr><tr id="b23"><td dir="ltr" style="text-align:right">USART1</td><td dir="ltr" style="text-align:right">PA9</td><td dir="ltr" style="text-align:right">PA10</td><td dir="ltr" style="text-align:right">Ch4</td><td dir="ltr" style="text-align:right">Ch5</td><td dir="ltr" style="text-align:right">yes</td></tr><tr id="b24"><td dir="ltr" style="text-align:right">USART2</td><td dir="ltr" style="text-align:right">PA2</td><td dir="ltr" style="text-align:right">PA3</td><td dir="ltr" style="text-align:right">Ch7</td><td dir="ltr" style="text-align:right">Ch6</td><td dir="ltr" style="text-align:right">no</td></tr><tr id="b25"><td dir="ltr" style="text-align:right">USART3</td><td dir="ltr" style="text-align:right">PB10</td><td dir="ltr" style="text-align:right">PB11</td><td dir="ltr" style="text-align:right">Ch2</td><td dir="ltr" style="text-align:right">Ch3</td><td dir="ltr" style="text-align:right">yes</td></tr></table><p id="b26">115200 یعنی حداکثر 11520 حرف در ثانیه.</p><h3 class="h2" id="b27">رشته‌ها</h3><table class=""><tr id="b28"><td dir="ltr" style="text-align:right"><code dir="ltr">strcmp(a, b) == 0</code></td><td>یکی‌ان</td></tr><tr id="b29"><td dir="ltr" style="text-align:right"><code dir="ltr">strncmp(a, b, 5) == 0</code></td><td>5 حرف اول یکیه</td></tr><tr id="b30"><td dir="ltr" style="text-align:right"><code dir="ltr">strcpy(to, from)</code></td><td>کپی تا <code dir="ltr">'\0'</code></td></tr><tr id="b31"><td dir="ltr" style="text-align:right"><code dir="ltr">memcpy(to, from, n)</code></td><td>کپی n بایت</td></tr><tr id="b32"><td dir="ltr" style="text-align:right"><code dir="ltr">strtok(s, "\r\n")</code></td><td>تیکه کردن</td></tr><tr id="b33"><td dir="ltr" style="text-align:right"><code dir="ltr">atoi(s)</code></td><td>متن به عدد</td></tr></table></div><div><h3 id="b34">چی می‌بینی؟</h3><table class="tr"><tr id="b35"><td>هیچی نمیاد</td><td>سیم ضربدری، GND</td></tr><tr id="b36"><td>حرف‌های درهم</td><td>baud دو طرف</td></tr><tr id="b37"><td>printf ساکته</td><td><code dir="ltr">\n</code> آخر خط</td></tr><tr id="b38"><td>callback نمیاد</td><td>NVIC، اسم تابع</td></tr><tr id="b39"><td>فقط اولین حرف</td><td>دوباره گوش بده</td></tr><tr id="b40"><td>حرف‌ها گم می‌شن</td><td>بافر حلقوی</td></tr><tr id="b41"><td>دستور شناخته نمی‌شه</td><td><code dir="ltr">\r\n</code> آخرش مونده</td></tr><tr id="b42"><td>متن آشغال می‌ره</td><td>بافر محلی</td></tr><tr id="b43"><td>بعد از مدتی کر شد</td><td dir="ltr" style="text-align:right"><code dir="ltr">ErrorCallback</code></td></tr></table><h3 class="h2" id="b44">فرستادن پشت صحنه</h3><ol><li id="b45">بافر سراسری</li><li id="b46">تا تموم نشده دستش نزن</li><li id="b47">یکی‌یکی، با <code dir="ltr">tx_busy</code></li><li id="b48">printf رو قاطی نکن</li></ol></div><div><h3 id="b49">قانون‌ها</h3><ol><li id="b50">ذخیره، پرچم، دوباره گوش کن</li><li id="b51">توی callback نه printf، نه صبر</li><li id="b52"><code dir="ltr">'1'</code> حرفه، 1 عدد</li><li id="b53">نوشتن <code dir="ltr">sizeof</code>، فرستادن <code dir="ltr">strlen</code></li><li id="b54">رشته با <code dir="ltr">strcmp(...) == 0</code></li><li id="b55">همیشه جای <code dir="ltr">'\0'</code></li><li id="b56">عدد بیرونی: اول چک بازه</li><li id="b57"><code dir="ltr">Instance</code> رو چک کن</li></ol><h3 class="h2" id="b58">قبل از Run</h3><ul><li id="b59">TX به RX، و GND</li><li id="b60">ترمینال 115200، 8N1</li><li id="b61">NVIC روشن</li><li id="b62">DMA: هر دو کانال، Normal</li><li id="b63">گوش دادن توی BEGIN 2</li><li id="b64"><code dir="ltr">ErrorCallback</code> هست</li></ul></div></div></div></main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

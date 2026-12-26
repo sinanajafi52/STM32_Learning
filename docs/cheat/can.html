@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="cheat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CAN CheatSheet</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+<style media="screen">.cheat .pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;display:flex;flex-direction:column;overflow:hidden}
+.cheat .pg:last-child{}
+.cheat h1{font-size:1.667rem;margin:0 0 0.575rem;color:var(--f-1f3a5f);display:flex;align-items:baseline;gap:1.15rem;line-height:1.3}
+.cheat h1 small{font-size:1.058rem;font-weight:500;color:var(--f-5b677a)}
+.cheat .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:0.805rem;direction:ltr}
+.cheat .bar{grid-column:1/-1;font:700 0.7935rem/1.5 J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.069rem 0.805rem;direction:ltr!important}
+.cheat .h2{margin-top:0.805rem}
+.cheat .b h3,.cheat .b p{}
+.cheat .g>*{direction:rtl;border-left:1px solid var(--l-cfd7e3);border-right:1px solid var(--l-cfd7e3)}
+.cheat .hd{background:var(--b-1f3a5f);color:var(--f-ffffff);padding:0.345rem 0.805rem;display:flex;justify-content:space-between;align-items:baseline;gap:0.69rem}
+.cheat .hd b{font-size:1.219rem;white-space:nowrap}
+.cheat .hd span{font-size:0.92rem;color:var(--f-dbe5f2);text-align:left}
+.cheat .c{padding:0.2875rem 0.69rem 0.345rem;position:relative;border-bottom:1px solid var(--l-dde3ec)}
+.cheat .lab{position:absolute;top:0.23rem;right:0.46rem;font:700 0.782rem J;color:var(--f-7f0055);background:var(--b-f3e9f1);padding:0.115rem 0.46rem;border-radius:0.23rem}
+.cheat pre{margin:0;font:400 0.8912rem/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}
+.cheat pre i,.cheat pre b{font-style:normal}
+.cheat .k{color:var(--f-7f0055);font-weight:700}
+.cheat .c i.c,.cheat pre i.c{color:var(--f-3f7f5f)}
+.cheat pre .s{color:var(--f-2a00ff)}
+.cheat pre .t{color:var(--f-005032)}
+.cheat pre .f{font-weight:700}
+.cheat pre i.c{padding:0;border:0;position:static}
+.cheat .cube{background:var(--b-f6f8fb)}
+.cheat .cube table{width:100%;border-collapse:collapse;font:400 0.8912rem/1.5 J}
+.cheat .cube td{padding:0}
+.cheat .cube .on{font-weight:700;color:var(--f-7f0055)}
+.cheat .cube td+td{text-align:right}
+.cheat .no{margin:0;color:var(--f-8791a0);font-size:0.92rem}
+.cheat .nt{background:var(--b-fdf6df);padding:0.345rem 0.805rem;font-size:0.943rem;border-bottom:1px solid var(--l-cfd7e3)}
+.cheat code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:var(--f-7f0055);background:var(--b-f6eef4);padding:0 0.23rem;border-radius:0.23rem;direction:ltr;unicode-bidi:isolate}
+.cheat .b{display:grid;grid-template-columns:.95fr 1.2fr 1fr .95fr;gap:0.805rem;margin-top:0.92rem;flex:1}
+.cheat .b>div{border:1px solid var(--l-cfd7e3);padding:0.575rem 0.92rem}
+.cheat h3{margin:0 0 0.345rem;font-size:1.15rem;color:var(--f-1f3a5f)}
+.cheat .b p{margin:0.345rem 0}
+.cheat .b table{border-collapse:collapse;width:100%}
+.cheat .b td{padding:0.1265rem 0.345rem;border-bottom:1px solid var(--l-e6eaf0);font-size:0.9545rem}
+.cheat .b ul,.cheat .b ol{margin:0;padding-right:1.38rem}
+.cheat .b li{margin:0.1725rem 0}
+.cheat .mc td+td{text-align:center}
+.cheat .f2{display:grid;grid-template-columns:1fr 1fr;gap:0.805rem}
+.cheat .wave{padding:0.575rem 1.035rem 0.23rem;background:var(--b-f6f8fb);border-left:3px solid var(--l-9fb2cf);height:100%}
+.cheat .wave svg{display:block;width:100%;max-height:44mm}
+.cheat .wave text{font-family:J;font-variant-ligatures:none}
+.cheat .mc{white-space:pre;font:700 0.966rem/1.5 J;color:var(--f-1f2733)}
+.cheat .wl{font-size:11px;font-weight:700;fill:var(--f-1f2733)}
+.cheat .wt{font-size:9px;fill:var(--f-6b7482)}
+.cheat .wv{font-size:11px;font-weight:700}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.035rem!important}
+.cheat .big td{padding:0.1955rem 0.345rem}
+.cheat .big{margin-top:0.805rem}
+.cheat .col{border:1px solid var(--l-cfd7e3);border-top:0}
+.cheat .g>.col{direction:rtl}
+.cheat .g{flex:1}
+.cheat .col .c{border-bottom:0;padding:0.345rem 0.69rem 0.575rem}
+.cheat .col pre{font-size:0.92rem;line-height:1.43}
+.cheat .bar{padding:0.138rem 0.805rem}
+.cheat .hd span{font-size:0.874rem}
+.cheat .col pre{font-size:0.8855rem;line-height:1.38}
+.cheat .big td,.cheat .big li,.cheat .big p{font-size:1.115rem!important;line-height:1.65}
+.cheat .big td{padding:0.299rem 0.345rem}
+.cheat .big li{margin:0.299rem 0}
+.cheat .big h3{font-size:1.323rem}
+.cheat .big .h2{margin-top:1.38rem}
+.cheat .big pre{font-size:0.989rem;line-height:1.55}</style>
+<style media="print">@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:V;color:#1d2738;font-size:8.6pt;line-height:1.6}
+.pg{width:297mm;height:210mm;padding:6mm 8mm 5mm;break-after:page;display:flex;flex-direction:column;overflow:hidden}.pg:last-child{break-after:auto}
+h1{font-size:14.5pt;margin:0 0 5pt;color:#1f3a5f;display:flex;align-items:baseline;gap:10pt;line-height:1.3}h1 small{font-size:9.2pt;font-weight:500;color:#5b677a}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:7pt;direction:ltr}.bar{grid-column:1/-1;font:700 6.9pt/1.5 J;color:#7F0055;background:#f3e9f1;padding:.6pt 7pt;direction:ltr!important}.h2{margin-top:7pt}.b h3,.b p{break-inside:avoid}.g>*{direction:rtl;border-left:1px solid #cfd7e3;border-right:1px solid #cfd7e3}
+.hd{background:#1f3a5f;color:#fff;padding:3pt 7pt;display:flex;justify-content:space-between;align-items:baseline;gap:6pt}.hd b{font-size:10.6pt;white-space:nowrap}.hd span{font-size:8pt;color:#dbe5f2;text-align:left}
+.c{padding:2.5pt 6pt 3pt;position:relative;border-bottom:1px solid #dde3ec}.lab{position:absolute;top:2pt;right:4pt;font:700 6.8pt J;color:#7F0055;background:#f3e9f1;padding:1pt 4pt;border-radius:2pt}
+pre{margin:0;font:400 7.75pt/1.42 J;font-variant-ligatures:none;direction:ltr;text-align:left;white-space:pre}pre i,pre b{font-style:normal}.k{color:#7F0055;font-weight:700}.c i.c,pre i.c{color:#3F7F5F}pre .s{color:#2A00FF}pre .t{color:#005032}pre .f{font-weight:700}
+pre i.c{padding:0;border:0;position:static}
+.cube{background:#f6f8fb}.cube table{width:100%;border-collapse:collapse;font:400 7.75pt/1.5 J}.cube td{padding:0}.cube .on{font-weight:700;color:#7F0055}.cube td+td{text-align:right}
+.no{margin:0;color:#8791a0;font-size:8pt}.nt{background:#fdf6df;padding:3pt 7pt;font-size:8.2pt;border-bottom:1px solid #cfd7e3}
+code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F0055;background:#f6eef4;padding:0 2pt;border-radius:2pt;direction:ltr;unicode-bidi:isolate}
+.b{display:grid;grid-template-columns:.95fr 1.2fr 1fr .95fr;gap:7pt;margin-top:8pt;flex:1}.b>div{border:1px solid #cfd7e3;padding:5pt 8pt}h3{margin:0 0 3pt;font-size:10pt;color:#1f3a5f}.b p{margin:3pt 0}.b table{border-collapse:collapse;width:100%}.b td{padding:1.1pt 3pt;border-bottom:1px solid #e6eaf0;font-size:8.3pt}.b ul,.b ol{margin:0;padding-right:12pt}.b li{margin:1.5pt 0}.mc td+td{text-align:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}</style>
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat">
+<div class="pg"><h1>CAN CheatSheet <small>۱. یه برنامه‌ی کامل در چهار ستون: سه تای اول همیشه، چهارمی برای باس واقعی</small></h1><div class="g"><div class="col"><div class="hd"><b>راه‌اندازی</b><span>همیشه همین، فقط فیلتر عوض می‌شه</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><i class="t">CAN_TxHeaderTypeDef</i> txHeader;
+<i class="t">CAN_RxHeaderTypeDef</i> rxHeader;
+<i class="t">uint8_t</i>  rxData[8];
+<i class="t">uint32_t</i> txMailbox;</pre></div><div class="bar" dir="ltr">BEGIN 2</div><div class="c"><pre><b class="f">can_filter</b>(0, 0x100, 0x7FF);
+<b class="k">if</b> (<b class="f">HAL_CAN_Start</b>(&amp;hcan) != HAL_OK)
+  <b class="f">Error_Handler</b>();
+<b class="f">HAL_CAN_ActivateNotification</b>(&amp;hcan,
+    CAN_IT_RX_FIFO0_MSG_PENDING);
+
+txHeader.IDE = CAN_ID_STD;
+txHeader.RTR = CAN_RTR_DATA;
+txHeader.TransmitGlobalTime = DISABLE;</pre></div><div class="bar" dir="ltr">BEGIN 4</div><div class="c"><pre><b class="k">void</b> <b class="f">can_filter</b>(<i class="t">uint8_t</i> bank,
+          <i class="t">uint16_t</i> id, <i class="t">uint16_t</i> mask)
+{
+  <i class="t">CAN_FilterTypeDef</i> f = {0};
+  f.FilterBank       = bank;
+  f.FilterMode  =
+         CAN_FILTERMODE_IDMASK;
+  f.FilterScale =
+         CAN_FILTERSCALE_32BIT;
+  f.FilterIdHigh     = id   &lt;&lt; 5;
+  f.FilterMaskIdHigh = mask &lt;&lt; 5;
+  f.FilterFIFOAssignment =
+         CAN_RX_FIFO0;
+  f.FilterActivation = ENABLE;
+  f.SlaveStartFilterBank = 14;
+  <b class="f">HAL_CAN_ConfigFilter</b>(&amp;hcan, &amp;f);
+}</pre></div></div><div class="col"><div class="hd"><b>فرستادن</b><span>کِی و چی</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><i class="t">uint16_t</i> counter   = 0;
+<i class="t">uint32_t</i> last_send = 0;</pre></div><div class="bar" dir="ltr">BEGIN 3  (loop)</div><div class="c"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last_send &gt;= 1000)
+{
+  last_send = <b class="f">HAL_GetTick</b>();
+
+  <i class="t">uint8_t</i> d[2];
+  d[0] = (counter &gt;&gt; 8) &amp; 0xFF;
+  d[1] =  counter       &amp; 0xFF;
+  <b class="k">if</b> (<b class="f">can_send</b>(0x100, d, 2) == HAL_OK)
+    counter++;
+}</pre></div><div class="bar" dir="ltr">BEGIN 4</div><div class="c"><pre><i class="t">HAL_StatusTypeDef</i> <b class="f">can_send</b>(
+    <i class="t">uint32_t</i> id, <b class="k">const</b> <i class="t">uint8_t</i> *data,
+    <i class="t">uint8_t</i> len)
+{
+  <i class="t">uint8_t</i> buf[8] = {0};  <i class="c">// always 8</i>
+  <b class="k">if</b> (len &gt; 8) <b class="k">return</b> HAL_ERROR;
+  <b class="f">memcpy</b>(buf, data, len);
+
+  txHeader.StdId = id;
+  txHeader.DLC   = len;
+  <b class="k">return</b> <b class="f">HAL_CAN_AddTxMessage</b>(&amp;hcan,
+           &amp;txHeader, buf, &amp;txMailbox);
+}</pre></div></div><div class="col"><div class="hd"><b>گرفتن</b><span>و فهمیدن نود مرده</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><b class="k">volatile</b> <i class="t">uint8_t</i>  rx_flag  = 0;
+<b class="k">volatile</b> <i class="t">uint16_t</i> rx_value = 0;
+<i class="t">uint32_t</i> last_seen = 0;
+<i class="t">uint8_t</i>  node_ok   = 0;</pre></div><div class="bar" dir="ltr">BEGIN 3  (loop)</div><div class="c"><pre><b class="k">if</b> (rx_flag)
+{
+  rx_flag = 0;
+  last_seen = <b class="f">HAL_GetTick</b>();
+  node_ok   = 1;
+  <b class="f">printf</b>(<i class="s">"RX %u\r\n"</i>, rx_value);
+}
+<b class="k">if</b> (node_ok &amp;&amp;
+    <b class="f">HAL_GetTick</b>() - last_seen &gt;= 3000)
+{
+  node_ok = 0;
+  <b class="f">printf</b>(<i class="s">"LOST\r\n"</i>); <i class="c">// safe state</i>
+}</pre></div><div class="bar" dir="ltr">BEGIN 4</div><div class="c"><pre><b class="k">void</b> <b class="f">HAL_CAN_RxFifo0MsgPendingCallback</b>(
+             <i class="t">CAN_HandleTypeDef</i> *hcan)
+{
+  <b class="k">if</b> (<b class="f">HAL_CAN_GetRxMessage</b>(hcan,
+        CAN_RX_FIFO0, &amp;rxHeader,
+        rxData) != HAL_OK) <b class="k">return</b>;
+  <b class="k">if</b> (rxHeader.IDE != CAN_ID_STD ||
+      rxHeader.RTR != CAN_RTR_DATA)
+    <b class="k">return</b>;
+
+  <b class="k">if</b> (rxHeader.StdId == 0x100 &amp;&amp;
+      rxHeader.DLC   == 2)
+  {
+    rx_value = (rxData[0] &lt;&lt; 8)
+              | rxData[1];
+    rx_flag  = 1;
+  }
+}</pre></div></div><div class="col"><div class="hd"><b>خطاها</b><span>وقتی باس واقعی داری</span></div><div class="bar" dir="ltr">PV</div><div class="c"><pre><b class="k">volatile</b> <i class="t">uint32_t</i> can_err = 0;
+<i class="t">uint32_t</i> last_err  = 0;</pre></div><div class="bar" dir="ltr">BEGIN 2</div><div class="c"><pre><i class="c">// instead of the short version:</i>
+<b class="f">HAL_CAN_ActivateNotification</b>(&amp;hcan,
+  CAN_IT_RX_FIFO0_MSG_PENDING |
+  CAN_IT_ERROR | CAN_IT_BUSOFF |
+  CAN_IT_LAST_ERROR_CODE |
+  CAN_IT_ERROR_PASSIVE);</pre></div><div class="bar" dir="ltr">BEGIN 3  (loop)</div><div class="c"><pre><b class="k">if</b> (can_err &amp;&amp;
+    <b class="f">HAL_GetTick</b>() - last_err &gt;= 1000)
+{
+  last_err = <b class="f">HAL_GetTick</b>();
+  <b class="f">__disable_irq</b>();
+  <i class="t">uint32_t</i> err = can_err;
+  can_err = 0;
+  <b class="f">__enable_irq</b>();
+
+  <i class="t">uint8_t</i> tec =
+    (hcan.Instance-&gt;ESR &gt;&gt; 16) &amp; 0xFF;
+  <b class="f">printf</b>(<i class="s">"TEC=%u\r\n"</i>, tec);
+  <b class="k">if</b> (err &amp; HAL_CAN_ERROR_ACK)
+    <b class="f">printf</b>(<i class="s">"no ACK\r\n"</i>);
+  <b class="k">if</b> (err &amp; HAL_CAN_ERROR_BOF)
+    <b class="f">printf</b>(<i class="s">"BUS-OFF\r\n"</i>);
+}</pre></div><div class="bar" dir="ltr">BEGIN 4</div><div class="c"><pre><b class="k">void</b> <b class="f">HAL_CAN_ErrorCallback</b>(
+             <i class="t">CAN_HandleTypeDef</i> *hcan)
+{
+  can_err |= <b class="f">HAL_CAN_GetError</b>(hcan);
+  <b class="f">HAL_CAN_ResetError</b>(hcan);
+}</pre></div></div></div></div>
+<div class="pg"><h1>CAN CheatSheet <small>۲. تنظیم، فیلتر، بایت‌ها و عیب‌یابی</small></h1><div class="f2"><div><div class="wave" dir="ltr"><div class="mc" id="b1">green: you decide   blue: always the same   grey: hardware</div><svg id="b2" viewbox="0 0 570 50"><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="30.5" x="1.0" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="16.3" y="22">SOF</text><text class="wt" text-anchor="middle" x="16.3" y="45"></text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="91.6" x="31.5" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="77.3" y="22">ID</text><text class="wt" text-anchor="middle" x="77.3" y="45">which message</text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="36.6" x="123.2" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="141.5" y="22">RTR</text><text class="wt" text-anchor="middle" x="141.5" y="45">DATA</text><rect fill="#cfe0f5" height="28" stroke="#33415a" stroke-width=".9" width="36.6" x="159.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="178.1" y="22">IDE</text><text class="wt" text-anchor="middle" x="178.1" y="45">STD</text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="27.5" x="196.4" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="210.2" y="22">r0</text><text class="wt" text-anchor="middle" x="210.2" y="45"></text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="51.9" x="223.9" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="249.9" y="22">DLC</text><text class="wt" text-anchor="middle" x="249.9" y="45">bytes</text><rect fill="#d5ead9" height="28" stroke="#33415a" stroke-width=".9" width="152.7" x="275.8" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="352.2" y="22">DATA</text><text class="wt" text-anchor="middle" x="352.2" y="45">0 ... 8 bytes</text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="48.9" x="428.5" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="453.0" y="22">CRC</text><text class="wt" text-anchor="middle" x="453.0" y="45"></text><rect fill="#fdf0c4" height="28" stroke="#33415a" stroke-width=".9" width="48.9" x="477.4" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="501.8" y="22">ACK</text><text class="wt" text-anchor="middle" x="501.8" y="45">others</text><rect fill="#eceff4" height="28" stroke="#33415a" stroke-width=".9" width="42.8" x="526.2" y="4"></rect><text class="wv" fill="#1d2738" style="font-size:10px" text-anchor="middle" x="547.6" y="22">EOF</text><text class="wt" text-anchor="middle" x="547.6" y="45"></text></svg></div></div><div><div class="wave" dir="ltr"><div class="mc" id="b3">the smaller ID wins: B sends 1, reads 0, and stops</div><svg id="b4" viewbox="0 0 570 84"><text class="wl" x="0" y="21">A  0x100</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="92.0" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="113.3" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="134.5" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="155.8" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="177.1" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="198.4" y="20.5">1</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="219.6" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="240.9" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="262.2" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="283.5" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="304.7" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="326.0" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="347.3" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="368.5" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="389.8" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="411.1" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="432.4" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="453.6" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="474.9" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="496.2" y="20.5">0</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="517.5" y="6"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="538.7" y="20.5">0</text><text class="wl" x="0" y="52">B  0x200</text><rect fill="#fff" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="92.0" y="37"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="113.3" y="51.5">0</text><rect fill="#f6c9c6" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="134.5" y="37"></rect><text class="wt" style="fill:#1d2738" text-anchor="middle" x="155.8" y="51.5">1</text><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="177.1" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="219.6" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="262.2" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="304.7" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="347.3" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="389.8" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="432.4" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="474.9" y="37"></rect><rect fill="#eceff4" height="22" stroke="#33415a" stroke-width=".8" width="42.5" x="517.5" y="37"></rect></svg></div></div></div><div class="b big"><div><h3 id="b5">CubeMX</h3><pre id="b6">Clock   HSE, HCLK 72, APB1 36
+CAN     9 / 6 / 1 / SJW 1
+        = 500 kbit/s
+Auto Retransmission   Enable
+Auto Bus-Off          Enable
+Mode    Loopback / Normal
+NVIC    CAN RX0:  tick
+        CAN SCE:  <b class="f">tick</b> (errors)</pre><h3 class="h2" id="b7">سرعت‌ها</h3><table class=""><tr id="b8"><td><code dir="ltr">125 k</code></td><td><code dir="ltr">36 / 6 / 1</code></td></tr><tr id="b9"><td><code dir="ltr">250 k</code></td><td><code dir="ltr">18 / 6 / 1</code></td></tr><tr id="b10"><td><code dir="ltr">500 k</code></td><td><code dir="ltr">9 / 6 / 1</code></td></tr><tr id="b11"><td><code dir="ltr">1 M</code></td><td><code dir="ltr">4 / 7 / 1</code></td></tr></table><h3 class="h2" id="b12">سیم‌کشی</h3><pre id="b13">CTX -- PA12      3V3 -- 3.3V
+CRX -- PA11      GND -- GND
+CANH -- CANH     CANL -- CANL</pre><p id="b14">دو مقاومت 120 اهم. برق قطع: حدود 60 اهم بین CANH و CANL.</p></div><div><h3 id="b15">فیلتر</h3><table class="tr"><tr id="b16"><td>همه</td><td><code dir="ltr">can_filter(0, 0, 0)</code></td></tr><tr id="b17"><td>فقط 0x100</td><td><code dir="ltr">can_filter(0, 0x100, 0x7FF)</code></td></tr><tr id="b18"><td>یه گروه</td><td><code dir="ltr">can_filter(0, 0x100, 0x7F0)</code></td></tr><tr id="b19"><td>دومی</td><td><code dir="ltr">can_filter(1, 0x200, 0x7FF)</code></td></tr></table><h3 class="h2" id="b20">بایت‌ها (بایت بالا اول)</h3><pre id="b21"><i class="c">// uint16_t:  0x0CD7  -&gt;  0C D7</i>
+d[0] = (x &gt;&gt; 8) &amp; 0xFF;
+d[1] =  x       &amp; 0xFF;
+x    = (d[0] &lt;&lt; 8) | d[1];
+
+<i class="c">// negative numbers</i>
+<i class="t">int16_t</i> t = (<i class="t">int16_t</i>)((d[0] &lt;&lt; 8) | d[1]);
+
+<i class="c">// uint32_t</i>
+x = ((<i class="t">uint32_t</i>)d[0] &lt;&lt; 24) |
+    ((<i class="t">uint32_t</i>)d[1] &lt;&lt; 16) |
+    ((<i class="t">uint32_t</i>)d[2] &lt;&lt;  8) |  d[3];</pre><p id="b22">DLC جمع بایت‌هاست: <code dir="ltr">uint8_t</code> یکی، <code dir="ltr">uint16_t</code> دو تا، <code dir="ltr">uint32_t</code> چهار تا.</p></div><div><h3 id="b23">چی می‌بینی؟</h3><table class="tr"><tr id="b24"><td>هیچ RXی نیست</td><td>فیلتر، <code dir="ltr">&lt;&lt; 5</code></td></tr><tr id="b25"><td>callback نمیاد</td><td>NVIC، اسم تابع</td></tr><tr id="b26"><td>main می‌ایسته</td><td>پیام رو بردار</td></tr><tr id="b27"><td>TX قطع می‌شه</td><td>ACK نیست: نود دوم</td></tr><tr id="b28"><td>TX هست، RX نه</td><td>ID، DLC، فیلتر</td></tr><tr id="b29"><td>پیام گم می‌شه</td><td>Retransmission</td></tr><tr id="b30"><td>عددهای عجیب</td><td>ترتیب بایت‌ها</td></tr><tr id="b31"><td>حدود 65000</td><td><code dir="ltr">(int16_t)</code> نیست</td></tr><tr id="b32"><td>خطای بیت</td><td>سرعت، سیم، مقاومت</td></tr><tr id="b33"><td>BUS-OFF</td><td>اتصال کوتاه</td></tr><tr id="b34"><td>Start خطا می‌ده</td><td>ماژول وصل نیست</td></tr></table></div><div><h3 id="b35">قانون‌ها</h3><ol><li id="b36">بدون فیلتر، هیچ پیامی نمیاد</li><li id="b37">فیلتر، بعد Start، بعد Activate</li><li id="b38">هر ID یه صاحب، کوچیک‌تر مهم‌تر</li><li id="b39"><code dir="ltr">HAL_OK</code> یعنی توی mailbox، نه «رسید»</li><li id="b40"><code dir="ltr">hcan</code> توی callback بدون <code dir="ltr">&amp;</code></li><li id="b41">توی callback چاپ نکن</li><li id="b42"><code dir="ltr">rxData</code> همیشه 8 بایت</li><li id="b43">مهلت = 3 برابر فاصله‌ی پیام</li></ol><h3 class="h2" id="b44">قبل از Run</h3><ul><li id="b45">سرعت توی همه‌ی نودها یکیه</li><li id="b46">Loopback یا Normal درسته</li><li id="b47">Retransmission روشنه</li><li id="b48">تیک NVIC خورده</li><li id="b49">DLC و ترتیب بایت‌ها یکیه</li><li id="b50">THIS_NODE برای هر برد درسته</li></ul><h3 class="h2" id="b51">TEC</h3><table class="tr"><tr id="b52"><td>زیر 128</td><td>عادی</td></tr><tr id="b53"><td>128 یا بیشتر</td><td>Error Passive</td></tr><tr id="b54"><td>بیشتر از 255</td><td>Bus-Off</td></tr></table></div></div></div></main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

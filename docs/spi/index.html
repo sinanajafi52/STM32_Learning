@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="book">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPI: سریع و همزمان</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<main class="wide">
+<h1 class="pt">SPI: سریع و همزمان</h1>
+<p><span class="prog" data-book="spi"><span class="track"><span></span></span><span class="num"></span></span></p>
+<p class="links"><a href="notes.html">تله‌ها و قانون‌ها</a><a href="../cheat/spi.html">SPI CheatSheet</a></p>
+<ol class="lessons"><li data-lesson="spi/sS0"><a href="sS0.html"><span class="n">S0</span><span>قبل از شروع: سیم‌ها، CubeMX و تست با یه سیم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS1"><a href="sS1.html"><span class="n">S1</span><span>خوندن شناسه: اولین تست با ماژول</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS2"><a href="sS2.html"><span class="n">S2</span><span>نوشتن رجیستر، با تأیید</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS3"><a href="sS3.html"><span class="n">S3</span><span>درایور کوچیک: دو تابع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS4"><a href="sS4.html"><span class="n">S4</span><span>عوض کردن چند بیت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS5"><a href="sS5.html"><span class="n">S5</span><span>چند بایت پشت سر هم، و Mode</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS6"><a href="sS6.html"><span class="n">S6</span><span>DMA: وقتی داده زیاده</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS7"><a href="sS7.html"><span class="n">S7</span><span>دو دستگاه روی یه SPI</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS8"><a href="sS8.html"><span class="n">S8</span><span>درایور توی فایل خودش</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sS9"><a href="sS9.html"><span class="n">S9</span><span>پروژه‌ی آخر: نگهبان ماژول</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sC1"><a href="sC1.html"><span class="n">C1</span><span>حافظه‌ی فلش: یادش بمونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sC2"><a href="sC2.html"><span class="n">C2</span><span>نمایشگر SPI با DMA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sC3"><a href="sC3.html"><span class="n">C3</span><span>دو Mode روی یه باس</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sC4"><a href="sC4.html"><span class="n">C4</span><span>سرعت: کدوم Prescaler؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sC5"><a href="sC5.html"><span class="n">C5</span><span>SPI، I2C یا UART؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sA1"><a href="sA1.html"><span class="n">الف</span><span>مرجع سریع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sA2"><a href="sA2.html"><span class="n">ب</span><span>چک‌لیست قبل از Run</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="spi/sA3"><a href="sA3.html"><span class="n">ج</span><span>عیب‌یابی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol>
+</main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

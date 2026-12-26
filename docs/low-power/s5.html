@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>جدول مقایسه و قانون انتخاب | Low Power: حالت‌های کم‌مصرف</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Low Power: حالت‌های کم‌مصرف</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s5"><h1><span class="num">۵</span><span>جدول مقایسه و قانون انتخاب</span></h1><div class="tw" data-w=""><table class=""><thead><tr id="b1"><th class="l"></th><th class="l">Sleep</th><th class="l">Stop</th><th class="l">Standby</th></tr></thead><tbody><tr id="b2"><td>پریفرال‌ها</td><td>کار می‌کنن</td><td>خاموش</td><td>خاموش</td></tr><tr id="b3"><td class="l">RAM</td><td>می‌مونه</td><td>می‌مونه</td><td><strong>پاک می‌شه</strong></td></tr><tr id="b4"><td>بیدار با</td><td>هر وقفه‌ای</td><td>EXTI و هشدار RTC</td><td>PA0، هشدار RTC، NRST، IWDG</td></tr><tr id="b5"><td>ادامه از</td><td>خط بعدی</td><td>خط بعدی</td><td>اول <code dir="ltr">main</code></td></tr><tr id="b6"><td>بعدش لازمه</td><td class="l"><code dir="ltr">ResumeTick</code></td><td><code dir="ltr">ResumeTick</code> و <code dir="ltr">SystemClock_Config</code></td><td>چک کردن پرچم <code dir="ltr">SB</code></td></tr><tr id="b7"><td>جریان چیپ</td><td>میلی‌آمپر</td><td>حدود 14 میکروآمپر</td><td>حدود 2 میکروآمپر</td></tr></tbody></table></div><ol><li id="b8">پریفرال باید کار کنه، یا جواب باید فوری باشه؟ <strong>Sleep</strong></li><li id="b9">حافظه باید بمونه؟ <strong>Stop</strong></li><li id="b10">شروع از اول اشکالی نداره؟ <strong>Standby</strong></li></ol><div class="try"><p id="b11"><strong>خودت امتحان کن:</strong> یه ریموت کنترل با ۵ دکمه، که باید کانال فعلی یادش بمونه. کدوم حالت؟</p><p class="ta" id="b12"><strong>جواب:</strong> Stop. RAM می‌مونه و هر ۵ دکمه می‌تونن روی EXTI باشن. Standby فقط با PA0 بیدار می‌شه.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="low-power/s5" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../low-power/s4.html"><small>قبلی</small><bdi dir="rtl">حالت Standby</bdi></a><a class="next" rel="next" href="../low-power/s6.html"><small>بعدی</small><bdi dir="rtl">Low Power و watchdog</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Low Power: حالت‌های کم‌مصرف</a></h2><span class="prog" data-book="low-power"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="low-power/s1"><a href="s1.html"><span class="n">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s2"><a href="s2.html"><span class="n">۲</span><span>حالت Sleep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s3"><a href="s3.html"><span class="n">۳</span><span>حالت Stop</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s4"><a href="s4.html"><span class="n">۴</span><span>حالت Standby</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s5"><a href="s5.html" aria-current=page><span class="n">۵</span><span>جدول مقایسه و قانون انتخاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s6"><a href="s6.html"><span class="n">۶</span><span>Low Power و watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s7"><a href="s7.html"><span class="n">۷</span><span>RTC در حد لازم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s8"><a href="s8.html"><span class="n">۸</span><span>چی می‌تونه بیدار کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s9"><a href="s9.html"><span class="n">۹</span><span>نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست‌های عملی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s11"><a href="s11.html"><span class="n">۱۱</span><span>تنظیمات CubeMX مرتبط</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s12"><a href="s12.html"><span class="n">۱۲</span><span>چک‌لیست قبل از خوابیدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

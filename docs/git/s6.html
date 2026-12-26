@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>برگرداندن و اصلاح اشتباه‌ها | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s6"><h1><span class="num">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> همه اشتباه می‌کنن. فرقش اینه که بدونی کدوم دستور کارت رو نگه می‌داره و کدوم پاکش می‌کنه.</p><p id="b2">اول از خودت بپرس: <strong>push کردم یا نه؟</strong></p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th class="l"></th><th>قبل از push</th><th>بعد از push</th></tr></thead><tbody><tr id="b4"><td>چی مجازه؟</td><td><code dir="ltr">amend</code> و <code dir="ltr">reset</code></td><td>فقط commit تازه یا <code dir="ltr">git revert</code></td></tr><tr id="b5"><td>چرا؟</td><td>تاریخچه فقط روی لپ‌تاپ توئه</td><td>بقیه و GitHub نسخه‌ی قبلی رو دارن</td></tr></tbody></table></div><div class="rule" id="b6"><strong>قانون</strong><p id="b7">چیزی که push شده رو بازنویسی نکن. با یه commit تازه رو به جلو درستش کن. برای <code dir="ltr">main</code> هیچ استثنایی نیست.</p></div><div class="tw" data-w=""><table class="cmds"><tr id="b8"><td class="st" colspan="2">هنوز commit نکردم</td></tr><tr id="b9"><td class="cc">git restore config.h</td><td class="cn">تغییر این فایل رو دور بریز. <strong>برنمی‌گرده</strong></td></tr><tr id="b10"><td class="cc">git restore --staged config.h</td><td class="cn">از staging خارجش کن، تغییر می‌مونه</td></tr><tr id="b11"><td class="st" colspan="2">commit کردم، push نه</td></tr><tr id="b12"><td class="cc">git commit --amend -m "New message"</td><td class="cn">پیام آخرین commit رو عوض کن</td></tr><tr id="b13"><td class="cc">git add file.c</td><td class="cn"></td></tr><tr id="b14"><td class="cc">git commit --amend --no-edit</td><td class="cn">فایل جامونده رو به آخرین commit اضافه کن</td></tr><tr id="b15"><td class="cc">git reset --soft HEAD~1</td><td class="cn">آخرین commit رو باز کن، تغییرها می‌مونن</td></tr><tr id="b16"><td class="st" colspan="2">push هم کردم</td></tr><tr id="b17"><td class="cc">git revert &lt;hash&gt;</td><td class="cn">یه commit برعکس بساز، بعد push</td></tr><tr id="b18"><td class="st" colspan="2">نسخه‌ی قدیمی</td></tr><tr id="b19"><td class="cc">git restore --source &lt;hash&gt; config.h</td><td class="cn">یه فایل رو از یه commit قدیمی بیار</td></tr><tr id="b20"><td class="cc">git switch --detach &lt;hash&gt;</td><td class="cn">فقط نگاه کن. اینجا commit نزن</td></tr><tr id="b21"><td class="cc">git switch main</td><td class="cn">برگشت</td></tr></table></div><h2 id="b22">سه نوع reset</h2><p id="b23"><code dir="ltr">HEAD~1</code> یعنی یکی قبل از آخرین commit. هر سه، commit آخر رو باز می‌کنن. فرقشون اینه که تغییرها کجا می‌مونن:</p><div class="tw" data-w=""><table class=""><thead><tr id="b24"><th>دستور</th><th class="l">commit</th><th class="l">staging</th><th>فایل‌های تو</th></tr></thead><tbody><tr id="b25"><td class="l"><code dir="ltr">git reset --soft HEAD~1</code></td><td>باز می‌شه</td><td>آماده می‌مونه</td><td>دست نمی‌خوره</td></tr><tr id="b26"><td class="l"><code dir="ltr">git reset HEAD~1</code></td><td>باز می‌شه</td><td>خالی می‌شه</td><td>دست نمی‌خوره</td></tr><tr id="b27"><td class="l"><code dir="ltr">git reset --hard HEAD~1</code></td><td>باز می‌شه</td><td>خالی می‌شه</td><td><strong>پاک می‌شه</strong></td></tr></tbody></table></div><p id="b28">برای «دوباره commit کن» از <code dir="ltr">--soft</code> استفاده کن. برای «جداجدا commit کن» از حالت بدون گزینه، چون باید دوباره انتخاب کنی.</p><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b29"><code dir="ltr">git reset --hard</code> و <code dir="ltr">git restore &lt;file&gt;</code> تغییر commit‌نشده رو برای همیشه پاک می‌کنن. قبلش <code dir="ltr">git status</code> و <code dir="ltr">git diff</code> رو بخون.</p></div></div><div class="ex"><div class="exh" id="b30"><span class="exn">تمرین 2</span><span class="ext">سه اشتباه، سه درمان</span></div><p id="b31">ادامه‌ی <code dir="ltr">git-test</code>. هر کدوم رو عمداً خراب کن و بعد درست کن:</p><p id="b32"><strong>الف)</strong> <code dir="ltr">MAX_RPM</code> رو بکن 900، ذخیره کن، و بدون commit برش گردون.</p><p id="b33"><strong>ب)</strong> زیرش خط <code dir="ltr">#define MIN_RPM 20</code> رو اضافه کن و با پیام <code dir="ltr">asdf</code> commit کن. بعد پیام رو درست کن.</p><p id="b34"><strong>ج)</strong> همون commit رو باز کن، طوری که خط جدید بمونه. بعد دوباره commit کن.</p><p class="ch" id="b35"><strong>چالش:</strong> کدوم یکی از این سه، کار رو برای همیشه پاک کرد؟</p></div><button aria-expanded="false" class="solbtn" data-ui="" type="button">نمایش راه‌حل</button><div class="solution"><div class="sol" id="b36">حل مسئله</div><p id="b37"><strong>الف)</strong> هنوز commit نشده، پس <code dir="ltr">restore</code>:</p><div class="term"><div class="tt0" id="b38"><i>C:\</i>Command Prompt</div><pre id="b39"><span class="p">C:\work\git-test&gt;</span><span class="cm">git status -s</span>
+ <span class="a31">M</span> config.h
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git restore config.h</span>
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">type config.h</span>
+#define MAX_RPM 300</pre></div><p id="b40"><strong>ب)</strong> commit شده و push نشده، پس <code dir="ltr">amend</code>:</p><div class="term"><div class="tt0" id="b41"><i>C:\</i>Command Prompt</div><pre id="b42"><span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -am "asdf"</span>
+[main 9b97f52] asdf
+ 1 file changed, 1 insertion(+)
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git commit --amend -m "Add minimum speed"</span>
+[main 498ef2c] Add minimum speed
+ Date: Wed Dec 23 18:37:00 2026 +0100
+ 1 file changed, 1 insertion(+)
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git log --oneline</span>
+<span class="a33">498ef2c</span> Add minimum speed
+<span class="a33">56c5544</span> Add speed limit</pre></div><p id="b43"><code dir="ltr">-am</code> یعنی add و commit با هم، فقط برای فایل‌هایی که Git از قبل می‌شناسه.</p><p id="b44"><strong>ج)</strong> commit باز می‌شه، ولی خط سر جاشه:</p><div class="term"><div class="tt0" id="b45"><i>C:\</i>Command Prompt</div><pre id="b46"><span class="p">C:\work\git-test&gt;</span><span class="cm">git reset --soft HEAD~1</span>
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git status -s</span>
+<span class="a32">M</span>  config.h
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git commit -m "Add minimum speed"</span>
+[main f71ff7b] Add minimum speed
+ 1 file changed, 1 insertion(+)</pre></div><p class="ans" id="b47"><strong>جواب چالش:</strong> فقط الف. عدد 900 هیچ‌وقت commit نشده بود، پس Git نسخه‌ای ازش نداره. توی ب و ج چیزی گم نشد.</p></div><div class="rule" id="b48"><strong>قانون</strong><p id="b49">چیزی که commit شده تقریباً همیشه برمی‌گرده. چیزی که commit نشده نه. پس زود و کوچیک commit کن.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s6" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s5.html"><small>قبلی</small><bdi dir="rtl">دیدن تاریخچه و تغییرها</bdi></a><a class="next" rel="next" href="../git/s7.html"><small>بعدی</small><bdi dir="rtl">branch</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html"><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html"><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html"><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html" aria-current=page><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html"><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html"><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

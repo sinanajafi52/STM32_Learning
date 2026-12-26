@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="book">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UART: حرف زدن با برد</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<main class="wide">
+<h1 class="pt">UART: حرف زدن با برد</h1>
+<p><span class="prog" data-book="uart"><span class="track"><span></span></span><span class="num"></span></span></p>
+<p class="links"><a href="notes.html">تله‌ها و قانون‌ها</a><a href="../cheat/uart.html">UART CheatSheet</a></p>
+<ol class="lessons"><li data-lesson="uart/sA0"><a href="sA0.html"><span class="n">A0</span><span>سیم‌کشی، CubeMX و یه بایت روی سیم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sA1"><a href="sA1.html"><span class="n">A1</span><span>فرستادن متن ثابت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sA2"><a href="sA2.html"><span class="n">A2</span><span>فرستادن عدد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sA3"><a href="sA3.html"><span class="n">A3</span><span>printf</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sA4"><a href="sA4.html"><span class="n">A4</span><span>گرفتن یه حرف</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sA5"><a href="sA5.html"><span class="n">A5</span><span>echo: بگیر و پس بفرست</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB0"><a href="sB0.html"><span class="n">B0</span><span>چرا وقفه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB1"><a href="sB1.html"><span class="n">B1</span><span>گرفتن یه حرف با وقفه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB2"><a href="sB2.html"><span class="n">B2</span><span>echo با وقفه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB3"><a href="sB3.html"><span class="n">B3</span><span>فرستادن با وقفه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB4"><a href="sB4.html"><span class="n">B4</span><span>گرفتن رشته و دستورها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB5"><a href="sB5.html"><span class="n">B5</span><span>خطاها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB6"><a href="sB6.html"><span class="n">B6</span><span>بافر حلقوی: هیچ حرفی گم نشه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sB7"><a href="sB7.html"><span class="n">B7</span><span>دستور با عدد: RATE 200</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC0"><a href="sC0.html"><span class="n">C0</span><span>چرا DMA؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC1"><a href="sC1.html"><span class="n">C1</span><span>فرستادن با DMA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC2"><a href="sC2.html"><span class="n">C2</span><span>گرفتن پیام کامل</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC3"><a href="sC3.html"><span class="n">C3</span><span>دستورها با DMA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC4"><a href="sC4.html"><span class="n">C4</span><span>خطا توی DMA</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sC5"><a href="sC5.html"><span class="n">C5</span><span>پروژه: رابط فرمان</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sZ1"><a href="sZ1.html"><span class="n">الف</span><span>تله‌ها: چی می‌بینی، چرا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="uart/sZ2"><a href="sZ2.html"><span class="n">ب</span><span>مرجع سریع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol>
+</main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

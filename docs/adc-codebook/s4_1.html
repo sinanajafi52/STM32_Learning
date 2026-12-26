@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قانون‌های ADC روی F103 | ADC Codebook</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">ADC Codebook</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s4_1"><h1><span class="num">۴.۱</span><span>قانون‌های ADC روی F103</span></h1><p id="b1">مثال‌های اینترنت معمولاً برای خانواده‌های دیگه‌ی STM32 هستن. این‌ها مخصوص F103 هستن:</p><div class="tw" data-w=""><table class=""><thead><tr id="b2"><th>موضوع</th><th>روی F103</th></tr></thead><tbody><tr id="b3"><td>تعداد</td><td>فقط ADC1 و ADC2</td></tr><tr id="b4"><td>دما و Vrefint</td><td>فقط روی ADC1: کانال 16 و 17. نمونه‌برداری حداقل 17.1 میکروثانیه</td></tr><tr id="b5"><td class="l">DMA</td><td>فقط ADC1. برای ADC2 تابع <code dir="ltr">Start_DMA</code> چیزی رو چک نمی‌کنه و برنامه احتمالاً HardFault می‌ده</td></tr><tr id="b6"><td>وقفه</td><td>ADC1 و ADC2 یه وقفه و یه callback مشترک دارن</td></tr><tr id="b7"><td>کالیبراسیون</td><td><code dir="ltr">HAL_ADCEx_Calibration_Start(&amp;hadc1)</code> فقط یه ورودی داره. توی خانواده‌های دیگه دو تا</td></tr><tr id="b8"><td>ساعت ADC</td><td>حداکثر 14 مگاهرتز. با 72 مگاهرتز، تقسیم بر 6</td></tr><tr id="b9"><td class="l">Overrun</td><td>پرچمش وجود نداره. اگه عدد رو به‌موقع نخونی، بی‌صدا عوض می‌شه</td></tr><tr id="b10"><td>تعداد کانال در لیست</td><td>حداکثر 16 تا regular و 4 تا injected</td></tr><tr id="b11"><td>تریگر regular</td><td>TIM1 CC1، CC2، CC3؛ TIM2 CC2؛ TIM3 TRGO؛ TIM4 CC4؛ EXTI11</td></tr><tr id="b12"><td>ولتاژ پین</td><td>0 تا 3.3 ولت</td></tr></tbody></table></div><h2 id="b13">Sampling Time رو چند بذارم؟</h2><div class="tw" data-w=""><table class="nar"><thead><tr id="b14"><th>سیگنال</th><th class="l">Sampling</th><th>هر تبدیل</th></tr></thead><tbody><tr id="b15"><td>دما، Vrefint، باتری، NTC</td><td class="l"><code dir="ltr">239.5</code></td><td class="l"><code dir="ltr">21 us</code></td></tr><tr id="b16"><td>پتانسیومتر، جوی‌استیک</td><td><code dir="ltr">55.5</code> تا <code dir="ltr">239.5</code></td><td class="l"><code dir="ltr">5.7 - 21 us</code></td></tr><tr id="b17"><td>خروجی op-amp، سیگنال سریع</td><td><code dir="ltr">7.5</code> تا <code dir="ltr">28.5</code></td><td class="l"><code dir="ltr">1.7 - 3.4 us</code></td></tr></tbody></table></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="adc-codebook/s4_1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../adc-codebook/s3_2.html"><small>قبلی</small><bdi dir="rtl">Dual Mode: دو کانال دقیقاً هم‌زمان</bdi></a><a class="next" rel="next" href="../adc-codebook/s4_2.html"><small>بعدی</small><bdi dir="rtl">تابع‌ها، callbackها و خطاها</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">ADC Codebook</a></h2><span class="prog" data-book="adc-codebook"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="adc-codebook/s1_1"><a href="s1_1.html"><span class="n">۱.۱</span><span>نمونه‌برداری با تایمر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s1_2"><a href="s1_2.html"><span class="n">۱.۲</span><span>میانگین متحرک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s1_3"><a href="s1_3.html"><span class="n">۱.۳</span><span>کالیبراسیون دونقطه‌ای</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s1_4"><a href="s1_4.html"><span class="n">۱.۴</span><span>نگهبان داده</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s2_1"><a href="s2_1.html"><span class="n">۲.۱</span><span>فیلتر میانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s2_2"><a href="s2_2.html"><span class="n">۲.۲</span><span>NTC: سنسور غیرخطی با جدول</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s2_3"><a href="s2_3.html"><span class="n">۲.۳</span><span>Analog Watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s3_1"><a href="s3_1.html"><span class="n">۳.۱</span><span>Injected: یه اندازه‌گیری خارج از نوبت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s3_2"><a href="s3_2.html"><span class="n">۳.۲</span><span>Dual Mode: دو کانال دقیقاً هم‌زمان</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s4_1"><a href="s4_1.html" aria-current=page><span class="n">۴.۱</span><span>قانون‌های ADC روی F103</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s4_2"><a href="s4_2.html"><span class="n">۴.۲</span><span>تابع‌ها، callbackها و خطاها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="adc-codebook/s4_3"><a href="s4_3.html"><span class="n">۴.۳</span><span>پیام آماده برای agent</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

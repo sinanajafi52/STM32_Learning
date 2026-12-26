@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>کدبوک | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s12"><h1><span class="num">۱۲</span><span>کدبوک</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> چیزهایی که هر روز لازم نیستن، ولی وقتی لازم شدن باید بدونی وجود دارن.</p><h2 id="b2">stash: کنار گذاشتن موقت</h2><div class="term"><div class="tt0" id="b3"><i>C:\</i>Command Prompt</div><pre id="b4"><span class="p">C:\work\git-test&gt;</span><span class="cm">git stash push -m "half-done menu"</span>
+Saved working directory and index state On main: half-done menu
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git status -s</span>
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git stash list</span>
+stash@{0}: On main: half-done menu
+
+<span class="p">C:\work\git-test&gt;</span><span class="cm">git stash pop</span>
+On branch main
+Changes not staged for commit:
+  (use "git add &lt;file&gt;..." to update what will be committed)
+  (use "git restore &lt;file&gt;..." to discard changes in working directory)
+	<span class="a31">modified:   config.h</span>
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (50b9a2d8ad9538476dae6f605bb56950b75a1f8f)</pre></div><p id="b5">بعد از <code dir="ltr">stash</code> پوشه تمیزه (<code dir="ltr">git status -s</code> هیچی نشون نمی‌ده) و بعد از <code dir="ltr">pop</code> کار نصفه برگشته. فایل‌های تازه‌ی <code dir="ltr">untracked</code> فقط با <code dir="ltr">git stash -u</code> کنار گذاشته می‌شن.</p><h2 id="b6">tag: علامت روی نسخه‌ها</h2><div class="tw" data-w=""><table class="cmds"><tr id="b7"><td class="cc">git tag -a v1.0 -m "First working version"</td><td class="cn">این commit نسخه‌ی 1.0 هست</td></tr><tr id="b8"><td class="cc">git push origin v1.0</td><td class="cn">tag جدا push می‌شه</td></tr><tr id="b9"><td class="cc">git tag</td><td class="cn">لیست</td></tr></table></div><p id="b10">روی GitHub از هر tag می‌شه یه Release ساخت و فایل <code dir="ltr">.elf</code> یا <code dir="ltr">.bin</code> رو کنارش گذاشت.</p><h2 id="b11">README.md: اولین چیزی که دیده می‌شه</h2><div class="ide" dir="ltr" id="b13"><div class="tabs" id="b12"><span class="tab"><span class="fico">c</span>README.md<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"># Motor Controller (STM32F103)</span></div><div class="ln"><span class="g">2</span><span class="x">Stepper control with OLED menu, rotary encoder and soft ramp.</span></div><div class="ln"><span class="g">3</span><span class="x"> </span></div><div class="ln"><span class="g">4</span><span class="x">![Photo of the setup](docs/setup.jpg)</span></div><div class="ln"><span class="g">5</span><span class="x"> </span></div><div class="ln"><span class="g">6</span><span class="x">## Hardware</span></div><div class="ln"><span class="g">7</span><span class="x">- STM32F103C8 (Blue Pill), SSD1306 OLED, rotary encoder, stepper driver</span></div><div class="ln"><span class="g">8</span><span class="x"> </span></div><div class="ln"><span class="g">9</span><span class="x">## Pin map</span></div><div class="ln"><span class="g">10</span><span class="x">| Function       | Pin       |</span></div><div class="ln"><span class="g">11</span><span class="x">|----------------|-----------|</span></div><div class="ln"><span class="g">12</span><span class="x">| OLED SCL / SDA | PB6 / PB7 |</span></div><div class="ln"><span class="g">13</span><span class="x"> </span></div><div class="ln"><span class="g">14</span><span class="x">## Structure</span></div><div class="ln"><span class="g">15</span><span class="x">- motor.c: step pulses and ramp</span></div><div class="ln"><span class="g">16</span><span class="x">- display.c: the only file that knows the OLED library</span></div><div class="ln"><span class="g">17</span><span class="x"> </span></div><div class="ln"><span class="g">18</span><span class="x">## Build</span></div><div class="ln"><span class="g">19</span><span class="x">Open in STM32CubeIDE and build. Library: u8g2 (BSD 2-clause).</span></div></div></div><h2 id="b14">حذف و تغییر اسم فایل</h2><div class="tw" data-w=""><table class="cmds"><tr id="b15"><td class="cc">git rm Core/Src/old.c</td><td class="cn">از پوشه و از Git پاک کن</td></tr><tr id="b16"><td class="cc">git rm --cached file</td><td class="cn">فقط Git فراموشش کنه، فایل بمونه</td></tr><tr id="b17"><td class="cc">git mv old.c new.c</td><td class="cn">تغییر اسم</td></tr><tr id="b18"><td class="cc">git log --follow --oneline -- new.c</td><td class="cn">تاریخچه‌ی قبل از تغییر اسم هم دیده بشه</td></tr></table></div><p id="b19">اگه توی CubeIDE حذف یا جابه‌جا کردی هم مشکلی نیست. <code dir="ltr">git add .</code> خودش می‌فهمه.</p><h2 id="b20">عمومی کردن repo</h2><pre class="dia" dir="ltr" id="b21">GitHub repo  -&gt;  Settings  -&gt;  General  -&gt;  Danger Zone
+  Change visibility  -&gt;  Public</pre><p id="b22">قبلش کل تاریخچه رو چک کن، نه فقط فایل‌های الان. commitهای قدیمی هم عمومی می‌شن.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s12" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s11.html"><small>قبلی</small><bdi dir="rtl">حل کردن merge conflict</bdi></a><a class="next" rel="next" href="../git/s13.html"><small>بعدی</small><bdi dir="rtl">برگه‌ی تقلب</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html"><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html"><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html"><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html"><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html"><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html" aria-current=page><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

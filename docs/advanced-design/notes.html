@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="notes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تله‌ها و قانون‌ها | طراحی پیشرفته</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<main class="wide notes">
+<p class="crumb"><a href="index.html">طراحی پیشرفته</a></p>
+<h1 class="pt">تله‌ها و قانون‌ها</h1>
+<section><h2><a href="s2.html"><bdi dir="rtl" class="n">۲</bdi> <bdi dir="rtl">«هر حالت فقط یه معنی»</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>اگه برای توضیح کار یه حالت به «بستگی داره» رسیدی، یه حالت کم داری.</p></div></div></section><section><h2><a href="s4.html"><bdi dir="rtl" class="n">۴</bdi> <bdi dir="rtl">وصله کردن در برابر طراحی دوباره</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>دو بار وصله زدی و هنوز کار نمی‌کنه؟ سومی رو نزن. برگرد به چهار سؤال بخش ۱ و ببین کدوم حالت یا متغیر کمه.</p></div></div></section><section><h2><a href="s6.html"><bdi dir="rtl" class="n">۶</bdi> <bdi dir="rtl">sequence tracking: قفل رمزی</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p><code dir="ltr">step++</code> قبل از مقایسه: رقم اول با <code dir="ltr">password[1]</code> مقایسه می‌شه.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p><code dir="ltr">correct = 1;</code> موقع هر فشار: اشتباه وسط کار فراموش می‌شه و فقط رقم آخر مهم می‌مونه.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>ریست نکردن <code dir="ltr">correct</code> بعد از یه تلاش غلط: همه‌ی تلاش‌های بعدی هم غلط می‌شن.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>دکمه بدون debounce: یه فشار دو یا سه رقم حساب می‌شه و رمز درست هم قرمز می‌گیره.</p></div></div></section><section><h2><a href="s8.html"><bdi dir="rtl" class="n">۸</bdi> <bdi dir="rtl">state machine تودرتو: منوی TEMP/FAN</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>تنظیم نکردن <code dir="ltr">counter</code> موقع خروج: اگه TEMP روی 25 ذخیره شده باشه، <code dir="ltr">25 % 2</code> می‌شه 1 و انتخاب از TEMP می‌پره روی FAN.</p></div></div></section><section><h2><a href="s9.html"><bdi dir="rtl" class="n">۹</bdi> <bdi dir="rtl">منوی تنظیم ساعت (حل کامل)</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>هر وقت معنی یه متغیر مشترک عوض می‌شه، همون لحظه مقدارش رو هم با معنی جدید تنظیم کن.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p><code dir="ltr">counter = 0;</code> بعد از ذخیره‌ی دقیقه، به‌جای 1: انتخاب می‌پره روی ساعت.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p><code dir="ltr">edit = counter;</code> بدون <code dir="ltr">wrap</code>: با چرخش زیاد، ساعت 37 می‌شه.</p></div></div></section><section><h2><a href="s10.html"><bdi dir="rtl" class="n">۱۰</bdi> <bdi dir="rtl">ترکیب الگوها در مقیاس پروژه</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p><code dir="ltr">fails++</code> داخل <code dir="ltr">case SHOWING</code>: هر دور حلقه یکی اضافه می‌شه و همون اشتباه اول به ۳ می‌رسه.</p></div></div></section><section><h2><a href="s11.html"><bdi dir="rtl" class="n">۱۱</bdi> <bdi dir="rtl">چک‌لیست تله‌ها</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>قبل از نوشتن: حالت‌ها، رویدادها، کار هر حالت، متغیرها.</p></div></div></section>
+</main>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
