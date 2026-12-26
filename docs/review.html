@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="" data-page="review">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مرور</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="learn.html">یادگیری</a><a href="review.html" aria-current="page">مرور</a><a href="work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<main class="wide">
+<h1 class="pt">مرور</h1>
+<section aria-labelledby="h-ex"><h2 id="h-ex">تمرین تصادفی</h2>
+<p class="filters"><label>کتاب <select id="rv-book" autocomplete="off"><option value="">همه</option><option value="c-basics">پایه‌های زبان C</option><option value="pointers-struct">اشاره‌گر و struct</option><option value="embedded-patterns">الگوهای پایه‌ی embedded</option><option value="state-and-editing">حالت و ویرایش</option><option value="git">Git و GitHub</option><option value="exti">EXTI: وقفه‌ی خارجی</option><option value="uart">UART: حرف زدن با برد</option><option value="uart-codebook">UART Codebook</option><option value="debugging">عیب‌یابی: پیداش کن، حدس نزن</option><option value="adc">ADC روی STM32F103</option><option value="timer">تایمر: زنگ ساعت سخت‌افزاری</option><option value="pwm">PWM: نصف نور با یه پین دیجیتال</option><option value="stepper">استپر: دقیقاً همون‌قدر که گفتم</option><option value="i2c">I2C: دو سیم برای همه</option><option value="spi">SPI: سریع و همزمان</option><option value="libraries">کار با کتابخونه‌ها</option><option value="can">CAN: گفتگوی بردها</option><option value="advanced-design">طراحی پیشرفته</option><option value="freertos">FreeRTOS: چند کار با هم</option><option value="watchdog-reset">Watchdog و علت Reset</option><option value="low-power">Low Power: حالت‌های کم‌مصرف</option><option value="python">Python برای Embedded</option></select></label>
+<button type="button" class="btn main" id="rv-next">یه تمرین بده</button><span id="rv-count" class="meta"></span></p>
+<div id="rv-card" aria-live="polite"></div></section>
+<section aria-labelledby="h-again"><h2 id="h-again">دوباره ببینم</h2><ul class="rows" id="again"></ul></section>
+<section aria-labelledby="h-notes"><h2 id="h-notes">تله‌ها و قانون‌های هر کتاب</h2><ul class="chips"><li><a href="c-basics/notes.html">پایه‌های زبان C</a></li><li><a href="pointers-struct/notes.html">اشاره‌گر و struct</a></li><li><a href="embedded-patterns/notes.html">الگوهای پایه‌ی embedded</a></li><li><a href="state-and-editing/notes.html">حالت و ویرایش</a></li><li><a href="git/notes.html">Git و GitHub</a></li><li><a href="exti/notes.html">EXTI: وقفه‌ی خارجی</a></li><li><a href="uart/notes.html">UART: حرف زدن با برد</a></li><li><a href="uart-codebook/notes.html">UART Codebook</a></li><li><a href="debugging/notes.html">عیب‌یابی: پیداش کن، حدس نزن</a></li><li><a href="adc/notes.html">ADC روی STM32F103</a></li><li><a href="adc-codebook/notes.html">ADC Codebook</a></li><li><a href="timer/notes.html">تایمر: زنگ ساعت سخت‌افزاری</a></li><li><a href="pwm/notes.html">PWM: نصف نور با یه پین دیجیتال</a></li><li><a href="stepper/notes.html">استپر: دقیقاً همون‌قدر که گفتم</a></li><li><a href="i2c/notes.html">I2C: دو سیم برای همه</a></li><li><a href="spi/notes.html">SPI: سریع و همزمان</a></li><li><a href="libraries/notes.html">کار با کتابخونه‌ها</a></li><li><a href="can/notes.html">CAN: گفتگوی بردها</a></li><li><a href="advanced-design/notes.html">طراحی پیشرفته</a></li><li><a href="freertos/notes.html">FreeRTOS: چند کار با هم</a></li><li><a href="watchdog-reset/notes.html">Watchdog و علت Reset</a></li><li><a href="low-power/notes.html">Low Power: حالت‌های کم‌مصرف</a></li><li><a href="python/notes.html">Python برای Embedded</a></li></ul></section>
+<section aria-labelledby="h-cheat"><h2 id="h-cheat">برگه‌های تقلب</h2><ul class="chips"><li><a href="cheat/exti.html" dir="ltr">EXTI CheatSheet</a></li><li><a href="cheat/timer.html" dir="ltr">Timer CheatSheet</a></li><li><a href="cheat/pwm.html" dir="ltr">PWM CheatSheet</a></li><li><a href="cheat/adc.html" dir="ltr">ADC CheatSheet</a></li><li><a href="cheat/uart.html" dir="ltr">UART CheatSheet</a></li><li><a href="cheat/i2c.html" dir="ltr">I2C CheatSheet</a></li><li><a href="cheat/spi.html" dir="ltr">SPI CheatSheet</a></li><li><a href="cheat/can.html" dir="ltr">CAN CheatSheet</a></li><li><a href="cheat/freertos.html" dir="ltr">FreeRTOS CheatSheet</a></li></ul></section>
+</main>
+<script src="data/site.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

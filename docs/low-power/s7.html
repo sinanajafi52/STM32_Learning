@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RTC در حد لازم | Low Power: حالت‌های کم‌مصرف</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Low Power: حالت‌های کم‌مصرف</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s7"><h1><span class="num">۷</span><span>RTC در حد لازم</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> توی Stop و Standby همه‌ی تایمرها خوابن. یه ساعت لازم داری که بیدار بمونه و زنگ بزنه.</p><p id="b2">RTC مثل یه ساعت مچی کوچیک داخل چیپه که ساعت خودش رو داره.</p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th class="l"></th><th class="l"><code dir="ltr">HAL_GetTick()</code></th><th class="l">RTC</th></tr></thead><tbody><tr id="b4"><td>واحد</td><td>میلی‌ثانیه از روشن شدن</td><td>ثانیه</td></tr><tr id="b5"><td>ساعت</td><td class="l">SysTick</td><td>کریستال 32.768 kHz (LSE) یا LSI</td></tr><tr id="b6"><td>در Sleep</td><td>فقط اگه SysTick روشن باشه</td><td>کار می‌کنه</td></tr><tr id="b7"><td>در Stop و Standby</td><td>می‌ایسته</td><td>کار می‌کنه</td></tr><tr id="b8"><td>بدون برق اصلی</td><td>نه</td><td>با باتری روی VBAT</td></tr></tbody></table></div><p id="b9">RTC توی F103 خیلی ساده‌ست: فقط یه شمارنده‌ی ثانیه با یه هشدار. HAL ازش ساعت و دقیقه درمیاره.</p><h2 id="b10">تنظیم CubeMX</h2><pre class="dia" dir="ltr" id="b11">System Core  -&gt;  RCC
+  Low Speed Clock (LSE):      Crystal/Ceramic Resonator
+Timers  -&gt;  RTC
+  Activate Clock Source       tick
+  Activate Calendar           tick
+  NVIC Settings:  RTC alarm interrupt through EXTI line 17    tick
+Clock Configuration (tab)
+  RTC Clock Mux:              LSE</pre><p id="b12">کریستال LSE روی Blue Pill به PC14 و PC15 وصله، پس این دو پین رو برای چیز دیگه استفاده نکن. اگه روشن نشد، توی <code dir="ltr">RTC Clock Mux</code> گزینه‌ی LSI رو بذار. دقتش کمتره، ولی برای تست کافیه.</p><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b13">هشدار فقط یه بار زنگ می‌زنه. برای بعدی دوباره <code dir="ltr">HAL_RTC_SetAlarm_IT</code> بزن.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b14">تاریخ روی F103 توی RAM نگه داشته می‌شه، نه داخل RTC. بعد از reset یا Standby از دست می‌ره. فقط شمارنده‌ی ساعت می‌مونه.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b15"><code dir="ltr">MX_RTC_Init</code> با هر روشن شدن، ساعت رو از نو تنظیم می‌کنه. بعد از Standby هم همین‌طور، پس ساعتت می‌پره.</p></div></div><p id="b16">برای تله‌ی آخر، CubeMX داخل <code dir="ltr">MX_RTC_Init</code> یه جا گذاشته. اگه ساعت قبلاً تنظیم شده، همون‌جا برگرد:</p><div class="ide" dir="ltr" id="b18"><div class="tabs" id="b17"><span class="tab"><span class="fico">c</span>main.c, inside MX_RTC_Init()<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"><i class="c">/* USER CODE BEGIN Check_RTC_BKUP */</i></span></div><div class="ln"><span class="g">2</span><span class="x">  <b class="f">HAL_PWR_EnableBkUpAccess</b>();</span></div><div class="ln"><span class="g">3</span><span class="x">  <b class="k">if</b> (BKP-&gt;DR2 == 0x32F2)           <i class="c">// our mark: clock was already set</i></span></div><div class="ln"><span class="g">4</span><span class="x">  {</span></div><div class="ln"><span class="g">5</span><span class="x">      <b class="k">return</b>;</span></div><div class="ln"><span class="g">6</span><span class="x">  }</span></div><div class="ln"><span class="g">7</span><span class="x">  BKP-&gt;DR2 = 0x32F2;</span></div><div class="ln"><span class="g">8</span><span class="x"><i class="c">/* USER CODE END Check_RTC_BKUP */</i></span></div></div></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="low-power/s7" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../low-power/s6.html"><small>قبلی</small><bdi dir="rtl">Low Power و watchdog</bdi></a><a class="next" rel="next" href="../low-power/s8.html"><small>بعدی</small><bdi dir="rtl">چی می‌تونه بیدار کنه؟</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Low Power: حالت‌های کم‌مصرف</a></h2><span class="prog" data-book="low-power"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="low-power/s1"><a href="s1.html"><span class="n">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s2"><a href="s2.html"><span class="n">۲</span><span>حالت Sleep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s3"><a href="s3.html"><span class="n">۳</span><span>حالت Stop</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s4"><a href="s4.html"><span class="n">۴</span><span>حالت Standby</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s5"><a href="s5.html"><span class="n">۵</span><span>جدول مقایسه و قانون انتخاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s6"><a href="s6.html"><span class="n">۶</span><span>Low Power و watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s7"><a href="s7.html" aria-current=page><span class="n">۷</span><span>RTC در حد لازم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s8"><a href="s8.html"><span class="n">۸</span><span>چی می‌تونه بیدار کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s9"><a href="s9.html"><span class="n">۹</span><span>نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست‌های عملی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s11"><a href="s11.html"><span class="n">۱۱</span><span>تنظیمات CubeMX مرتبط</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s12"><a href="s12.html"><span class="n">۱۲</span><span>چک‌لیست قبل از خوابیدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

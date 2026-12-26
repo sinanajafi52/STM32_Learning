@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>دیدن تاریخچه و تغییرها | Git و GitHub</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Git و GitHub</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s5"><h1><span class="num">۵</span><span>دیدن تاریخچه و تغییرها</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> قبل از درست کردن هر چیزی، باید ببینی دقیقاً چی عوض شده.</p><div class="tw" data-w=""><table class="cmds"><tr id="b2"><td class="st" colspan="2">الان چه خبره؟</td></tr><tr id="b3"><td class="cc">git status</td><td class="cn">وضعیت کامل</td></tr><tr id="b4"><td class="cc">git status -s</td><td class="cn">خلاصه: <code dir="ltr">M</code> عوض شده، <code dir="ltr">A</code> اضافه شده، <code dir="ltr">??</code> دنبال نمی‌شه</td></tr><tr id="b5"><td class="st" colspan="2">تاریخچه</td></tr><tr id="b6"><td class="cc">git log --oneline</td><td class="cn">هر commit یه خط</td></tr><tr id="b7"><td class="cc">git log --oneline --graph --all</td><td class="cn">با شکل همه‌ی branchها</td></tr><tr id="b8"><td class="cc">git log --oneline -- Core/Src/main.c</td><td class="cn">فقط commitهای این فایل</td></tr><tr id="b9"><td class="st" colspan="2">تغییرها</td></tr><tr id="b10"><td class="cc">git diff</td><td class="cn">چیزهایی که هنوز add نکردی</td></tr><tr id="b11"><td class="cc">git diff --staged</td><td class="cn">چیزهایی که توی commit بعدی می‌رن</td></tr><tr id="b12"><td class="cc">git diff &lt;hash&gt;</td><td class="cn">فرق الان با یه commit قدیمی</td></tr><tr id="b13"><td class="cc">git show &lt;hash&gt;</td><td class="cn">پیام و تغییرهای یه commit</td></tr></table></div><h2 id="b14">خوندن diff</h2><div class="term"><div class="tt0" id="b15"><i>C:\</i>Command Prompt</div><pre id="b16"><span class="p">C:\work\git-test&gt;</span><span class="cm">git diff</span>
+<span class="a1">diff --git a/config.h b/config.h</span>
+<span class="a1">index fac3aa5..8a61972 100644</span>
+<span class="a1">--- a/config.h</span>
+<span class="a1">+++ b/config.h</span>
+<span class="a36">@@ -1 +1 @@</span>
+<span class="a31">-#define MAX_RPM 300</span>
+<span class="a32">+</span><span class="a32">#define MAX_RPM 250</span></pre></div><p id="b17">قرمز خط قدیمی، سبز خط جدید. عوض شدن یه عدد هم یعنی یه خط رفته و یه خط اومده.</p><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b18"><code dir="ltr">git diff</code> هیچی نشون نمی‌ده، ولی مطمئنی چیزی عوض کردی؟ احتمالاً <code dir="ltr">git add</code> زدی. <code dir="ltr">git diff --staged</code> رو ببین.</p></div></div><p id="b19">توی CubeIDE هم می‌شه: راست‌کلیک روی فایل، بعد <code dir="ltr">Compare With</code>، بعد <code dir="ltr">HEAD Revision</code>.</p></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="git/s5" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../git/s4.html"><small>قبلی</small><bdi dir="rtl">چرخه‌ی روزانه</bdi></a><a class="next" rel="next" href="../git/s6.html"><small>بعدی</small><bdi dir="rtl">برگرداندن و اصلاح اشتباه‌ها</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Git و GitHub</a></h2><span class="prog" data-book="git"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="git/s0"><a href="s0.html"><span class="n">الف</span><span>روال کامل یک تیکت</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s1"><a href="s1.html"><span class="n">۱</span><span>مفاهیم پایه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s2"><a href="s2.html"><span class="n">۲</span><span>تنظیم یک‌باره روی لپ‌تاپ</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s3"><a href="s3.html"><span class="n">۳</span><span>پروژه‌ی جدید STM32 به GitHub</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s4"><a href="s4.html"><span class="n">۴</span><span>چرخه‌ی روزانه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s5"><a href="s5.html" aria-current=page><span class="n">۵</span><span>دیدن تاریخچه و تغییرها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s6"><a href="s6.html"><span class="n">۶</span><span>برگرداندن و اصلاح اشتباه‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s7"><a href="s7.html"><span class="n">۷</span><span>branch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s8"><a href="s8.html"><span class="n">۸</span><span>pull و clone</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s9"><a href="s9.html"><span class="n">۹</span><span>نکات مخصوص STM32CubeIDE</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s10"><a href="s10.html"><span class="n">۱۰</span><span>عیب‌یابی: پیام‌های خطا</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s11"><a href="s11.html"><span class="n">۱۱</span><span>حل کردن merge conflict</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s12"><a href="s12.html"><span class="n">۱۲</span><span>کدبوک</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="git/s13"><a href="s13.html"><span class="n">۱۳</span><span>برگه‌ی تقلب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* The site around the content. The content itself (.doc) gets its look from the
+   books' own CSS; build.py adds that, and turns every color into a light and a
+   dark value. */
+@font-face{font-family:V;src:url(fonts/vazirmatn-arabic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:V;src:url(fonts/vazirmatn-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2013-2014,U+2018-201E,U+2026,U+2212,U+00D7}
+@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-400-normal.woff2);font-weight:400;font-display:swap}
+@font-face{font-family:J;src:url(fonts/jetbrains-mono-latin-700-normal.woff2);font-weight:700;font-display:swap}
+
+*{box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-padding-top:5rem}
+body{margin:0;font:400 1.0625rem/1.9 V,sans-serif;color:#1f2733;background:#fff}
+a{color:#2456a6;text-underline-offset:.25em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #2456a6;outline-offset:2px}
+[hidden]{display:none!important}
+ul,ol{list-style:none;margin:0;padding:0}
+kbd{font:400 .8rem/1 J,monospace;border:1px solid #b9c2d0;border-radius:3px;padding:.15rem .4rem;color:#55617a}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:#f6f8fb;border-bottom:1px solid #b9c2d0}
+.bar-in{max-width:76rem;margin:auto;padding:.4rem 1.25rem;display:flex;align-items:center;gap:.35rem}
+.home{font:700 1rem/1 J,monospace;color:#1c3557;text-decoration:none;margin-inline-end:.75rem}
+.top nav{display:flex;flex:1}
+.top nav a{padding:.25rem .8rem;color:#33415a;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+.top nav a:hover{color:#1c3557}
+.top nav a[aria-current]{color:#1c3557;font-weight:700;border-color:#7F0055}
+.find,.theme{background:#fff;border:1px solid #b9c2d0;border-radius:4px;padding:.15rem .7rem;font-size:.95rem;color:#33415a;white-space:nowrap}
+
+/* pages */
+.wide{max-width:60rem;margin:auto;padding:1.75rem 1.25rem 5rem}
+.pt{font-size:1.9rem;line-height:1.5;font-weight:800;color:#1c3557;margin:0 0 .75rem}
+.wide h2,aside h2{font-size:1.25rem;line-height:1.7;color:#1c3557;margin:2.25rem 0 .5rem}
+.wide h3{font-size:1.05rem;color:#1c3557;margin:1.5rem 0 .25rem}
+.wide h2 a,.wide h3 a,aside h2 a{color:inherit;text-decoration:none}
+.wide h2 a:hover,.wide h3 a:hover,aside h2 a:hover{text-decoration:underline}
+.meta,.hint{color:#55617a;font-size:.92rem}
+.hint{margin:.25rem 0 1rem}
+.btn{display:inline-block;background:#fff;border:1px solid #2456a6;color:#2456a6;border-radius:4px;padding:.3rem 1.1rem;text-decoration:none;font-weight:600}
+.btn:hover{background:#eef3fa}
+.btn.main{background:#2456a6;color:#fff}
+.btn.main:hover{background:#1c3557}
+.btn[aria-pressed=true]{border-color:#2f6b4d;background:#e6f2eb;color:#2f6b4d}
+
+.go{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 2rem;padding:1.1rem 1.4rem;background:#eef3fa;border-right:4px solid #2456a6}
+.go p{margin:0}
+.go small{display:block;color:#55617a;font-size:.92rem}
+.go .btn{font-size:1.1rem;padding:.45rem 1.6rem}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:1.75rem 0 0}
+.modes a{display:block;color:inherit;text-decoration:none;border-top:2px solid #1c3557;padding:.6rem 0}
+.modes strong{display:block;color:#1c3557;font-size:1.15rem}
+.modes a:hover strong{text-decoration:underline}
+.modes span{color:#55617a;font-size:.95rem}
+
+.rows li{display:flex;align-items:center;gap:.25rem 1rem;padding:.6rem 0;border-bottom:1px solid #dde2ea}
+.rows li>:first-child{flex:0 0 auto;font-weight:600}
+.rows .meta{flex:1;min-width:0}
+.rows .btn{padding:.05rem .75rem;font-size:.92rem;white-space:nowrap}
+.soon{color:#6b7482}
+.rows .soon>:first-child{font-weight:400}
+
+.prog{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:400;color:#55617a;white-space:nowrap}
+.track{width:7rem;height:.4rem;background:#dde2ea;border-radius:.2rem;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:#2f6b4d}
+.prog .num{min-width:3.6rem}
+h2 .prog{margin-inline-start:1rem}
+
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.25rem 0 1rem}
+.links:empty{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips a{display:block;border:1px solid #b9c2d0;border-radius:4px;padding:.15rem .8rem;text-decoration:none;background:#fff}
+.chips a:hover{background:#eef3fa}
+
+.lessons li{border-bottom:1px solid #dde2ea}
+.lessons a{display:flex;gap:.75rem;align-items:baseline;padding:.45rem .5rem;color:inherit;text-decoration:none}
+.lessons a:hover{background:#f6f8fb}
+.lessons a>span:nth-child(2){flex:1;min-width:0}
+.n{color:#7F0055;font-weight:700;min-width:1.9rem}
+.lessons a[aria-current]{background:#eef3fa;font-weight:700}
+.lessons svg{width:1rem;height:1rem;fill:none;stroke:#2f6b4d;stroke-width:2.2;visibility:hidden;align-self:center;flex:none}
+.lessons .ok svg{visibility:visible}
+
+/* lesson page */
+.cols2{max-width:76rem;margin:auto;padding:1.25rem 1.25rem 5rem;display:grid;grid-template-columns:minmax(0,1fr) 18rem;gap:3rem}
+.cols2 main{min-width:0;max-width:52rem;width:100%;justify-self:center}
+.crumb{margin:0 0 .5rem;font-size:.95rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.tolist{display:none}
+aside{font-size:.95rem;line-height:1.7;position:sticky;top:3.6rem;align-self:start;max-height:calc(100vh - 4rem);overflow-y:auto;padding:.25rem .25rem 2rem}
+aside h2{margin:0;font-size:1.1rem}
+aside .lessons{margin-top:.5rem}
+.done{margin:2.5rem 0 1.25rem}
+.done .btn{font-size:1.1rem;padding:.45rem 1.75rem}
+.steps{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #b9c2d0}
+.steps a{padding:.75rem 0;text-decoration:none;font-weight:600}
+.steps a:hover{text-decoration:underline}
+.steps small{display:block;color:#55617a;font-weight:400}
+.steps .next{text-align:left}
+.notes section{margin-bottom:1rem}
+.notes .doc .traps,.notes .doc .rule{margin:.5rem 0}
+
+/* content on a screen: each wide thing scrolls inside its own box */
+.doc{overflow-wrap:break-word}
+.doc .solution,.doc .ide,.doc .ex{scroll-margin-top:4.5rem}
+.doc .tw{overflow-x:auto;margin:.55rem 0 1.2rem}
+.doc .tw>table{margin-top:0;margin-bottom:0}
+.doc pre.dia,.doc .con pre,.doc .view pre,.doc .wave,.doc .mem,.doc .svgd,.doc .cols,.doc .two{overflow-x:auto}
+.doc .ide.split{overflow:hidden}
+.doc .tabs{display:flex;align-items:flex-end;height:auto;min-height:1.95rem}
+.doc .tab{height:1.65rem}
+.doc .ed{overflow-x:auto}
+.doc .ln{width:max-content;min-width:100%}
+.doc .g{position:sticky;left:0;background:#fff;margin-right:0;flex-basis:2.7rem}
+.doc .x{padding:0 .8rem 0 .65rem}
+.doc .ln.new .g{background:#f3ecd2}
+.doc h1 .num{white-space:nowrap;flex:none}
+.doc img{max-width:100%;height:auto}
+.copy{margin-left:auto;align-self:center;margin-right:.4rem;background:#fff;border:1px solid #b9c2d0;border-radius:3px;font:500 .85rem/1 V,sans-serif;color:#33415a;padding:.3rem .7rem}
+.copy:hover{background:#eef3fa}
+.solbtn{display:none;background:#fff;border:1px solid #2f6b4d;color:#2f6b4d;border-radius:4px;padding:.3rem 1.1rem;font-weight:600;margin:.9rem 0}
+.js .solbtn{display:inline-block}
+.solbtn:hover{background:#e6f2eb}
+.js .solution:not(.open),.js .solution:not(.open)+.more{display:none}
+.hit-line,.doc .ln.hit-line,.doc .ln.hit-line .g{background:#fbe7a1}
+.hit-box{outline:2px solid #d9a400;outline-offset:3px}
+
+/* review and work */
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.5rem;margin:.75rem 0}
+.filters label{display:inline-flex;align-items:center;gap:.5rem}
+.filters input{width:1.1rem;height:1.1rem;accent-color:#2456a6}
+select{background:#fff;border:1px solid #b9c2d0;border-radius:4px;padding:.25rem .6rem;max-width:100%}
+.answer{display:flex;gap:.75rem;margin:1.5rem 0 0;padding-top:1rem;border-top:1px solid #dde2ea}
+.bigq,.dlg input{width:100%;background:#fff;border:2px solid #1c3557;border-radius:4px;padding:.6rem 1rem;font-size:1.25rem}
+.quick>div{display:grid;grid-template-columns:7rem 1fr;align-items:baseline;gap:.5rem;padding:.55rem 0;border-bottom:1px solid #dde2ea}
+.quick h3{margin:0}
+.quick .chips{gap:.4rem}
+.quick .chips a{font-size:.95rem;padding:.05rem .7rem}
+.probs li{border-bottom:1px solid #dde2ea}
+.probs a{display:block;padding:.45rem .25rem;color:inherit;text-decoration:none}
+.probs a:hover{background:#f6f8fb}
+.probs .q{display:block;font-weight:550}
+.probs code{font:400 .88em/1.4 J,monospace;color:#7F0055;unicode-bidi:isolate}
+
+/* search */
+.dlg{border:1px solid #b9c2d0;border-radius:6px;padding:0;width:min(46rem,calc(100vw - 1.5rem));max-width:none;max-height:85vh;margin:4rem auto auto;background:#fff;color:#1f2733}
+.dlg::backdrop{background:rgba(15,20,30,.5)}
+.dlg[open]{display:flex;flex-direction:column}
+.dlg form{padding:.75rem;display:flex;gap:.6rem}
+.dlg .results{overflow-y:auto;padding:0 .75rem .75rem}
+.results .meta{margin:.25rem 0 .5rem}
+.res{border-top:1px solid #dde2ea;padding:.55rem 0}
+.res>a{display:block;text-decoration:none;color:#1c3557;font-weight:700;padding:0 .4rem}
+.res>a small{color:#55617a;font-weight:400;font-size:.9rem;margin-inline-start:.6rem}
+.res .line{color:#1f2733;font-weight:400;font-size:.95rem;padding:.12rem .4rem;overflow-wrap:anywhere}
+.res .line.code{direction:ltr;text-align:left;font:400 .85rem/1.7 J,V,monospace;font-variant-ligatures:none}
+.res>a:hover,.res>a:focus{background:#eef3fa}
+mark{background:#fbe7a1;color:inherit;border-radius:2px}
+
+/* cheat sheets */
+.cheat{max-width:96rem;margin:auto;padding:0 1.25rem 4rem}
+.crumb.wide{max-width:96rem;padding-bottom:0;padding-top:1rem}
+
+/* "main" makes these stronger than the sheet's own <style> */
+@media screen{
+main.cheat{font-size:1rem;line-height:1.75}
+main.cheat .pg{width:auto;height:auto;padding:0;margin-bottom:3rem;overflow:visible}
+main.cheat h1{flex-wrap:wrap}
+main.cheat .g,main.cheat .b{grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.8rem}
+/* here a column is one method and the rows belong together: never wrap */
+main.cheat .g:not(:has(>.col)){grid-template-columns:repeat(4,minmax(21rem,1fr));overflow-x:auto;row-gap:0}
+main.cheat .f2{grid-template-columns:repeat(auto-fit,minmax(min(100%,34rem),1fr))}
+main.cheat .g>*{min-width:0}
+main.cheat .b>div,main.cheat .g>.col{min-width:0;border:1px solid #cfd7e3}
+main.cheat .hd{flex-wrap:wrap}
+main.cheat pre{overflow-x:auto}
+main.cheat .wave{height:auto;overflow-x:auto}
+main.cheat .wave svg{max-height:none}
+main.cheat .tw,main.cheat .cube{overflow-x:auto}
+main.cheat .bar{overflow-wrap:anywhere}
+}
+
+@media (max-width:62rem){
+.cols2{display:block}
+.cols2 main{margin:auto}
+aside{position:static;max-height:none;margin-top:2.5rem}
+.tolist{display:inline}
+}
+@media (max-width:40rem){
+html{font-size:15px;scroll-padding-top:4.5rem}
+.bar-in{padding:.35rem .75rem;gap:0}
+.home{margin-inline-end:.25rem;font-size:.9rem}
+.top nav a{padding:.25rem .5rem}
+.find kbd{display:none}
+.find,.theme{padding:.1rem .5rem;margin-inline-start:.3rem}
+.wide,.cols2{padding:1.1rem 1rem 4rem}
+main.cheat{padding:0 .75rem 3rem}
+.modes{grid-template-columns:1fr;gap:.5rem}
+.rows li{flex-wrap:wrap}
+.rows .meta{flex:1 1 100%;order:3}
+.rows .prog{margin-inline-start:auto}
+.track{width:4.5rem}
+.quick>div{grid-template-columns:1fr;gap:.25rem}
+.doc h1{font-size:1.6rem;gap:.7rem}
+.doc p code,.doc li code,.doc h1 code,.doc h2 code{white-space:normal;overflow-wrap:anywhere}
+.doc .tw>table{min-width:28rem}
+.doc .tw>table.bits,.doc .tw>table.cells{min-width:0}
+.doc .wave svg,.doc .mem svg,.doc .svgd svg,main.cheat .wave svg{min-width:34rem}
+.doc .cols,.doc .pair,.doc .two{flex-direction:column}
+.doc .cols table,.doc .two .cmds{width:100%}
+}
+@media print{
+.top,.screen,aside,.done,.steps,.crumb,.copy,.dlg,.js .solbtn{display:none!important}
+.js .solution:not(.open),.js .solution:not(.open)+.more{display:block}
+.cols2,.wide{display:block;max-width:none;padding:0}
+.cheat{max-width:none;padding:0;margin:0}
+.doc .ln{width:auto}
+.doc .x{white-space:pre-wrap}
+}

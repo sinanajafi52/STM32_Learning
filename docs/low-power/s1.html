@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چه مسئله‌ای رو حل می‌کنه؟ | Low Power: حالت‌های کم‌مصرف</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">Low Power: حالت‌های کم‌مصرف</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s1"><h1><span class="num">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> یه سنسور باتری‌خور هر ۱۰ دقیقه یه بار دما رو می‌خونه. کار واقعیش چند میلی‌ثانیه‌ست، ولی بقیه‌ی وقت هم باتری رو می‌خوره.</p><p id="b2">راه‌حل ساده‌ست: وقتی کاری نداری، بخواب. F103 سه سطح خواب داره:</p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th>حالت</th><th>تشبیه</th><th>خلاصه</th></tr></thead><tbody><tr id="b4"><td class="l">Sleep</td><td>چرت روی مبل</td><td>فقط پردازنده می‌ایسته</td></tr><tr id="b5"><td class="l">Stop</td><td>خواب عمیق توی تخت</td><td>ساعت‌ها هم خاموش. RAM می‌مونه</td></tr><tr id="b6"><td class="l">Standby</td><td>خاموش، با ساعت زنگ‌دار</td><td>تقریباً همه‌چیز خاموش. RAM پاک می‌شه</td></tr></tbody></table></div><p id="b7">هر چی عمیق‌تر بخوابی، مصرف کمتره ولی بیدار شدن سخت‌تر. برای هر حالت چهار سؤال می‌پرسیم: چی خاموش می‌شه؟ چی بیدارش می‌کنه؟ بعدش کد از کجا ادامه می‌ده؟ چی رو باید خودم درست کنم؟</p><pre class="dia" dir="ltr" id="b8">Sleep, Stop:   ... -&gt; enter -&gt; (asleep) -&gt; NEXT LINE -&gt; ...
+Standby:       ... -&gt; enter -&gt; (off)    -&gt; RESET -&gt; main() from the top</pre><h2 id="b9">چقدر صرفه‌جویی؟</h2><div class="tw" data-w=""><table class="nar"><thead><tr id="b10"><th>حالت</th><th>جریان خود چیپ، تقریبی</th></tr></thead><tbody><tr id="b11"><td>Run، در 72 مگاهرتز</td><td>حدود 27 میلی‌آمپر</td></tr><tr id="b12"><td class="l">Sleep</td><td>چند میلی‌آمپر، بسته به پریفرال‌ها</td></tr><tr id="b13"><td class="l">Stop</td><td>حدود 14 میکروآمپر</td></tr><tr id="b14"><td class="l">Standby</td><td>حدود 2 میکروآمپر</td></tr></tbody></table></div><p id="b15">عددها مال چیپ در دمای اتاقه (دیتاشیت و خلاصه‌ی ST). عدد Run به کدت و پریفرال‌های روشن بستگی داره.</p><div class="traps"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p id="b16">خود برد Blue Pill این عددها رو نشون نمی‌ده. LED روشنایی و رگولاتور روی برد همیشه مصرف دارن، حتی وقتی چیپ خوابه. اگه آمپرمتر هنوز میلی‌آمپر نشون داد، لزوماً کدت غلط نیست.</p></div></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="low-power/s1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../watchdog-reset/s12.html"><small>قبلی</small><bdi dir="rtl">Watchdog و علت Reset</bdi>: <bdi dir="rtl">WWDG (اهمیت کمتر برای جونیور)</bdi></a><a class="next" rel="next" href="../low-power/s2.html"><small>بعدی</small><bdi dir="rtl">حالت Sleep</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">Low Power: حالت‌های کم‌مصرف</a></h2><span class="prog" data-book="low-power"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="low-power/s1"><a href="s1.html" aria-current=page><span class="n">۱</span><span>چه مسئله‌ای رو حل می‌کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s2"><a href="s2.html"><span class="n">۲</span><span>حالت Sleep</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s3"><a href="s3.html"><span class="n">۳</span><span>حالت Stop</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s4"><a href="s4.html"><span class="n">۴</span><span>حالت Standby</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s5"><a href="s5.html"><span class="n">۵</span><span>جدول مقایسه و قانون انتخاب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s6"><a href="s6.html"><span class="n">۶</span><span>Low Power و watchdog</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s7"><a href="s7.html"><span class="n">۷</span><span>RTC در حد لازم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s8"><a href="s8.html"><span class="n">۸</span><span>چی می‌تونه بیدار کنه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s9"><a href="s9.html"><span class="n">۹</span><span>نمونه‌ی طراحی: خواب بعد از ۲ دقیقه بی‌کاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s10"><a href="s10.html"><span class="n">۱۰</span><span>تست‌های عملی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s11"><a href="s11.html"><span class="n">۱۱</span><span>تنظیمات CubeMX مرتبط</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="low-power/s12"><a href="s12.html"><span class="n">۱۲</span><span>چک‌لیست قبل از خوابیدن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

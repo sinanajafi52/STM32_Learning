@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چک‌لیست اولین روشن کردن | استپر: دقیقاً همون‌قدر که گفتم</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">استپر: دقیقاً همون‌قدر که گفتم</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="sA2"><h1><span class="num">ب</span><span>چک‌لیست اولین روشن کردن</span></h1><h2 id="b1">قبل از وصل کردن برق</h2><ul><li id="b2">دو جفت سیم موتور رو با مولتی‌متر پیدا کردم.</li><li id="b3">خازن 100 میکروفاراد کنار VMOT هست و قطبش درسته.</li><li id="b4">RST و SLP هر دو به 3.3 ولت وصلن.</li><li id="b5">M2 به 3.3 ولت، M0 و M1 به GND.</li><li id="b6">EN یه مقاومت 10k به 3.3 ولت داره.</li><li id="b7">GND منبع، درایور و بلوپیل یکیه.</li></ul><h2 id="b8">با برق</h2><ul><li id="b9">اول برنامه روی برد: EN باید 3.3 ولت باشه.</li><li id="b10">VREF روی 0.65 ولت، از کم به زیاد.</li><li id="b11">برنامه‌ی کوتاه بخش 7: 10 دور در 20 ثانیه.</li><li id="b12">بعد از یه دقیقه درایور رو نگاه کن. خیلی داغ یعنی VREF زیاد یا خنک‌کننده لازمه.</li></ul><h2 id="b13">هیچ‌وقت</h2><ul><li id="b14">موتور رو با برق روشن جدا یا وصل نکن.</li><li id="b15">جهت رو وسط حرکت عوض نکن.</li></ul></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="stepper/sA2" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../stepper/sA1.html"><small>قبلی</small><bdi dir="rtl">مرجع سریع</bdi></a><a class="next" rel="next" href="../i2c/sI0.html"><small>بعدی</small><bdi dir="rtl">I2C</bdi>: <bdi dir="rtl">قبل از شروع: سیم‌ها، آدرس و CubeMX</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">استپر: دقیقاً همون‌قدر که گفتم</a></h2><span class="prog" data-book="stepper"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="stepper/s0"><a href="s0.html"><span class="n">۰</span><span>قانون اصلی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s1"><a href="s1.html"><span class="n">۱</span><span>دیتاشیت موتور</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s2"><a href="s2.html"><span class="n">۲</span><span>ولتاژ و جریان منبع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s3"><a href="s3.html"><span class="n">۳</span><span>انتخاب درایور</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s4"><a href="s4.html"><span class="n">۴</span><span>سیم‌کشی و VREF</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s5"><a href="s5.html"><span class="n">۵</span><span>سه عدد: PSC، ARR، CCR</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s6"><a href="s6.html"><span class="n">۶</span><span>CubeMX</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s7"><a href="s7.html"><span class="n">۷</span><span>نسخه‌ی ساده و کامل</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s8"><a href="s8.html"><span class="n">۸</span><span>نسخه‌ی 1: هر کار یه تابع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s9"><a href="s9.html"><span class="n">۹</span><span>نسخه‌ی 2: شتاب نرم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s10"><a href="s10.html"><span class="n">۱۰</span><span>نکته‌های C توی این کد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s11"><a href="s11.html"><span class="n">۱۱</span><span>عیب‌یابی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s12"><a href="s12.html"><span class="n">۱۲</span><span>سرعت دقیق‌تر</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s13"><a href="s13.html"><span class="n">۱۳</span><span>دقیقاً N قدم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s14"><a href="s14.html"><span class="n">۱۴</span><span>درایور خودت: stepper.h و stepper.c</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/s15"><a href="s15.html"><span class="n">۱۵</span><span>پروژه‌ی آخر: دقیقاً N قدم با شتاب نرم</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/sA1"><a href="sA1.html"><span class="n">الف</span><span>مرجع سریع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="stepper/sA2"><a href="sA2.html" aria-current=page><span class="n">ب</span><span>چک‌لیست اولین روشن کردن</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

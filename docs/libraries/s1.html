@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>کتابخونه، پل و فایل تنظیمات چیه؟ | کار با کتابخونه‌ها</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">کار با کتابخونه‌ها</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s1"><h1><span class="num">۱</span><span>کتابخونه، پل و فایل تنظیمات چیه؟</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> نمی‌خوای برای هر نمایشگر یا سنسور صدها صفحه دیتاشیت بخونی. یه نفر قبلاً کدش رو نوشته و تو فقط ازش استفاده می‌کنی.</p><p id="b2">کتابخونه جادو نیست. پشت صحنه همون <code dir="ltr">HAL_I2C_...</code> و <code dir="ltr">HAL_SPI_...</code> رو صدا می‌زنه. سه کلمه توی این فایل مدام تکرار می‌شن:</p><div class="tw" data-w=""><table class=""><thead><tr id="b3"><th>اسم</th><th>یعنی چی؟</th><th>مثال</th></tr></thead><tbody><tr id="b4"><td>کتابخونه (library)</td><td>کد آماده. معمولاً بهش دست نمی‌زنی</td><td>پوشه‌ی <code dir="ltr">csrc</code> از u8g2</td></tr><tr id="b5"><td>پل (port)</td><td>چند تابع کوچیک که به کتابخونه می‌گن با این میکرو چطور بایت بفرسته</td><td class="l"><code dir="ltr">u8g2_stm32_hal.c</code></td></tr><tr id="b6"><td>فایل تنظیمات (config)</td><td>چند <code dir="ltr">#define</code>: کدوم چیپ، کدوم I2C، کدوم آدرس</td><td class="l"><code dir="ltr">ssd1306_conf.h</code></td></tr></tbody></table></div><pre class="dia" dir="ltr" id="b7">  main.c  -----&gt;  library  -----&gt;  bridge or config  -----&gt;  HAL  -----&gt;  display
+ "draw text"     "which pixels"     "use hi2c1"            "send bytes"</pre><h2 id="b8">چهار نوع کتابخونه</h2><div class="tw" data-w=""><table class=""><thead><tr id="b9"><th>نوع</th><th>شکلش</th><th>نمونه</th><th>کجا می‌ره؟</th></tr></thead><tbody><tr id="b10"><td>الف) کوچیک</td><td>۲ تا ۴ فایل، برای STM32 HAL نوشته شده</td><td class="l">RC522</td><td><code dir="ltr">Core/Inc</code> و <code dir="ltr">Core/Src</code></td></tr><tr id="b11"><td>ب) بزرگ با پل</td><td>ده‌ها فایل، برای هر میکرویی</td><td class="l">u8g2</td><td><code dir="ltr">Drivers/u8g2</code>، و پل توی <code dir="ltr">Core</code></td></tr><tr id="b12"><td>ج) با فایل تنظیمات</td><td>چند فایل و یه <code dir="ltr">_conf.h</code></td><td class="l"><code dir="ltr">stm32-ssd1306</code></td><td class="l"><code dir="ltr">Core</code></td></tr><tr id="b13"><td>د) از طریق CubeMX</td><td>با یه گزینه اضافه می‌شه</td><td>FreeRTOS، FatFs</td><td>خود CubeMX می‌ذاره</td></tr></tbody></table></div><div class="rule" id="b14"><strong>قانون</strong><p id="b15">کتابخونه رو حفظ نمی‌کنی. فقط بلد باش اضافه‌ش کنی، مثالش رو پیدا کنی و وقتی کار نکرد بدونی کجا رو نگاه کنی.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="libraries/s1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../spi/sA3.html"><small>قبلی</small><bdi dir="rtl">SPI</bdi>: <bdi dir="rtl">عیب‌یابی</bdi></a><a class="next" rel="next" href="../libraries/s2.html"><small>بعدی</small><bdi dir="rtl">دستورالعمل ۷ قدمی اضافه کردن کتابخونه</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">کار با کتابخونه‌ها</a></h2><span class="prog" data-book="libraries"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="libraries/s1"><a href="s1.html" aria-current=page><span class="n">۱</span><span>کتابخونه، پل و فایل تنظیمات چیه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s2"><a href="s2.html"><span class="n">۲</span><span>دستورالعمل ۷ قدمی اضافه کردن کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s3"><a href="s3.html"><span class="n">۳</span><span>تله‌ها: وقتی build یا برنامه کار نمی‌کنه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s4"><a href="s4.html"><span class="n">۴</span><span>نمونه‌ی الف: کتابخونه‌ی کوچیک (RC522، SPI)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s5"><a href="s5.html"><span class="n">۵</span><span>نمونه‌ی ب: کتابخونه‌ی بزرگ با پل (u8g2، روی I2C)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s6"><a href="s6.html"><span class="n">۶</span><span>نمونه‌ی ج: با فایل تنظیمات (stm32-ssd1306)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s7"><a href="s7.html"><span class="n">۷</span><span>نمونه‌ی د: از طریق CubeMX (FreeRTOS)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s8"><a href="s8.html"><span class="n">۸</span><span>پورت کردن به یه میکرو یا پریفرال دیگه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s9"><a href="s9.html"><span class="n">۹</span><span>انتخاب کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s10"><a href="s10.html"><span class="n">۱۰</span><span>روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s11"><a href="s11.html"><span class="n">۱۱</span><span>چک‌لیست یه‌صفحه‌ای</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

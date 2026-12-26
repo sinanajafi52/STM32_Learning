@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چک‌لیست یه‌صفحه‌ای | کار با کتابخونه‌ها</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">کار با کتابخونه‌ها</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s11"><h1><span class="num">۱۱</span><span>چک‌لیست یه‌صفحه‌ای</span></h1><div class="tw" data-w=""><table class=""><thead><tr id="b1"><th>قدم</th><th>یادآوری</th></tr></thead><tbody><tr id="b2"><td>جا</td><td>کوچیک توی <code dir="ltr">Core</code>، بزرگ توی <code dir="ltr">Drivers/&lt;name&gt;</code>. هیچ‌وقت توی HAL، CMSIS یا <code dir="ltr">Debug</code></td></tr><tr id="b3"><td>کپی</td><td>فقط <code dir="ltr">.c</code> و <code dir="ltr">.h</code> و <code dir="ltr">LICENSE</code>، بعد Refresh</td></tr><tr id="b4"><td class="l">CubeMX</td><td>I2C یا SPI فعال، پین‌ها درست، Generate</td></tr><tr id="b5"><td class="l">Include</td><td>All configurations، بعد <code dir="ltr">GNU C</code>، بعد Add</td></tr><tr id="b6"><td class="l">Source Location</td><td>روی Debug: <code dir="ltr">Core</code> و <code dir="ltr">Drivers</code> هستن</td></tr><tr id="b7"><td>پل و تنظیمات</td><td>توی <code dir="ltr">Core</code>. خانواده‌ی چیپ، <code dir="ltr">hi2c1</code>، آدرس</td></tr><tr id="b8"><td class="l">build</td><td>راست‌کلیک روی همون پروژه</td></tr><tr id="b9"><td>تست کوچیک</td><td>اسکنر I2C یا رجیستر نسخه، بعد یه خط متن</td></tr><tr id="b10"><td>کشیدن</td><td>فقط وقتی چیزی عوض شد. I2C روی 400 kHz</td></tr><tr id="b11"><td>لایه‌ی انتزاع</td><td>کتابخونه رو فقط یه فایل صدا بزنه</td></tr><tr id="b12"><td>یادداشت</td><td>اسم، منبع، تاریخ، لایسنس</td></tr></tbody></table></div><h2 id="b13">گیر کردی؟ به این ترتیب</h2><ol><li id="b14"><strong>build خطا می‌ده:</strong> اولین خطا رو بخون، نه آخری. جدول اول بخش ۳.</li><li id="b15"><strong>build شد، صفحه سیاهه:</strong> اسکنر. چیزی پیدا نشد؟ سیم و CubeMX.</li><li id="b16"><strong>اسکنر پیدا کرد، صفحه سیاهه:</strong> آدرس، تابع Setup، <code dir="ltr">SendBuffer</code>.</li><li id="b17"><strong>کار می‌کنه، ولی کند شده:</strong> کجا داری توی هر دور می‌کشی؟</li></ol></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="libraries/s11" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../libraries/s10.html"><small>قبلی</small><bdi dir="rtl">روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</bdi></a><a class="next" rel="next" href="../can/s1.html"><small>بعدی</small><bdi dir="rtl">CAN</bdi>: <bdi dir="rtl">CAN چیه؟</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">کار با کتابخونه‌ها</a></h2><span class="prog" data-book="libraries"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="libraries/s1"><a href="s1.html"><span class="n">۱</span><span>کتابخونه، پل و فایل تنظیمات چیه؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s2"><a href="s2.html"><span class="n">۲</span><span>دستورالعمل ۷ قدمی اضافه کردن کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s3"><a href="s3.html"><span class="n">۳</span><span>تله‌ها: وقتی build یا برنامه کار نمی‌کنه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s4"><a href="s4.html"><span class="n">۴</span><span>نمونه‌ی الف: کتابخونه‌ی کوچیک (RC522، SPI)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s5"><a href="s5.html"><span class="n">۵</span><span>نمونه‌ی ب: کتابخونه‌ی بزرگ با پل (u8g2، روی I2C)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s6"><a href="s6.html"><span class="n">۶</span><span>نمونه‌ی ج: با فایل تنظیمات (stm32-ssd1306)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s7"><a href="s7.html"><span class="n">۷</span><span>نمونه‌ی د: از طریق CubeMX (FreeRTOS)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s8"><a href="s8.html"><span class="n">۸</span><span>پورت کردن به یه میکرو یا پریفرال دیگه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s9"><a href="s9.html"><span class="n">۹</span><span>انتخاب کتابخونه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s10"><a href="s10.html"><span class="n">۱۰</span><span>روش شرکت‌ها: نسخه، لایسنس، لایه‌ی انتزاع</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="libraries/s11"><a href="s11.html" aria-current=page><span class="n">۱۱</span><span>چک‌لیست یه‌صفحه‌ای</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>

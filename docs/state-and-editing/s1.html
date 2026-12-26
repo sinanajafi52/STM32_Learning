@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-root="../" data-page="lesson">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>چرا state machine؟ | حالت و ویرایش</title>
+<link rel="icon" href="data:,">
+<script>(function(d){d.classList.add("js");var t;try{
+if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
+if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
+else if(n<10){localStorage.setItem("stm32.ok","1");s.setItem("stm32.try",n+1);d.dataset.reload="1";d.style.visibility="hidden";location.reload();return}}
+t=localStorage.getItem("stm32.theme")}catch(e){}
+d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><div class="bar-in">
+<a class="home" href="../index.html" dir="ltr">STM32</a>
+<nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
+<button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
+<button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
+</div></header>
+<div class="cols2">
+<main>
+<p class="crumb"><a href="index.html">حالت و ویرایش</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<article class="doc"><section class="sec" id="s1"><h1><span class="num">۱</span><span>چرا state machine؟</span></h1><p class="problem" id="b1"><strong>چه مسئله‌ای رو حل می‌کنه؟</strong> رفتار دستگاه به این بستگی داره که «الان توی چه وضعیتی هستم». state machine اون وضعیت رو توی <strong>یه</strong> متغیر نگه می‌داره.</p><p id="b2">اولین راهی که به ذهن می‌رسه چند تا پرچمه:</p><div class="ide" dir="ltr" id="b4"><div class="tabs" id="b3"><span class="tab"><span class="fico">c</span>main.c<span class="cl">×</span></span><button class="copy" data-ui="" dir="rtl" type="button">کپی</button></div><div class="ed"><div class="ln"><span class="g">1</span><span class="x"><i class="t">uint8_t</i> is_red = 1, is_green = 0, is_yellow = 0;</span></div><div class="ln"><span class="g">2</span><span class="x"><i class="c">// what if two of them are 1 by mistake?</i></span></div></div></div><p id="b5">با سه پرچم ۸ ترکیب ممکنه، ولی فقط ۳ تاش معنی داره. ۵ تای دیگه منتظر یه باگ هستن. با یه متغیر حالت، ترکیب غلط اصلاً نمی‌تونه پیش بیاد.</p><p id="b6">هر state machine چهار جزء داره:</p><div class="tw" data-w=""><table class=""><thead><tr id="b7"><th>جزء</th><th>توی چراغ راهنمایی</th></tr></thead><tbody><tr id="b8"><td>لیست حالت‌ها</td><td>قرمز، سبز، زرد</td></tr><tr id="b9"><td>حالت فعلی، همیشه دقیقاً یکی</td><td>مثلاً الان قرمز</td></tr><tr id="b10"><td>کار هر حالت</td><td>کدوم LED روشن باشه</td></tr><tr id="b11"><td>گذار: کِی به کدوم حالت بره</td><td>بعد از ۵ ثانیه، از قرمز به سبز</td></tr></tbody></table></div><pre class="dia" dir="ltr" id="b12">          5 s              4 s               1 s
+  RED ----------&gt; GREEN ----------&gt; YELLOW ----------+
+   ^                                                 |
+   +-------------------------------------------------+</pre><p id="b13">مفهومش جدید نیست. LED با ۲۰۰ روشن و ۸۰۰ خاموش (فایل ۳، بخش ۷) از اول یه state machine دو حالته بود.</p><div class="try"><p id="b14"><strong>خودت امتحان کن:</strong> یه در اتوماتیک چه حالت‌هایی داره؟</p><p class="ta" id="b15"><strong>جواب:</strong> مثلاً: بسته، در حال باز شدن، باز، در حال بسته شدن.</p></div></section></article>
+<div class="done"><button type="button" class="btn" id="learned" data-lesson="state-and-editing/s1" aria-pressed="false">یاد گرفتم</button></div>
+<nav class="steps" aria-label="درس قبلی و بعدی"><a class="prev" rel="prev" href="../embedded-patterns/s16.html"><small>قبلی</small><bdi dir="rtl">الگوهای پایه‌ی embedded</bdi>: <bdi dir="rtl">سؤال‌های خودچک و چک‌لیست تله‌ها</bdi></a><a class="next" rel="next" href="../state-and-editing/s2.html"><small>بعدی</small><bdi dir="rtl">ساختار: enum + متغیر state + switch</bdi></a></nav>
+</main>
+<aside id="lessons"><h2><a href="index.html">حالت و ویرایش</a></h2><span class="prog" data-book="state-and-editing"><span class="track"><span></span></span><span class="num"></span></span><ol class="lessons"><li data-lesson="state-and-editing/s1"><a href="s1.html" aria-current=page><span class="n">۱</span><span>چرا state machine؟</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s2"><a href="s2.html"><span class="n">۲</span><span>ساختار: enum + متغیر state + switch</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s3"><a href="s3.html"><span class="n">۳</span><span>state machine زمانی: چراغ راهنمایی</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s4"><a href="s4.html"><span class="n">۴</span><span>state machine زمانی با جدول: پمپ FILL/HOLD/DRAIN</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s5"><a href="s5.html"><span class="n">۵</span><span>state machine با دکمه: OFF/SLOW/FAST</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s6"><a href="s6.html"><span class="n">۶</span><span>state machine با دکمه: راهنمای ماشین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s7"><a href="s7.html"><span class="n">۷</span><span>دو سبک نوشتن state machine</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s8"><a href="s8.html"><span class="n">۸</span><span>clamp (محدودسازی)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s9"><a href="s9.html"><span class="n">۹</span><span>clamp + sync با روتاری</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s10"><a href="s10.html"><span class="n">۱۰</span><span>clamp + sync با ضریب (×۵)</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s11"><a href="s11.html"><span class="n">۱۱</span><span>مدل سه جعبه</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s12"><a href="s12.html"><span class="n">۱۲</span><span>temp/saved با یه دکمه: VIEW/EDIT</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s13"><a href="s13.html"><span class="n">۱۳</span><span>temp/saved با Save/Cancel: ترموستات</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s14"><a href="s14.html"><span class="n">۱۴</span><span>ترکیب کامل: روشنایی با دو دکمه و ضریب</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="state-and-editing/s15"><a href="s15.html"><span class="n">۱۵</span><span>چک‌لیست تله‌ها</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></aside>
+</div>
+<script src="../data/site.js"></script>
+<script src="../assets/app.js"></script>
+</body>
+</html>
