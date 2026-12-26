@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>ADC CheatSheet</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/favicon.png" type="image/png">
 <script>(function(d){d.classList.add("js");var t;try{
 if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
 if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
@@ -67,23 +68,24 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
 </style>
 </head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="../index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
-<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
-<main class="cheat">
-<div class="pg"><h1>ADC CheatSheet <small>۱. عدد رو بگیر: روش رو انتخاب کن، تنظیم کن، چهار خونه رو پر کن</small></h1><div class="g"><div class="hd"><b dir="ltr">Polling</b><span>گاهی یه عدد لازم داری</span></div><div class="hd"><b dir="ltr">Interrupt</b><span>یه کانال، بدون صبر کردن</span></div><div class="hd"><b dir="ltr">DMA Normal</b><span>یه دسته نمونه با هم</span></div><div class="hd"><b dir="ltr">DMA Circular</b><span>عدد زنده و پیوسته</span></div><div class="bar" dir="ltr">CubeMX</div><div class="c cube"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="">Disabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr></table></div><div class="c cube"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="">Disabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>NVIC</td><td class="on">ADC1 and ADC2: on</td></tr></table></div><div class="c cube"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="on">Enabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>DMA</td><td class="on">Normal, Half Word</td></tr><tr><td>Increment</td><td class="on">Memory</td></tr></table></div><div class="c cube"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="on">Enabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>DMA</td><td class="on">Circular, Half Word</td></tr><tr><td>Increment</td><td class="on">Memory</td></tr></table></div><div class="bar" dir="ltr">USER CODE BEGIN PV</div><div class="c"><pre><i class="t">uint32_t</i> last = 0;</pre></div><div class="c"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> adc_value = 0;
-<b class="k">volatile</b> <i class="t">uint8_t</i>  adc_ready = 0;</pre></div><div class="c"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> buf[16];
+<p class="crumbs wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat" id="main">
+<div class="pg"><h1>ADC CheatSheet <small>۱. عدد رو بگیر: روش رو انتخاب کن، تنظیم کن، چهار خونه رو پر کن</small></h1><div class="g rows4"><div class="hd" style="--m:0;--p:0;--r:1"><b dir="ltr">Polling</b><span>گاهی یه عدد لازم داری</span></div><div class="hd" style="--m:1;--p:0;--r:1"><b dir="ltr">Interrupt</b><span>یه کانال، بدون صبر کردن</span></div><div class="hd" style="--m:2;--p:1;--r:1"><b dir="ltr">DMA Normal</b><span>یه دسته نمونه با هم</span></div><div class="hd" style="--m:3;--p:1;--r:1"><b dir="ltr">DMA Circular</b><span>عدد زنده و پیوسته</span></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:2">CubeMX</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:2">CubeMX</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:2">CubeMX</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:2">CubeMX</div><div class="c cube" style="--m:0;--p:0;--r:3"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="">Disabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr></table></div><div class="c cube" style="--m:1;--p:0;--r:3"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="">Disabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>NVIC</td><td class="on">ADC1 and ADC2: on</td></tr></table></div><div class="c cube" style="--m:2;--p:1;--r:3"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="on">Enabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>DMA</td><td class="on">Normal, Half Word</td></tr><tr><td>Increment</td><td class="on">Memory</td></tr></table></div><div class="c cube" style="--m:3;--p:1;--r:3"><table dir="ltr"><tr><td>Scan</td><td class="">Disabled</td></tr><tr><td>Continuous</td><td class="on">Enabled</td></tr><tr><td>Discontinuous</td><td class="">Disabled</td></tr><tr><td>DMA</td><td class="on">Circular, Half Word</td></tr><tr><td>Increment</td><td class="on">Memory</td></tr></table></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:4">USER CODE BEGIN PV</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:4">USER CODE BEGIN PV</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:4">USER CODE BEGIN PV</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:4">USER CODE BEGIN PV</div><div class="c" style="--m:0;--p:0;--r:5"><pre><i class="t">uint32_t</i> last = 0;</pre></div><div class="c" style="--m:1;--p:0;--r:5"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> adc_value = 0;
+<b class="k">volatile</b> <i class="t">uint8_t</i>  adc_ready = 0;</pre></div><div class="c" style="--m:2;--p:1;--r:5"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> buf[16];
 <b class="k">volatile</b> <i class="t">uint8_t</i>  done = 0;
-<i class="t">uint32_t</i> last = 0;</pre></div><div class="c"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> pot = 0;</pre></div><div class="bar" dir="ltr">USER CODE BEGIN 2</div><div class="c"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);</pre></div><div class="c"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);
-<b class="f">HAL_ADC_Start_IT</b>(&amp;hadc1);</pre></div><div class="c"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);</pre></div><div class="c"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);
+<i class="t">uint32_t</i> last = 0;</pre></div><div class="c" style="--m:3;--p:1;--r:5"><pre><b class="k">volatile</b> <i class="t">uint16_t</i> pot = 0;</pre></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:6">USER CODE BEGIN 2</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:6">USER CODE BEGIN 2</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:6">USER CODE BEGIN 2</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:6">USER CODE BEGIN 2</div><div class="c" style="--m:0;--p:0;--r:7"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);</pre></div><div class="c" style="--m:1;--p:0;--r:7"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);
+<b class="f">HAL_ADC_Start_IT</b>(&amp;hadc1);</pre></div><div class="c" style="--m:2;--p:1;--r:7"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);</pre></div><div class="c" style="--m:3;--p:1;--r:7"><pre><b class="f">HAL_ADCEx_Calibration_Start</b>(&amp;hadc1);
 <b class="f">HAL_ADC_Start_DMA</b>(&amp;hadc1,
                 (<i class="t">uint32_t</i> *)&amp;pot, 1);
 <b class="f">__HAL_DMA_DISABLE_IT</b>(hadc1.DMA_Handle,
-              DMA_IT_TC | DMA_IT_HT);</pre></div><div class="bar" dir="ltr">USER CODE BEGIN 3   (main loop)</div><div class="c"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last &gt;= 500)
+              DMA_IT_TC | DMA_IT_HT);</pre></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:8">USER CODE BEGIN 3   (main loop)</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:8">USER CODE BEGIN 3   (main loop)</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:8">USER CODE BEGIN 3   (main loop)</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:8">USER CODE BEGIN 3   (main loop)</div><div class="c" style="--m:0;--p:0;--r:9"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last &gt;= 500)
 {
   last = <b class="f">HAL_GetTick</b>();
   <b class="f">HAL_ADC_Start</b>(&amp;hadc1);
@@ -95,13 +97,13 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
     <i class="c">// use raw</i>
   }
   <b class="f">HAL_ADC_Stop</b>(&amp;hadc1);
-}</pre></div><div class="c"><pre><b class="k">if</b> (adc_ready)
+}</pre></div><div class="c" style="--m:1;--p:0;--r:9"><pre><b class="k">if</b> (adc_ready)
 {
   adc_ready = 0;
   <i class="t">uint16_t</i> raw = adc_value;
   <b class="f">HAL_ADC_Start_IT</b>(&amp;hadc1); <i class="c">// next</i>
   <i class="c">// use raw</i>
-}</pre></div><div class="c"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last &gt;= 1000)
+}</pre></div><div class="c" style="--m:2;--p:1;--r:9"><pre><b class="k">if</b> (<b class="f">HAL_GetTick</b>() - last &gt;= 1000)
 {
   last = <b class="f">HAL_GetTick</b>();
   <b class="f">HAL_ADC_Start_DMA</b>(&amp;hadc1,
@@ -112,8 +114,8 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
   done = 0;
   <b class="f">HAL_ADC_Stop_DMA</b>(&amp;hadc1);
   <i class="c">// use buf[0] ... buf[15]</i>
-}</pre></div><div class="c"><pre><i class="t">uint16_t</i> raw = pot;   <i class="c">// copy once</i>
-<i class="c">// use raw</i></pre></div><div class="bar" dir="ltr">USER CODE BEGIN 4   (callback)</div><div class="c"><p class="no">لازم نیست</p></div><div class="c"><pre><b class="k">void</b> <b class="f">HAL_ADC_ConvCpltCallback</b>(
+}</pre></div><div class="c" style="--m:3;--p:1;--r:9"><pre><i class="t">uint16_t</i> raw = pot;   <i class="c">// copy once</i>
+<i class="c">// use raw</i></pre></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:10">USER CODE BEGIN 4   (callback)</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:10">USER CODE BEGIN 4   (callback)</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:10">USER CODE BEGIN 4   (callback)</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:10">USER CODE BEGIN 4   (callback)</div><div class="c" style="--m:0;--p:0;--r:11"><p class="no">لازم نیست</p></div><div class="c" style="--m:1;--p:0;--r:11"><pre><b class="k">void</b> <b class="f">HAL_ADC_ConvCpltCallback</b>(
         <i class="t">ADC_HandleTypeDef</i> *hadc)
 {
   <b class="k">if</b> (hadc-&gt;Instance == ADC1)
@@ -121,16 +123,16 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
     adc_value = <b class="f">HAL_ADC_GetValue</b>(hadc);
     adc_ready = 1;
   }
-}</pre></div><div class="c"><pre><b class="k">void</b> <b class="f">HAL_ADC_ConvCpltCallback</b>(
+}</pre></div><div class="c" style="--m:2;--p:1;--r:11"><pre><b class="k">void</b> <b class="f">HAL_ADC_ConvCpltCallback</b>(
         <i class="t">ADC_HandleTypeDef</i> *hadc)
 {
   <b class="k">if</b> (hadc-&gt;Instance == ADC1)
   {
     done = 1;
   }
-}</pre></div><div class="c"><p class="no">لازم نیست</p></div><div class="nt">هر <code dir="ltr">Start</code> یعنی یه تبدیل. <code dir="ltr">Stop</code> آخر کار.</div><div class="nt"><code dir="ltr">Start_IT</code> بعدی توی main. فقط برای یه کانال.</div><div class="nt">اول <code dir="ltr">done</code>، بعد <code dir="ltr">Stop_DMA</code>، بعد استفاده.</div><div class="nt">فقط یه Start. برای Half/Full بدون <code dir="ltr">DISABLE_IT</code></div></div></div>
-<div class="pg"><h1>ADC CheatSheet <small>۲. عدد رو قابل‌اعتماد کن، بعد چند کانال، فرمول‌ها و چک‌لیست</small></h1><div class="g"><div class="hd"><b>میانگین</b><span>گاهی یه عدد آروم می‌خوام</span></div><div class="hd"><b>EMA</b><span>با هر نمونه یه عدد نرم می‌خوام</span></div><div class="hd"><b>تشخیص تغییر</b><span>کار گرون فقط با تغییر واقعی</span></div><div class="hd"><b>هیسترزیس</b><span>روشن و خاموش بدون لرزش</span></div><div class="bar" dir="ltr">USER CODE BEGIN PV</div><div class="c"><p class="no">لازم نیست</p></div><div class="c"><pre><i class="t">int32_t</i> ema   = 0;
-<i class="t">uint8_t</i> first = 1;</pre></div><div class="c"><pre><i class="t">int32_t</i> shown = -1000;</pre></div><div class="c"><pre><i class="t">uint8_t</i> led = 0;</pre></div><div class="bar" dir="ltr">USER CODE BEGIN 3   (main loop)</div><div class="c"><pre><i class="t">uint32_t</i> sum = 0;
+}</pre></div><div class="c" style="--m:3;--p:1;--r:11"><p class="no">لازم نیست</p></div><div class="nt" style="--m:0;--p:0;--r:12">هر <code dir="ltr">Start</code> یعنی یه تبدیل. <code dir="ltr">Stop</code> آخر کار.</div><div class="nt" style="--m:1;--p:0;--r:12"><code dir="ltr">Start_IT</code> بعدی توی main. فقط برای یه کانال.</div><div class="nt" style="--m:2;--p:1;--r:12">اول <code dir="ltr">done</code>، بعد <code dir="ltr">Stop_DMA</code>، بعد استفاده.</div><div class="nt" style="--m:3;--p:1;--r:12">فقط یه Start. برای Half/Full بدون <code dir="ltr">DISABLE_IT</code></div></div></div>
+<div class="pg"><h1>ADC CheatSheet <small>۲. عدد رو قابل‌اعتماد کن، بعد چند کانال، فرمول‌ها و چک‌لیست</small></h1><div class="g rows4"><div class="hd" style="--m:0;--p:0;--r:1"><b>میانگین</b><span>گاهی یه عدد آروم می‌خوام</span></div><div class="hd" style="--m:1;--p:0;--r:1"><b>EMA</b><span>با هر نمونه یه عدد نرم می‌خوام</span></div><div class="hd" style="--m:2;--p:1;--r:1"><b>تشخیص تغییر</b><span>کار گرون فقط با تغییر واقعی</span></div><div class="hd" style="--m:3;--p:1;--r:1"><b>هیسترزیس</b><span>روشن و خاموش بدون لرزش</span></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:2">USER CODE BEGIN PV</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:2">USER CODE BEGIN PV</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:2">USER CODE BEGIN PV</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:2">USER CODE BEGIN PV</div><div class="c" style="--m:0;--p:0;--r:3"><p class="no">لازم نیست</p></div><div class="c" style="--m:1;--p:0;--r:3"><pre><i class="t">int32_t</i> ema   = 0;
+<i class="t">uint8_t</i> first = 1;</pre></div><div class="c" style="--m:2;--p:1;--r:3"><pre><i class="t">int32_t</i> shown = -1000;</pre></div><div class="c" style="--m:3;--p:1;--r:3"><pre><i class="t">uint8_t</i> led = 0;</pre></div><div class="bar" dir="ltr" style="--m:0;--p:0;--r:4">USER CODE BEGIN 3   (main loop)</div><div class="bar one" data-ui="" dir="ltr" style="--m:1;--p:0;--r:4">USER CODE BEGIN 3   (main loop)</div><div class="bar" data-ui="" dir="ltr" style="--m:2;--p:1;--r:4">USER CODE BEGIN 3   (main loop)</div><div class="bar one" data-ui="" dir="ltr" style="--m:3;--p:1;--r:4">USER CODE BEGIN 3   (main loop)</div><div class="c" style="--m:0;--p:0;--r:5"><pre><i class="t">uint32_t</i> sum = 0;
 <b class="k">for</b> (<b class="k">int</b> i = 0; i &lt; 16; i++)
 {
   <b class="f">HAL_ADC_Start</b>(&amp;hadc1);
@@ -141,7 +143,7 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
   }
 }
 <b class="f">HAL_ADC_Stop</b>(&amp;hadc1);
-<i class="t">uint16_t</i> avg = (sum + 8) / 16;</pre></div><div class="c"><pre><i class="c">// one sample every 10 ms</i>
+<i class="t">uint16_t</i> avg = (sum + 8) / 16;</pre></div><div class="c" style="--m:1;--p:0;--r:5"><pre><i class="c">// one sample every 10 ms</i>
 <b class="k">if</b> (first)
 {
   ema   = raw;
@@ -150,13 +152,13 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
 <b class="k">else</b>
 {
   ema = ema + (raw - ema) / 8;
-}</pre></div><div class="c"><pre><i class="t">int32_t</i> diff = ema - shown;
+}</pre></div><div class="c" style="--m:2;--p:1;--r:5"><pre><i class="t">int32_t</i> diff = ema - shown;
 
 <b class="k">if</b> (diff &gt;= 20 || diff &lt;= -20)
 {
   shown = ema;
   <i class="c">// print or draw here</i>
-}</pre></div><div class="c"><pre><b class="k">if</b> (led == 0 &amp;&amp; ema &gt; 3000)
+}</pre></div><div class="c" style="--m:3;--p:1;--r:5"><pre><b class="k">if</b> (led == 0 &amp;&amp; ema &gt; 3000)
 {
   led = 1;
   <b class="f">HAL_GPIO_WritePin</b>(LED_GPIO_Port,
@@ -167,7 +169,7 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
   led = 0;
   <b class="f">HAL_GPIO_WritePin</b>(LED_GPIO_Port,
             LED_Pin, GPIO_PIN_SET);
-}</pre></div><div class="nt">با DMA: به جای Start و Poll فقط <code dir="ltr">sum += buf[i]</code></div><div class="nt">8 بزرگ‌تر: نرم‌تر و کندتر</div><div class="nt">آستانه باید از نویز بزرگ‌تر باشه</div><div class="nt">دو مرز. PC13 برعکسه: <code dir="ltr">RESET</code> یعنی روشن</div></div><div class="b"><div><h3 id="b1">چند کانال</h3><table class="mc"><tr id="b2"><td></td><td><strong>Polling</strong></td><td><strong>DMA</strong></td></tr><tr id="b3"><td>Scan</td><td>Enabled</td><td>Enabled</td></tr><tr id="b4"><td>Continuous</td><td>Disabled</td><td>Enabled</td></tr><tr id="b5"><td>Discontinuous</td><td>Enabled, 1</td><td>Disabled</td></tr></table><p id="b6">ایندکس آرایه = Rank منهای 1</p><pre id="b7"><b class="k">for</b> (<b class="k">int</b> ch = 0; ch &lt; 2; ch++)
+}</pre></div><div class="nt" style="--m:0;--p:0;--r:6">با DMA: به جای Start و Poll فقط <code dir="ltr">sum += buf[i]</code></div><div class="nt" style="--m:1;--p:0;--r:6">8 بزرگ‌تر: نرم‌تر و کندتر</div><div class="nt" style="--m:2;--p:1;--r:6">آستانه باید از نویز بزرگ‌تر باشه</div><div class="nt" style="--m:3;--p:1;--r:6">دو مرز. PC13 برعکسه: <code dir="ltr">RESET</code> یعنی روشن</div></div><div class="b"><div><h3 id="b1">چند کانال</h3><table class="mc"><tr id="b2"><td></td><td><strong>Polling</strong></td><td><strong>DMA</strong></td></tr><tr id="b3"><td>Scan</td><td>Enabled</td><td>Enabled</td></tr><tr id="b4"><td>Continuous</td><td>Disabled</td><td>Enabled</td></tr><tr id="b5"><td>Discontinuous</td><td>Enabled, 1</td><td>Disabled</td></tr></table><p id="b6">ایندکس آرایه = Rank منهای 1</p><pre id="b7"><b class="k">for</b> (<b class="k">int</b> ch = 0; ch &lt; 2; ch++)
 {
   <b class="f">HAL_ADC_Start</b>(&amp;hadc1);
   <b class="k">if</b> (<b class="f">HAL_ADC_PollForConversion</b>(&amp;hadc1,

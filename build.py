@@ -4,9 +4,10 @@
     python3 build.py                            all books and cheat sheets
     python3 build.py --only uart,uart-codebook  a preview with only these slugs
 
-The text of the books is never changed. The site is built in a temporary folder,
-checked against content/manifest.json and the source files, and only replaces
-./docs when every check passes. See README.md.
+The text of the books is never changed. The learning path, the goals, the
+symptoms and the tasks come from content/plan.json. The site is built in a
+temporary folder, checked against content/manifest.json, content/plan.json and
+the source files, and only replaces ./docs when every check passes. See README.md.
 """
 import argparse
 import collections
@@ -31,16 +32,6 @@ CONTENT, SRC, DOCS = ROOT / "content", ROOT / "src", ROOT / "docs"
 
 # ---------------------------------------------------------------- settings
 
-# The learning path. A book that is in no stage goes to an extra last stage,
-# unless its manifest entry has "stage": N. Codebooks stay outside the path.
-STAGES = [
-    ["c-basics", "pointers-struct", "embedded-patterns", "state-and-editing"],
-    ["git", "exti", "uart", "debugging"],
-    ["adc", "timer", "pwm", "stepper"],
-    ["i2c", "spi", "libraries", "can"],
-    ["advanced-design", "freertos", "watchdog-reset", "low-power"],
-    ["python"],
-]
 CODEBOOK = "-codebook"  # the slug ending that makes a book a codebook
 
 # Lessons that are one click away on the "at work" page, found by their title.
@@ -54,6 +45,11 @@ REFERENCES = [
 # Answers that the book prints after the solution block: how many elements after
 # the block belong to it. They are hidden together with the solution.
 MORE_ANSWERS = {"python/s1": 1, "python/s4": 2, "python/s5": 2, "python/s6": 2}
+
+# The three kinds of lessons in plan.json. Only "core" is on the learning path.
+KINDS = ["core", "extra", "reference"]
+EXTRA, REFERENCE = "فقط وقتی لازم شد", "مرجع"      # group titles on a book page
+TOC_FROM = 4      # a lesson with this many headings gets a list of them
 
 INLINE = {"span", "b", "i", "strong", "code", "em", "small", "a", "br"}
 FA = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
@@ -70,6 +66,11 @@ def esc(s):
 def bdi(s):
     """A name inside a Persian line: Latin names must not change the order."""
     return f'<bdi dir="rtl">{esc(s)}</bdi>'
+
+
+def said(s):
+    """A sentence of plan.json; a C name such as &huart1 keeps its order."""
+    return re.sub(r"&amp;\w+", r'<bdi dir="ltr">\g<0></bdi>', esc(s))
 
 
 def soup_of(text):
@@ -330,6 +331,104 @@ def prepare(section, soup, more=0):
                              **{"aria-expanded": "false"}))
 
 
+def add_toc(section, soup):
+    """A list of links to the headings, after the problem of the lesson."""
+    heads = [h for h in section.select("h2, h3") if h.get("id")]
+    if len(heads) < TOC_FROM:
+        return False
+    toc = soup.new_tag("nav", attrs={"data-ui": "", "class": "toc", "aria-label": "در این درس"})
+    toc.append(ui(soup, "strong", "در این درس"))
+    ul = soup.new_tag("ul")
+    for h in heads:
+        li = soup.new_tag("li", attrs={"class": "sub"} if h.name == "h3" and section.h2 else {})
+        li.append(ui(soup, "a", squash(h.get_text()), href="#" + h["id"], dir="rtl"))
+        ul.append(li)
+    toc.append(ul)
+    (section.select_one("p.problem") or section.h1).insert_after(toc)
+    return True
+
+
+def digits(s):
+    """Lesson numbers compared as text: Persian digits become ASCII."""
+    return s.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")).upper()
+
+
+class BookLinks:
+    """Links the book names of plan.json in the text: "فایل ۱، بخش ۳" -> c-basics/s3."""
+
+    def __init__(self, names, numbers):
+        self.names, self.numbers, self.count = names, numbers, 0
+        either = "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True))
+        self.pattern = re.compile(
+            rf"(?<![\w])({either})(?![\w])"
+            r"(?:(\s*[،,]?\s*\(?)(?:بخش|کتاب کد)\s+([A-Za-z]?[0-9۰-۹]+(?:\.[0-9۰-۹]+)?)(?![\w])(\))?)?")
+
+    def target(self, m):
+        slug = self.names[m[1]]
+        if slug not in self.numbers:                # not in this preview
+            return None
+        lesson = self.numbers[slug].get(digits(m[3])) if m[3] else None
+        return f"../{slug}/{lesson or 'index'}.html"
+
+    def add(self, section, soup):
+        for node in list(section.find_all(string=self.pattern)):
+            if node.find_parent(["a", "pre", "svg", "button", "nav", "h1"]) or node.find_parent(class_="ide"):
+                continue
+            text, at, parts = str(node), 0, []
+            for m in self.pattern.finditer(text):
+                href = self.target(m)
+                if not href:
+                    continue
+                # the closing ")" belongs to the link only when its "(" does
+                end = m.end(1) if not m[3] else m.end() if "(" in m[2] else m.end(3)
+                a = soup.new_tag("a", attrs={"data-w": "", "class": "ref", "href": href})
+                a.string = text[m.start():end]
+                parts += [text[at:m.start()], a]
+                at = end
+                self.count += 1
+            if parts:
+                for part in parts + [text[at:]]:
+                    if part:
+                        node.insert_before(part)
+                node.extract()
+
+
+def split_columns(body, soup):
+    """A sheet whose rows run over four methods gets a place for each cell.
+
+    The screen CSS can then show the methods in fewer, wider columns: --m is the
+    method, --p the pair it belongs to and --r the row. A title bar over all
+    methods is repeated for the screen; print hides the copies.
+    """
+    for grid in body.select(".g"):
+        cells = grid.find_all(True, recursive=False)
+        if not cells or grid.select_one(":scope > .col"):
+            continue
+        n = next(i for i, c in enumerate(cells) if "hd" not in classes(c))
+        row, m = 0, 0
+        for cell in cells:
+            if "bar" in classes(cell):
+                assert m == 0, "a cheat sheet row is not complete"
+                row += 1
+                last = cell
+                for k in range(n):
+                    bar = cell
+                    if k:
+                        bar = ui(soup, "div", cell.get_text(), class_="bar", dir="ltr")
+                        last.insert_after(bar)
+                        last = bar
+                    bar["style"] = f"--m:{k};--p:{k // 2};--r:{row}"
+                    if k % 2:
+                        bar["class"] = ["bar", "one"]
+                continue
+            if m == 0:
+                row += 1
+            cell["style"] = f"{cell.get('style', '')};--m:{m};--p:{m // 2};--r:{row}".lstrip(";")
+            m = (m + 1) % n
+        assert m == 0, "a cheat sheet row is not complete"
+        grid["class"] = classes(grid) + ["rows4"]
+
+
 def clone_html(el):
     """HTML of an element without ids, for use on another page."""
     return re.sub(r'(<[^<>]*?) id="[^"]*"', r"\1", str(el))
@@ -365,6 +464,8 @@ def exercises_of(section):
 
 # ---------------------------------------------------------------- templates
 
+SVG_STAR = ('<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.4l2.35 4.76 5.25.77-3.8 3.7.9 '
+            '5.23L10 14.4l-4.7 2.46.9-5.23-3.8-3.7 5.25-.77z"/></svg>')
 SVG_MARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>'
 
 
@@ -380,23 +481,24 @@ t=localStorage.getItem("stm32.theme")}catch(e){}
 d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})(document.documentElement)"""
 
 
-def page(title, body, root="", active="", kind="", head="", scripts=()):
+def page(title, body, root="", active="", kind="", head="", first=""):
     def link(href, text, key):
         cur = ' aria-current="page"' if key == active else ""
         return f'<a href="{root}{href}"{cur}>{text}</a>'
-    extra = "".join(f'<script src="{root}{s}"></script>' for s in scripts)
     return f"""<!DOCTYPE html>
 <html lang="fa" dir="rtl" data-root="{root}" data-page="{kind}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+{first}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>{esc(title)}</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="{root}assets/favicon.png" type="image/png">
 <script>{HEAD_JS}</script>
 <link rel="stylesheet" href="{root}assets/site.css">
 {head}</head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="{root}index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها">{link("learn.html", "یادگیری", "learn")}{link("review.html", "مرور", "review")}{link("work.html", "سر کار", "work")}</nav>
@@ -404,7 +506,7 @@ def page(title, body, root="", active="", kind="", head="", scripts=()):
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
 {body}
-<script src="{root}data/site.js"></script>{extra}
+<script src="{root}data/site.js"></script>
 <script src="{root}assets/app.js"></script>
 </body>
 </html>
@@ -413,6 +515,13 @@ def page(title, body, root="", active="", kind="", head="", scripts=()):
 
 def progress(attr):
     return f'<span class="prog" {attr}><span class="track"><span></span></span><span class="num"></span></span>'
+
+
+# GitHub Pages shows 404.html for a wrong address at any depth, so relative links
+# need the site's own folder as their base: on github.io that is the repository.
+BASE_JS = """(function(l){if(l.protocol==="file:"||/\\/404\\.html$/.test(l.pathname))return;
+var m=/\\.github\\.io$/.test(l.hostname)&&l.pathname.match(/^\\/[^\\/]+\\//);
+document.write('<base href="'+(m?m[0]:"/")+'">')})(location)"""
 
 
 class Site:
@@ -428,22 +537,50 @@ class Site:
         self.by_slug = {b["slug"]: b for b in self.books}
         self.theme = Theme()
         self.svg_colors, self.svg_inline = set(), set()
-        self.index, self.css = [], []
-        self.stages = self.make_stages()
+        self.index, self.css, self.toc = [], [], 0
+        self.read_plan()
 
-    def make_stages(self):
-        stages = [list(s) for s in STAGES]
-        placed = {s for stage in stages for s in stage}
-        extra = []
-        for b in self.all_books:
-            if b["slug"] in placed or b["slug"].endswith(CODEBOOK):
-                continue
-            n = b.get("stage")
-            if n and 1 <= n <= len(stages):
-                stages[n - 1].append(b["slug"])
-            else:
-                extra.append(b["slug"])
-        return stages + ([extra] if extra else [])
+    def read_plan(self):
+        """content/plan.json: stages, parts, kinds, symptoms, tasks, hidden lessons."""
+        plan = self.plan = json.loads((CONTENT / "plan.json").read_text(encoding="utf-8"))
+        real = {f"{b['slug']}/{s['id']}" for b in self.all_books for s in b["sections"]}
+        self.hidden = set(plan["hidden"])
+        self.kind, errors, seen = {}, [], collections.Counter()
+        for slug, book in plan["books"].items():
+            for part in book["parts"]:
+                if part["kind"] not in KINDS:
+                    errors.append(f"{slug}: unknown kind {part['kind']!r}")
+                for lid in part["lessons"]:
+                    self.kind[f"{slug}/{lid}"] = part["kind"]
+                    seen[f"{slug}/{lid}"] += 1
+        errors += [f"{k} is in two parts" for k, n in seen.items() if n > 1]
+        errors += [f"{k} is in plan.json but not in manifest.json" for k in sorted(set(seen) - real)]
+        errors += [f"{k} is in manifest.json but not in plan.json" for k in sorted(real - set(seen))]
+        used = [x for group in ("symptoms", "tasks") for e in plan[group] for x in e["lessons"]]
+        used += [st["project"] for st in plan["stages"]]
+        errors += [f"{k} is used in plan.json but it is not a published lesson"
+                   for k in sorted(set(used) - (real - self.hidden))]
+        slugs = {b["slug"] for b in self.all_books}
+        in_stages = [s for st in plan["stages"] for s in st["books"]]
+        errors += [f"{s}: unknown book in plan.json" for s in
+                   sorted((set(in_stages) | set(plan["book_names_in_text"].values())) - slugs)]
+        errors += [f"{s}: the book is in no stage or in two stages of plan.json"
+                   for s in sorted(slugs) if in_stages.count(s) != (not s.endswith(CODEBOOK))]
+        if collections.Counter(self.kind.values()) != plan["expected"]:
+            errors.append(f"plan.json: expected {plan['expected']}, found {dict(collections.Counter(self.kind.values()))}")
+        if errors:
+            sys.exit("content/plan.json:\n  - " + "\n  - ".join(errors))
+        self.stages = [st["books"] for st in plan["stages"]]
+        self.stage_of = {s: i for i, st in enumerate(self.stages, 1) for s in st}
+        self.names = BookLinks(plan["book_names_in_text"], {
+            b["slug"]: {digits(s["number"]): s["id"] for s in b["sections"]
+                        if f"{b['slug']}/{s['id']}" not in self.hidden} for b in self.books})
+        for b in self.books:
+            b["plan"] = plan["books"][b["slug"]]
+
+    def built(self, key):
+        """True when this lesson has a page in this build."""
+        return key.split("/")[0] in self.by_slug and key not in self.hidden
 
     # -- reading
 
@@ -463,9 +600,12 @@ class Site:
                      f"  file:     {list(by_id)}\n  manifest: {[s['id'] for s in book['sections']]}")
         book["lessons"] = []
         for meta in book["sections"]:
+            key = f"{book['slug']}/{meta['id']}"
+            if key in self.hidden:
+                continue
             sec = by_id[meta["id"]]
             self.collect_svg(sec)
-            prepare(sec, soup, MORE_ANSWERS.get(f"{book['slug']}/{meta['id']}", 0))
+            prepare(sec, soup, MORE_ANSWERS.get(key, 0))
             blocks = index_blocks(sec)
             problem = sec.select_one("p.problem")
             if problem:
@@ -476,13 +616,20 @@ class Site:
                     if getattr(strong, "name", None):
                         break
                 problem = "".join(str(n) for n in nodes).strip() or problem.decode_contents()
+            self.toc += add_toc(sec, soup)
+            self.names.add(sec, soup)
             book["lessons"].append({
+                "key": key, "kind": self.kind[key],
                 "id": meta["id"], "number": meta["number"], "title": meta["title"], "el": sec,
                 "problem": problem, "code": bool(sec.select_one(".ide .ed")),
                 "ex": exercises_of(sec),
                 "notes": [clone_html(n) for n in sec.select(".trap, .rule")],
             })
             self.index.append(["l", book["slug"], meta["id"], blocks])
+        book["by_id"] = {x["id"]: x for x in book["lessons"]}
+        book["parts"] = [{**p, "n": i, "lessons": [book["by_id"][x] for x in p["lessons"] if x in book["by_id"]]}
+                         for i, p in enumerate(book["plan"]["parts"], 1)]
+        book["core"] = [x for p in book["parts"] if p["kind"] == "core" for x in p["lessons"]]
 
     def read_cheat(self, cheat):
         soup = soup_of((CONTENT / cheat["file"]).read_text(encoding="utf-8"))
@@ -493,15 +640,16 @@ class Site:
         for h1 in body.select("h1"):          # the h1 holds text that is not a site title
             blocks.append(["x", "", squash(h1.get_text())])
         blocks += index_blocks(body)
+        split_columns(body, soup)
         cheat["html"] = body.decode_contents()
         self.index.append(["c", cheat["slug"], "", blocks])
 
     # -- helpers for pages
 
     def path(self):
-        """Lessons of the learning path, in order, as (book, lesson)."""
+        """The core lessons of all stages, in order, as (book, lesson)."""
         return [(self.by_slug[s], les) for stage in self.stages for s in stage
-                if s in self.by_slug for les in self.by_slug[s]["lessons"]]
+                if s in self.by_slug for les in self.by_slug[s]["core"]]
 
     def codebooks(self):
         return [b for b in self.books if b["slug"].endswith(CODEBOOK)]
@@ -513,11 +661,6 @@ class Site:
             topic = b["slug"][:-len(CODEBOOK)]
             order.insert(order.index(topic) + 1 if topic in order else len(order), b["slug"])
         return [self.by_slug[s] for s in order]
-
-    def book_row(self, b):
-        n = len(b["lessons"])
-        return (f'<li><a href="{b["slug"]}/index.html">{esc(b["title"])}</a>'
-                f'<span class="meta">{fa(n)} درس</span>{progress(f"""data-book="{b["slug"]}" """)}</li>')
 
     # -- writing
 
@@ -531,6 +674,8 @@ class Site:
         (out / "data").mkdir()
         shutil.copytree(CONTENT / "fonts", out / "assets/fonts")
         shutil.copy(SRC / "app.js", out / "assets/app.js")
+        for icon in ("favicon.svg", "favicon.png"):
+            shutil.copy(SRC / icon, out / "assets" / icon)
         (out / ".nojekyll").touch()
         self.write_home()
         self.write_learn()
@@ -540,6 +685,7 @@ class Site:
         self.write_work()
         for c in self.cheats:
             self.write_cheat(c)
+        self.write_404()
         self.write_data()
         content = book_css(self.css, self.theme)
         own = self.theme.text((SRC / "site.css").read_text(encoding="utf-8"))
@@ -554,86 +700,145 @@ class Site:
 
     def write_home(self):
         rows = "".join(
-            f'<li><a href="learn.html#stage{i}">مرحله‌ی {fa(i)}</a>'
-            f'<span class="meta">{"، ".join(bdi(self.title_of(s)) for s in st)}</span>'
-            f'{progress(f"""data-stage="{i}" """)}</li>' for i, st in enumerate(self.stages, 1))
-        self.save("index.html", page("یادگیری STM32", f"""<main class="wide">
+            f'<li><a href="learn.html#stage{i}"><strong>{esc(st["title"])}</strong>'
+            f'<span>{said(st["goal"])}</span></a>{progress(f"""data-stage="{i}" """)}</li>'
+            for i, st in enumerate(self.plan["stages"], 1))
+        self.save("index.html", page("یادگیری STM32", f"""<main class="wide narrow" id="main">
 <h1 class="pt">یادگیری STM32</h1>
-<section class="go"><p id="next-label">از اولین درس شروع کن</p><a class="btn main" id="continue" href="learn.html">ادامه بده</a></section>
-<ul class="modes">
-<li><a href="learn.html"><strong>یادگیری</strong><span>قدم به قدم، با تمرین و راه‌حل</span></a></li>
-<li><a href="review.html"><strong>مرور</strong><span>تمرین تصادفی، تله‌ها، قانون‌ها و برگه‌های تقلب</span></a></li>
-<li><a href="work.html"><strong>سر کار</strong><span>مسئله رو پیدا کن، کد رو کپی کن</span></a></li>
-</ul>
-<h2>پیشرفت</h2>
-<ul class="rows">{rows}</ul>
+<p class="lead">از زبان C تا محصول واقعی: درس، تمرین با راه‌حل، و کد آماده برای کار.</p>
+<section class="go"><p id="next-label"></p><a class="btn main" id="continue" href="learn.html">شروع</a></section>
+<section class="today" aria-labelledby="h-today"><h2 id="h-today">مرور امروز</h2><p id="today">تمرین‌های درس‌هایی که یاد گرفتی اینجا میان.</p></section>
+<section aria-labelledby="h-path"><h2 id="h-path">مسیر</h2><ol class="path">{rows}</ol></section>
+<section class="move" aria-labelledby="h-move"><h2 id="h-move">بردن پیشرفت به یه دستگاه دیگه</h2>
+<p class="hint">پیشرفت فقط توی همین مرورگره. فایلش رو بگیر و توی دستگاه دیگه باز کن.</p>
+<p class="btns"><button type="button" class="btn" id="export">گرفتن فایل پیشرفت</button><button type="button" class="btn" id="import">باز کردن فایل پیشرفت</button><input type="file" id="import-file" accept=".json,application/json" aria-label="فایل پیشرفت" hidden></p>
+<p id="move-msg" class="hint" role="status"></p></section>
 </main>""", active="home", kind="home"))
 
     def title_of(self, slug):
         return next((b["title"].split(":")[0] for b in self.all_books if b["slug"] == slug), slug)
 
     def write_learn(self):
+        def row(slug):
+            info = self.plan["books"][slug]
+            title = next(b["title"] for b in self.all_books if b["slug"] == slug)
+            built = slug in self.by_slug
+            name = (f'<a href="{slug}/index.html">{esc(title)}</a>' if built else
+                    f'<span>{esc(title)}</span> <span class="meta">هنوز ساخته نشده</span>')
+            bar = progress(f'data-book="{slug}"') if built and self.by_slug[slug]["core"] else ""
+            hard = f'<p class="meta">سخت‌افزار: {esc(info["hardware"])}</p>' if info["hardware"] else ""
+            return f'<li><div><h3>{name}</h3>{bar}</div><p>{said(info["outcome"])}</p>{hard}</li>'
+
         parts = []
-        for i, stage in enumerate(self.stages, 1):
-            rows = []
-            for slug in stage:
-                if slug in self.by_slug:
-                    rows.append(self.book_row(self.by_slug[slug]))
-                elif any(b["slug"] == slug for b in self.all_books):
-                    rows.append(f'<li class="soon"><span>{esc(self.title_of(slug))}</span>'
-                                '<span class="meta">هنوز ساخته نشده</span></li>')
-            parts.append(f'<section id="stage{i}"><h2>مرحله‌ی {fa(i)} {progress(f"""data-stage="{i}" """)}</h2>'
-                         f'<ul class="rows">{"".join(rows)}</ul></section>')
-        if self.codebooks():
-            parts.append('<section id="codebooks"><h2>کتاب‌های کد</h2><p class="hint">بیرون از مسیر. '
-                         'وقتی لازم شد برو سراغشون.</p><ul class="rows">'
-                         + "".join(self.book_row(b) for b in self.codebooks()) + "</ul></section>")
-        self.save("learn.html", page("یادگیری", f"""<main class="wide">
+        for i, st in enumerate(self.plan["stages"], 1):
+            slug, lid = st["project"].split("/")
+            meta = next(s for b in self.all_books if b["slug"] == slug for s in b["sections"] if s["id"] == lid)
+            name = f'{bdi(self.title_of(slug))}: {bdi(meta["title"])}'
+            if self.built(st["project"]):
+                name = f'<a href="{st["project"]}.html">{name}</a>'
+            parts.append(f'<section class="stage" id="stage{i}"><p class="meta">مرحله‌ی {fa(i)}</p>'
+                         f'<div class="head"><h2>{esc(st["title"])}</h2>{progress(f"""data-stage="{i}" """)}</div>'
+                         f'<p class="lead">{said(st["goal"])}</p>'
+                         f'<ul class="books">{"".join(row(s) for s in st["books"])}</ul>'
+                         f'<p class="project"><span class="meta">پروژه‌ی پایانی</span> {name}</p></section>')
+        books = [b["slug"] for b in self.codebooks()]
+        if books:
+            parts.append('<section class="stage" id="codebooks"><div class="head"><h2>کتاب‌های کد</h2></div>'
+                         '<p class="lead">بیرون از مسیر. وقتی لازم شد برو سراغشون.</p>'
+                         f'<ul class="books">{"".join(row(s) for s in books)}</ul></section>')
+        self.save("learn.html", page("یادگیری", f"""<main class="wide narrow" id="main">
 <h1 class="pt">یادگیری</h1>
-<p class="hint">هیچ درسی قفل نیست؛ از هر جا خواستی شروع کن.</p>
+<p class="lead">هیچ درسی قفل نیست؛ از هر جا خواستی شروع کن.</p>
 {"".join(parts)}
 </main>""", active="learn", kind="learn"))
 
-    def write_book(self, b):
-        slug, lessons = b["slug"], b["lessons"]
-        path = self.path() if not slug.endswith(CODEBOOK) else [(b, x) for x in lessons]
-        where = {(x["slug"], y["id"]): i for i, (x, y) in enumerate(path)}
-
-        def items(prefix="", current=None):
+    def lesson_groups(self, b, level, current=None):
+        """The lessons under their part titles: core, then extra (closed), then reference."""
+        def items(p):
             return "".join(
-                f'<li data-lesson="{slug}/{x["id"]}"><a href="{prefix}{x["id"]}.html"'
+                f'<li data-lesson="{x["key"]}"><a href="{x["id"]}.html"'
                 f'{" aria-current=page" if x["id"] == current else ""}>'
-                f'<span class="n">{esc(x["number"])}</span><span>{esc(x["title"])}</span>{SVG_MARK}</a></li>'
-                for x in lessons)
+                f'<span class="n">{esc(x["number"])}</span><span class="t">{esc(x["title"])}</span>'
+                f'{"<span class=has>تمرین</span>" if x["ex"] else ""}{SVG_MARK}</a></li>' for x in p["lessons"])
 
-        has_notes = any(x["notes"] for x in lessons)
+        side = current is not None
+        def part(p, group=""):
+            anchor = "" if side else f' id="part{p["n"]}"'
+            h = level + bool(group and kinds["core"])
+            head = "" if group and p["title"].endswith(group) else f"<h{h}>{esc(p['title'])}</h{h}>"
+            return f'<section class="part"{anchor}>{head}<ol class="lessons">{items(p)}</ol></section>'
+
+        kinds = {k: [p for p in b["parts"] if p["kind"] == k and p["lessons"]] for k in KINDS}
+        out = "".join(part(p) for p in kinds["core"])
+        extra = "".join(part(p, EXTRA) for p in kinds["extra"])
+        if extra and kinds["core"]:
+            here = side and b["by_id"][current]["kind"] == "extra"
+            extra = (f'<details class="group"{"" if side else " id=extra"}{" open" if here else ""}><summary>{EXTRA} '
+                     f'<span class="meta">{fa(sum(len(p["lessons"]) for p in kinds["extra"]))} درس</span></summary>'
+                     f'{extra}</details>')
+        ref = "".join(part(p, REFERENCE) for p in kinds["reference"])
+        if ref:
+            ref = f'<section class="group"><h{level} class="gt">{REFERENCE}</h{level}>{ref}</section>'
+        return out + extra + ref
+
+    def write_book(self, b):
+        slug, lessons, info = b["slug"], b["lessons"], b["plan"]
+        path = self.path()
+        where = {y["key"]: i for i, (_, y) in enumerate(path)}
+        stage = self.stage_of.get(slug)
+        up = (f'<a href="../learn.html#stage{stage}">مرحله‌ی {fa(stage)}: {esc(self.plan["stages"][stage - 1]["title"])}</a>'
+              if stage else '<a href="../learn.html#codebooks">کتاب‌های کد</a>')
+
+        b["has_notes"] = has_notes = any(x["notes"] for x in lessons)
         links = '<a href="notes.html">تله‌ها و قانون‌ها</a>' if has_notes else ""
         links += "".join(f'<a href="../cheat/{c["slug"]}.html">{esc(c["title"])}</a>'
                          for c in self.cheats if c["slug"] == slug)
-        self.save(f"{slug}/index.html", page(b["title"], f"""<main class="wide">
+        hard = f'<p class="meta">سخت‌افزار: {esc(info["hardware"])}</p>' if info["hardware"] else ""
+        start = (f'<p class="start">{progress(f"""data-book="{slug}" """)}<a class="btn main" id="continue" data-book="{slug}" '
+                 f'href="{b["core"][0]["id"]}.html">شروع</a></p>' if b["core"] else "")
+        self.save(f"{slug}/index.html", page(b["title"], f"""<main class="wide narrow" id="main">
+<nav class="crumb" aria-label="مسیر صفحه">{up}</nav>
 <h1 class="pt">{esc(b["title"])}</h1>
-<p>{progress(f'data-book="{slug}"')}</p>
+<p class="lead">{said(info["outcome"])}</p>
+{hard}{start}
 <p class="links">{links}</p>
-<ol class="lessons">{items()}</ol>
+{self.lesson_groups(b, 2)}
 </main>""", "../", "learn", "book"))
 
+        def step(j, rel, label):
+            if not 0 <= j < len(path):
+                return f'<a class="{rel}" href="../learn.html"><small>{label}</small>همه‌ی مرحله‌ها</a>'
+            bk, le = path[j]
+            name = bdi(le["title"]) if bk is b else f'{bdi(self.title_of(bk["slug"]))}: {bdi(le["title"])}'
+            return (f'<a class="{rel}" rel="{rel}" href="../{le["key"]}.html">'
+                    f'<small>{label}</small>{name}</a>')
+
+        part_of = {x["id"]: p for p in b["parts"] for x in p["lessons"]}
         for x in lessons:
-            i = where[slug, x["id"]]
-            def step(j, rel, label):
-                if not 0 <= j < len(path):
-                    return f'<a class="{rel}" href="index.html"><small>{label}</small>فهرست کتاب</a>'
-                bk, le = path[j]
-                name = bdi(le["title"]) if bk is b else f'{bdi(self.title_of(bk["slug"]))}: {bdi(le["title"])}'
-                return (f'<a class="{rel}" rel="{rel}" href="../{bk["slug"]}/{le["id"]}.html">'
-                        f'<small>{label}</small>{name}</a>')
+            part, i = part_of[x["id"]], where.get(x["key"])
+            if i is not None:
+                pos = f'درس {fa(b["core"].index(x) + 1)} از {fa(len(b["core"]))}'
+                after = f'../{path[i + 1][1]["key"]}.html' if i + 1 < len(path) else "../index.html"
+                done = (f'<button type="button" class="btn main" id="learned" data-lesson="{x["key"]}" data-next="{after}">'
+                        f'{"یاد گرفتم، بعدی" if i + 1 < len(path) else "یاد گرفتم، پایان مسیر"}</button>'
+                        '<button type="button" class="plain" id="unlearn" hidden>علامت «یاد گرفتم» رو بردار</button>')
+                steps = (f'<nav class="steps" aria-label="درس قبلی و بعدی">{step(i - 1, "prev", "درس قبلی")}'
+                         f'{step(i + 1, "next", "درس بعدی")}</nav>')
+            else:
+                pos = REFERENCE if x["kind"] == "reference" else EXTRA
+                done = (f'<button type="button" class="btn main" id="learned" data-lesson="{x["key"]}">یاد گرفتم</button>'
+                        '<button type="button" class="plain" id="unlearn" hidden>علامت «یاد گرفتم» رو بردار</button>')
+                steps = f'<nav class="steps"><a class="prev" href="index.html"><small>برگرد به کتاب</small>{bdi(b["title"])}</a></nav>'
+            crumb = "" if part["title"] == pos else f'<a href="index.html#part{part["n"]}">{bdi(part["title"])}</a>'
             self.save(f"{slug}/{x['id']}.html", page(f'{x["title"]} | {b["title"]}', f"""<div class="cols2">
-<main>
-<p class="crumb"><a href="index.html">{esc(b["title"])}</a><a class="tolist" href="#lessons">درس‌های این کتاب</a></p>
+<main id="main">
+<nav class="crumb" aria-label="مسیر صفحه">{up}<a href="index.html">{bdi(self.title_of(slug))}</a>{crumb}</nav>
+<p class="pos"><span>{pos}</span><a class="tolist" href="#lessons">درس‌های این کتاب</a><button type="button" class="star" id="star" data-lesson="{x["key"]}" aria-pressed="false">{SVG_STAR}<span>ستاره</span></button></p>
 <article class="doc">{x["el"]}</article>
-<div class="done"><button type="button" class="btn" id="learned" data-lesson="{slug}/{x["id"]}" aria-pressed="false">یاد گرفتم</button></div>
-<nav class="steps" aria-label="درس قبلی و بعدی">{step(i - 1, "prev", "قبلی")}{step(i + 1, "next", "بعدی")}</nav>
+<div class="done">{done}</div>
+{steps}
 </main>
-<aside id="lessons"><h2><a href="index.html">{esc(b["title"])}</a></h2>{progress(f'data-book="{slug}"')}<ol class="lessons">{items(current=x["id"])}</ol></aside>
+<aside id="lessons" aria-label="درس‌های این کتاب"><h2><a href="index.html">{esc(b["title"])}</a></h2>{progress(f'data-book="{slug}"') if b["core"] else ""}{self.lesson_groups(b, 3, x["id"])}</aside>
 </div>""", "../", "learn", "lesson"))
 
         if has_notes:
@@ -641,69 +846,103 @@ class Site:
                 f'<section><h2><a href="{x["id"]}.html"><bdi dir="rtl" class="n">{esc(x["number"])}</bdi> '
                 f'{bdi(x["title"])}</a></h2><div class="doc">{"".join(x["notes"])}</div></section>'
                 for x in lessons if x["notes"])
-            self.save(f"{slug}/notes.html", page(f'تله‌ها و قانون‌ها | {b["title"]}', f"""<main class="wide notes">
-<p class="crumb"><a href="index.html">{esc(b["title"])}</a></p>
+            self.save(f"{slug}/notes.html", page(f'تله‌ها و قانون‌ها | {b["title"]}', f"""<main class="wide narrow notes" id="main">
+<nav class="crumb" aria-label="مسیر صفحه">{up}<a href="index.html">{bdi(b["title"])}</a></nav>
 <h1 class="pt">تله‌ها و قانون‌ها</h1>
 {body}
 </main>""", "../", "review", "notes"))
-        b["has_notes"] = has_notes
 
     def write_review(self):
         with_ex = [b for b in self.work_order() if any(x["ex"] for x in b["lessons"])]
         options = "".join(f'<option value="{b["slug"]}">{esc(b["title"])}</option>' for b in with_ex)
         notes = "".join(f'<li><a href="{b["slug"]}/notes.html">{esc(b["title"])}</a></li>'
                         for b in self.work_order() if b["has_notes"])
-        self.save("review.html", page("مرور", f"""<main class="wide">
+        self.save("review.html", page("مرور", f"""<main class="wide narrow" id="main">
 <h1 class="pt">مرور</h1>
+<section id="today-box" aria-labelledby="h-today"><h2 id="h-today">مرور امروز</h2>
+<p id="rv-today" class="lead"></p>
+<p><button type="button" class="btn main" id="rv-start" hidden>شروع مرور</button></p>
+<div id="rv-card" aria-live="polite" tabindex="-1"></div></section>
 <section aria-labelledby="h-ex"><h2 id="h-ex">تمرین تصادفی</h2>
 <p class="filters"><label>کتاب <select id="rv-book" autocomplete="off"><option value="">همه</option>{options}</select></label>
-<button type="button" class="btn main" id="rv-next">یه تمرین بده</button><span id="rv-count" class="meta"></span></p>
-<div id="rv-card" aria-live="polite"></div></section>
-<section aria-labelledby="h-again"><h2 id="h-again">دوباره ببینم</h2><ul class="rows" id="again"></ul></section>
+<button type="button" class="btn" id="rv-next">یه تمرین بده</button><span id="rv-count" class="meta"></span></p>
+<div id="rv-any" aria-live="polite" tabindex="-1"></div></section>
 <section aria-labelledby="h-notes"><h2 id="h-notes">تله‌ها و قانون‌های هر کتاب</h2><ul class="chips">{notes}</ul></section>
 <section aria-labelledby="h-cheat"><h2 id="h-cheat">برگه‌های تقلب</h2><ul class="chips">{self.cheat_links()}</ul></section>
 </main>""", active="review", kind="review"))
 
     def cheat_links(self):
-        return "".join(f'<li><a href="cheat/{c["slug"]}.html" dir="ltr">{esc(c["title"])}</a></li>'
+        return "".join(f'<li><a href="cheat/{c["slug"]}.html" dir="ltr">{esc(c["title"].replace(" CheatSheet", ""))}</a></li>'
                        for c in self.cheats)
+
+    def lesson_ref(self, key):
+        slug, lid = key.split("/")
+        x = self.by_slug[slug]["by_id"][lid]
+        return f'<a href="{key}.html">{bdi(self.title_of(slug))}: {bdi(x["title"])}</a>'
+
+    def quick(self, group):
+        """Symptoms or tasks of plan.json that have a lesson in this build."""
+        out = []
+        for e in self.plan[group]:
+            keys = [k for k in e["lessons"] if self.built(k)]
+            if keys:
+                out.append([e["text"], e.get("also", []), keys])
+        return out
 
     def write_work(self):
         order = self.work_order()
-        quick = [("کتاب‌های کد", "".join(
-            f'<li><a href="{b["slug"]}/index.html" dir="ltr">{esc(b["title"])}</a></li>'
-            for b in self.codebooks())), ("برگه‌های تقلب", self.cheat_links())]
-        for name, pattern in REFERENCES:
-            quick.append((name, "".join(
-                f'<li><a href="{b["slug"]}/{x["id"]}.html">{bdi(self.title_of(b["slug"]))}: {bdi(x["title"])}</a></li>'
-                for b in order for x in b["lessons"] if re.search(pattern, x["title"]))))
-        quick = "".join(f"<div><h3>{n}</h3><ul class=chips>{li}</ul></div>" for n, li in quick if li)
+        codebooks = "".join(
+            f'<li><a href="{b["slug"]}/index.html{"#extra" if b["core"] else ""}">'
+            f'{bdi(b["title"] if not b["core"] else self.title_of(b["slug"]))}</a></li>'
+            for b in sorted(order, key=lambda b: bool(b["core"]))
+            if any(x["kind"] == "extra" for x in b["lessons"]))
 
-        topics = collections.OrderedDict()
-        lists = []
+        def answers(group):
+            return "".join(f'<li><strong>{said(text)}</strong>{"".join(self.lesson_ref(k) for k in keys)}</li>'
+                           for text, _, keys in self.quick(group))
+
+        refs = []
+        for name, pattern in REFERENCES:
+            li = "".join(f'<li>{self.lesson_ref(x["key"])}</li>'
+                         for b in order for x in b["lessons"] if re.search(pattern, x["title"]))
+            if li:
+                refs.append(f'<details><summary>{name}</summary><ul class="links-list">{li}</ul></details>')
+
+        topics, lists = collections.OrderedDict(), collections.OrderedDict()
         for b in order:
             cb = b["slug"].endswith(CODEBOOK)
             topic = b["slug"][:-len(CODEBOOK)] if cb else b["slug"]
             topics.setdefault(topic, self.title_of(topic if topic in self.by_slug else b["slug"]))
-            rows = "".join(
-                f'<li data-code="{int(x["code"])}"><a href="{b["slug"]}/{x["id"]}.html">'
-                f'<span class="q">{x["problem"]}</span><span class="meta">{bdi(x["number"] + ".")} {bdi(x["title"])}</span></a></li>'
+            lists.setdefault(topic, []).extend(
+                f'<li><a href="{x["key"]}.html"><span class="q">{x["problem"]}</span>'
+                f'<span class="meta">{bdi(x["number"] + ".")} {bdi(x["title"])}</span></a></li>'
                 for x in b["lessons"] if x["problem"])
-            lists.append(f'<section class="topic" data-topic="{topic}" data-cb="{int(cb)}">'
-                         f'<h3><a href="{b["slug"]}/index.html">{esc(b["title"])}</a></h3><ul class="probs">{rows}</ul></section>')
         options = "".join(f'<option value="{t}">{esc(n)}</option>' for t, n in topics.items())
-        self.save("work.html", page("سر کار", f"""<main class="wide">
+        problems = "".join(
+            f'<details><summary>{bdi(topics[t])} <span class="meta">{fa(len(li))} مسئله</span></summary>'
+            f'<ul class="probs">{"".join(li)}</ul></details>' for t, li in lists.items() if li)
+        self.save("work.html", page("سر کار", f"""<main class="wide" id="main">
 <h1 class="pt">سر کار</h1>
-<input type="search" id="wk-q" class="bigq" placeholder="مسئله، اسم تابع، یا تکه‌ای از کد" aria-label="جستجو" autocomplete="off" spellcheck="false" dir="auto">
+<input type="search" id="wk-q" class="bigq" placeholder="چی شده؟ یا اسم تابع، یا تکه‌ای از کد" aria-label="جستجو" autocomplete="off" spellcheck="false" dir="auto">
+<div id="wk-found" hidden>
 <p class="filters"><label>موضوع <select id="wk-topic" autocomplete="off"><option value="">همه</option>{options}</select></label>
 <label><input type="checkbox" id="wk-cb" autocomplete="off"> فقط کتاب‌های کد</label>
 <label><input type="checkbox" id="wk-code" autocomplete="off"> فقط درس‌های کددار</label></p>
-<div id="wk-results" class="results" hidden></div>
+<div id="wk-results" class="results"></div>
+</div>
 <div id="wk-lists">
-<section class="quick" aria-label="دم دست">{quick}</section>
-<h2>چه مسئله‌ای داری؟</h2>
-{"".join(lists)}
-<p id="wk-none" class="hint" hidden>با این فیلترها درسی نیست.</p>
+<div class="desk">
+<section aria-labelledby="h-code"><h2 id="h-code">کتاب‌های کد</h2><ul class="chips">{codebooks}</ul></section>
+<section aria-labelledby="h-cheat"><h2 id="h-cheat">برگه‌های تقلب</h2><ul class="chips">{self.cheat_links()}</ul></section>
+<section aria-labelledby="h-star"><h2 id="h-star">ستاره‌دارها</h2><ul class="links-list" id="wk-stars"></ul></section>
+<section aria-labelledby="h-recent"><h2 id="h-recent">آخرین درس‌هایی که باز کردی</h2><ul class="links-list" id="wk-recent"></ul></section>
+</div>
+<div class="desk answers">
+<section aria-labelledby="h-sym"><h2 id="h-sym">چی شده؟</h2><ul>{answers("symptoms")}</ul></section>
+<section aria-labelledby="h-task"><h2 id="h-task">چی می‌خوای بسازی؟</h2><ul>{answers("tasks")}</ul></section>
+</div>
+<section class="folds" aria-labelledby="h-all"><h2 id="h-all">همه‌ی مسئله‌ها، موضوع به موضوع</h2>{problems}</section>
+<section class="folds" aria-labelledby="h-refs"><h2 id="h-refs">مرجع‌ها</h2>{"".join(refs)}</section>
 </div>
 </main>""", active="work", kind="work"))
 
@@ -712,23 +951,35 @@ class Site:
         screen = cheat_css(c["css"], self.theme)
         head = (f'<style media="screen">{screen}</style>\n'
                 f'<style media="print">{original}</style>\n')
-        self.save(f"cheat/{c['slug']}.html", page(c["title"], f"""<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
-<main class="cheat">{c["html"]}</main>""", "../", "review", "cheat", head))
+        self.save(f"cheat/{c['slug']}.html", page(c["title"], f"""<p class="crumbs wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat" id="main">{c["html"]}</main>""", "../", "review", "cheat", head))
+
+    def write_404(self):
+        self.save("404.html", page("صفحه پیدا نشد", """<main class="wide narrow" id="main">
+<h1 class="pt">این صفحه پیدا نشد</h1>
+<p class="lead">شاید آدرس اشتباهه یا این درس جابه‌جا شده.</p>
+<p class="btns"><a class="btn main" href="index.html">برو به خانه</a><button type="button" class="btn" data-search>جستجو</button></p>
+</main>""", kind="404", first=f"<script>{BASE_JS}</script>\n"))
 
     def write_data(self):
         def js(name, value):
             text = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
             return f"{name}={text};\n".replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+        place = {b["slug"]: i for i, b in enumerate(self.work_order())}     # equal results: path order
+        self.index.sort(key=lambda d: (d[0] != "l", place.get(d[1], 0)))
         books = {b["slug"]: {
             "t": b["title"], "cb": int(b["slug"].endswith(CODEBOOK)),
-            "l": [[x["id"], x["number"], x["title"], int(x["code"]), [e[0] for e in x["ex"]]]
-                  for x in b["lessons"]]} for b in self.books}
+            "l": [[x["id"], x["number"], x["title"], int(x["code"]), [e[0] for e in x["ex"]],
+                   KINDS.index(x["kind"])] for x in b["lessons"]],
+            "core": [x["id"] for x in b["core"]]} for b in self.books}
         site = {"books": books, "cheats": {c["slug"]: c["title"] for c in self.cheats},
                 "stages": [[s for s in st if s in self.by_slug] for st in self.stages]}
         self.save("data/site.js", js("window.SITE", site))
-        self.save("data/search.js", js("window.SITE_INDEX", self.index))
+        self.save("data/search.js", js("window.SITE_INDEX", self.index)
+                  + js("window.SITE_QUICK", self.quick("symptoms") + self.quick("tasks"))
+                  + js("window.SITE_SAME", self.plan["synonyms"]))
         for b in self.books:
-            ex = {f'{x["id"]}#{i}': e[1:] for x in b["lessons"] for i, e in enumerate(x["ex"], 1)}
+            ex = {f'{x["id"]}#{i}': [e[1].replace(' href="../', ' href="'), e[2].replace(' href="../', ' href="'), e[3]] for x in b["lessons"] for i, e in enumerate(x["ex"], 1)}
             if ex:
                 self.save(f'data/ex-{b["slug"]}.js',
                           "window.SITE_EX=window.SITE_EX||{};\n" + js(f'SITE_EX["{b["slug"]}"]', ex))
@@ -836,9 +1087,16 @@ def check(site, out):
     for b in site.books:
         source = read_parts(CONTENT / b["file"], lesson)
         found = collections.Counter()
-        built_notes = collections.Counter()
+        built_notes, hidden = collections.Counter(), collections.Counter()
         for meta in b["sections"]:
             name = f"{b['slug']}/{meta['id']}"
+            if name in site.hidden:
+                found += source[meta["id"]]["n"]
+                hidden += source[meta["id"]]["n"]
+                total["hidden"] += 1
+                if (out / f"{name}.html").exists():
+                    errors.append(f"{name}: a hidden lesson is published")
+                continue
             got = read_parts(out / b["slug"] / f"{meta['id']}.html", lesson).get(meta["id"])
             want = source.get(meta["id"])
             if not got or not want:
@@ -857,10 +1115,12 @@ def check(site, out):
                 errors.append(f"{name}: tags differ: +{got['tags'] - want['tags']} -{want['tags'] - got['tags']}"[:600])
             found += got["n"]
             total["lessons"] += 1
+            total[site.kind[name]] += 1
             total["without problem"] += not got["n"]["problem"]
         same(f"{b['slug']} exercises", found["ex"], b["exercises"])
         same(f"{b['slug']} solutions", found["solution"], b["solutions"])
         same(f"{b['slug']} code panels", found["ide"], b["code_panels"])
+        found -= hidden                             # what is really on the site
         total.update(exercises=found["ex"], solutions=found["solution"], panels=found["ide"])
         if b["has_notes"]:
             r = read_parts(out / b["slug"] / "notes.html", lambda t, a, c: "all" if t == "main" else None)["all"]
@@ -880,12 +1140,22 @@ def check(site, out):
 
     # 3. totals of the whole site
     if site.full:
-        for key, name in (("sections", "lessons"), ("exercises", "exercises"), ("solutions", "solutions"),
+        same("manifest totals.sections", total["lessons"] + total["hidden"], site.manifest["totals"]["sections"])
+        for kind in KINDS:
+            gone = sum(site.kind[k] == kind for k in site.hidden)
+            same(f"plan expected.{kind}", total[kind] + gone, site.plan["expected"][kind])
+        for key, name in (("exercises", "exercises"), ("solutions", "solutions"),
                           ("code_panels", "panels"), ("cheatsheets", "cheat sheets")):
             same(f"manifest totals.{key}", total[name], site.manifest["totals"][key])
         same("manifest totals.books", len(site.books), site.manifest["totals"]["books"])
 
-    # 4. links, ids, noindex
+    # 4. links, ids, noindex; the exercises of the review page are linked from the root
+    exercise_links = {m[1] for p in (out / "data").glob("ex-*.js")
+                      for m in re.finditer(r'href=\\"([^"\\]+)', p.read_text(encoding="utf-8"))}
+    for link in sorted(exercise_links):
+        if not (out / link).is_file():
+            errors.append(f"review exercise: broken link {link}")
+    total["links in the text"], total["lists of headings"] = site.names.count, site.toc
     pages = {p.resolve(): Links(p) for p in out.rglob("*.html")}
     for path, info in pages.items():
         name = path.relative_to(out.resolve())

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Python برای Embedded</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/favicon.png" type="image/png">
 <script>(function(d){d.classList.add("js");var t;try{
 if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
 if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
@@ -15,17 +16,20 @@ d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"l
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="../index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها"><a href="../learn.html" aria-current="page">یادگیری</a><a href="../review.html">مرور</a><a href="../work.html">سر کار</a></nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
-<main class="wide">
+<main class="wide narrow" id="main">
+<nav class="crumb" aria-label="مسیر صفحه"><a href="../learn.html#stage6">مرحله‌ی ۶: سمت کامپیوتر</a></nav>
 <h1 class="pt">Python برای Embedded</h1>
-<p><span class="prog" data-book="python"><span class="track"><span></span></span><span class="num"></span></span></p>
+<p class="lead">داده‌ی برد رو با Python می‌خونی، ذخیره می‌کنی و نمودارش رو می‌کشی.</p>
+<p class="meta">سخت‌افزار: کامپیوتر. از درس ۵ به بعد: برد و مبدل USB به سریال</p><p class="start"><span class="prog" data-book="python" ><span class="track"><span></span></span><span class="num"></span></span><a class="btn main" id="continue" data-book="python" href="s1.html">شروع</a></p>
 <p class="links"><a href="notes.html">تله‌ها و قانون‌ها</a></p>
-<ol class="lessons"><li data-lesson="python/s1"><a href="s1.html"><span class="n">۱</span><span>پایه: C در برابر Python</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s2"><a href="s2.html"><span class="n">۲</span><span>رشته‌ها: از متن UART تا عدد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s3"><a href="s3.html"><span class="n">۳</span><span>لیست، tuple و try/except</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s4"><a href="s4.html"><span class="n">۴</span><span>فایل متنی و CSV</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s5"><a href="s5.html"><span class="n">۵</span><span>pyserial: خوندن زنده‌ی برد</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s6"><a href="s6.html"><span class="n">۶</span><span>نمودار، argparse و main</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s7"><a href="s7.html"><span class="n">پ</span><span>پیوست</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol>
+<section class="part" id="part1"><h2>از C به Python</h2><ol class="lessons"><li data-lesson="python/s1"><a href="s1.html"><span class="n">۱</span><span class="t">پایه: C در برابر Python</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s2"><a href="s2.html"><span class="n">۲</span><span class="t">رشته‌ها: از متن UART تا عدد</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s3"><a href="s3.html"><span class="n">۳</span><span class="t">لیست، tuple و try/except</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s4"><a href="s4.html"><span class="n">۴</span><span class="t">فایل متنی و CSV</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></section><section class="part" id="part2"><h2>کار با برد</h2><ol class="lessons"><li data-lesson="python/s5"><a href="s5.html"><span class="n">۵</span><span class="t">pyserial: خوندن زنده‌ی برد</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li><li data-lesson="python/s6"><a href="s6.html"><span class="n">۶</span><span class="t">نمودار، argparse و main</span><span class=has>تمرین</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></section><section class="group"><h2 class="gt">مرجع</h2><section class="part" id="part3"><ol class="lessons"><li data-lesson="python/s7"><a href="s7.html"><span class="n">پ</span><span class="t">پیوست</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg></a></li></ol></section></section>
 </main>
 <script src="../data/site.js"></script>
 <script src="../assets/app.js"></script>

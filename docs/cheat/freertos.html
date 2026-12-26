@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>FreeRTOS CheatSheet</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/favicon.png" type="image/png">
 <script>(function(d){d.classList.add("js");var t;try{
 if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
 if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
@@ -93,14 +94,15 @@ code{white-space:nowrap;font:400 .92em J;font-variant-ligatures:none;color:#7F00
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:7pt}.wave{padding:5pt 9pt 2pt;background:#f6f8fb;border-left:3px solid #9fb2cf;height:100%}.wave svg{display:block;width:100%;max-height:44mm}.wave text{font-family:J;font-variant-ligatures:none}.mc{white-space:pre;font:700 8.4pt/1.5 J;color:#1f2733}.wl{font-size:11px;font-weight:700;fill:#1f2733}.wt{font-size:9px;fill:#6b7482}.wv{font-size:11px;font-weight:700}.big td,.big li,.big p{font-size:9pt!important}.big td{padding:1.7pt 3pt}.big{margin-top:7pt}.col{border:1px solid #cfd7e3;border-top:0}.g>.col{direction:rtl}.g{flex:1}.col .c{border-bottom:0;padding:3pt 6pt 5pt}.col pre{font-size:8pt;line-height:1.43}.bar{padding:1.2pt 7pt}.hd span{font-size:7.6pt}.col pre{font-size:7.7pt;line-height:1.38}.big td,.big li,.big p{font-size:9.7pt!important;line-height:1.65}.big td{padding:2.6pt 3pt}.big li{margin:2.6pt 0}.big h3{font-size:11.5pt}.big .h2{margin-top:12pt}.big pre{font-size:8.6pt;line-height:1.55}.col pre{font-size:7.5pt!important;line-height:1.45!important}</style>
 </head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="../index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
-<p class="crumb wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
-<main class="cheat">
+<p class="crumbs wide screen"><a href="../review.html">مرور</a><button type="button" class="btn" id="print">چاپ</button></p>
+<main class="cheat" id="main">
 <div class="pg"><h1>FreeRTOS CheatSheet <small>۱. اسکلت‌های آماده با CMSIS-RTOS v2. تابع read_temp10 توی بخش ۲ فایل مرجعه</small></h1><div class="g"><div class="col"><div class="hd"><b>ریتم</b><span>دقیق، یا دو کار با هم</span></div><div class="bar" dir="ltr">tempTask</div><div class="c"><pre><b class="k">void</b> <b class="f">StartTempTask</b>(<b class="k">void</b> *argument)
 {
   <i class="c">// before for: survives</i>

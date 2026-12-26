@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>تله‌ها و قانون‌ها | SPI: سریع و همزمان</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/favicon.png" type="image/png">
 <script>(function(d){d.classList.add("js");var t;try{
 if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
 if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
@@ -15,14 +16,15 @@ d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"l
 <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="../index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها"><a href="../learn.html">یادگیری</a><a href="../review.html" aria-current="page">مرور</a><a href="../work.html">سر کار</a></nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
-<main class="wide notes">
-<p class="crumb"><a href="index.html">SPI: سریع و همزمان</a></p>
+<main class="wide narrow notes" id="main">
+<nav class="crumb" aria-label="مسیر صفحه"><a href="../learn.html#stage4">مرحله‌ی ۴: حرف زدن با ماژول‌ها</a><a href="index.html"><bdi dir="rtl">SPI: سریع و همزمان</bdi></a></nav>
 <h1 class="pt">تله‌ها و قانون‌ها</h1>
 <section><h2><a href="sS1.html"><bdi dir="rtl" class="n">S1</bdi> <bdi dir="rtl">خوندن شناسه: اولین تست با ماژول</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>CS پایین، تبادل، CS بالا. این سه قدم دور هر دستور تکرار می‌شن.</p></div></div></section><section><h2><a href="sS2.html"><bdi dir="rtl" class="n">S2</bdi> <bdi dir="rtl">نوشتن رجیستر، با تأیید</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>بین دو دستور CS باید بالا بره. اگه پایین بمونه، ماژول بایت سوم رو ادامه‌ی همون نوشتن می‌فهمه.</p></div></div></section><section><h2><a href="sS7.html"><bdi dir="rtl" class="n">S7</bdi> <bdi dir="rtl">دو دستگاه روی یه SPI</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>اگه سطح اولیه‌ی FLASH_CS رو High نکنی، اول برنامه هر دو با هم جواب می‌دن. توی مدل، به جای <code dir="ltr">0x92</code> عدد <code dir="ltr">0x00</code> اومد. تک‌تک هر کدوم سالمن، با هم نه.</p></div></div></section><section><h2><a href="sC1.html"><bdi dir="rtl" class="n">C1</bdi> <bdi dir="rtl">حافظه‌ی فلش: یادش بمونه</bdi></a></h2><div class="doc"><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>بدون پاک کردن، عدد تازه با قبلی قاطی می‌شه. نوشتن فقط می‌تونه 1 رو 0 کنه، نه برعکس.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>هر نوشتن حداکثر تا آخر یه صفحه‌ی 256 بایتی. رد بشه، اول <strong>همون</strong> صفحه خراب می‌شه.</p></div><div class="trap"><svg viewbox="0 0 16 16"><path d="M8 1.2 15.3 14.6H.7z" fill="#F5C33B" stroke="#A8780A" stroke-linejoin="round" stroke-width=".9"></path><path d="M8 5.6v4.4M8 11.6v1.2" stroke="#4a3300" stroke-width="1.5"></path></svg><p>عمر هر بخش محدوده. توی حلقه‌ی مدام پاک نکن.</p></div></div></section><section><h2><a href="sC4.html"><bdi dir="rtl" class="n">C4</bdi> <bdi dir="rtl">سرعت: کدوم Prescaler؟</bdi></a></h2><div class="doc"><div class="rule"><strong>قانون</strong><p>بزرگ‌ترین سرعتی که هم ماژول و هم سیم تحمل می‌کنن. با سیم بردبورد از Prescaler 16 یا 32 شروع کن و وقتی کار کرد تندترش کن.</p></div></div></section>
 </main>
