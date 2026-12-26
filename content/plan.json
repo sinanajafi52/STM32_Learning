@@ -1,0 +1,2036 @@
+{
+ "stages": [
+  {
+   "title": "زبان و فکر کردن",
+   "goal": "C رو بلدی و رفتار یه دستگاه ساده رو می‌نویسی.",
+   "books": [
+    "c-basics",
+    "pointers-struct",
+    "embedded-patterns",
+    "state-and-editing"
+   ],
+   "project": "state-and-editing/s14"
+  },
+  {
+   "title": "اولین ارتباط با برد",
+   "goal": "برد به دکمه جواب می‌ده، با کامپیوتر حرف می‌زنه و باگش رو با دیباگر پیدا می‌کنی.",
+   "books": [
+    "git",
+    "exti",
+    "uart",
+    "debugging"
+   ],
+   "project": "uart/sC5"
+  },
+  {
+   "title": "اندازه بگیر و حرکت بده",
+   "goal": "سنسور می‌خونی، زمان دقیق داری و موتور می‌چرخونی.",
+   "books": [
+    "adc",
+    "timer",
+    "pwm",
+    "stepper"
+   ],
+   "project": "stepper/s15"
+  },
+  {
+   "title": "حرف زدن با ماژول‌ها",
+   "goal": "سنسور، صفحه و بردهای دیگه رو وصل می‌کنی و درایور می‌نویسی.",
+   "books": [
+    "i2c",
+    "spi",
+    "libraries",
+    "can"
+   ],
+   "project": "can/s12"
+  },
+  {
+   "title": "محصول واقعی",
+   "goal": "چند کار هم‌زمان، بدون قفل شدن، با مصرف کم.",
+   "books": [
+    "advanced-design",
+    "freertos",
+    "watchdog-reset",
+    "low-power"
+   ],
+   "project": "freertos/s13"
+  },
+  {
+   "title": "سمت کامپیوتر",
+   "goal": "داده‌ی برد رو با Python ذخیره و رسم می‌کنی.",
+   "books": [
+    "python"
+   ],
+   "project": "python/s6"
+  }
+ ],
+ "books": {
+  "c-basics": {
+   "outcome": "یه برنامه‌ی کوچیک C رو خودت می‌نویسی و جای باگ‌های معمول رو می‌شناسی.",
+   "hardware": "",
+   "parts": [
+    {
+     "title": "شروع و نوع داده",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "title": "تصمیم و تکرار",
+     "kind": "core",
+     "lessons": [
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "تابع و متغیر",
+     "kind": "core",
+     "lessons": [
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "داده‌های چندتایی",
+     "kind": "core",
+     "lessons": [
+      "s13",
+      "s14",
+      "s15",
+      "s16"
+     ]
+    },
+    {
+     "title": "بیت‌ها",
+     "kind": "core",
+     "lessons": [
+      "s17"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s18"
+     ]
+    }
+   ]
+  },
+  "pointers-struct": {
+   "outcome": "تابع‌هایی می‌نویسی که متغیر اصلی رو عوض می‌کنن، و خط‌های HAL مثل &huart1 برات معنی دارن.",
+   "hardware": "",
+   "parts": [
+    {
+     "title": "اشاره‌گر",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "title": "اشاره‌گر و آرایه",
+     "kind": "core",
+     "lessons": [
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "struct",
+     "kind": "core",
+     "lessons": [
+      "s9",
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "s13",
+      "s14",
+      "s15",
+      "s16",
+      "s17"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s18"
+     ]
+    }
+   ]
+  },
+  "embedded-patterns": {
+   "outcome": "چند کار رو بدون HAL_Delay کنار هم اجرا می‌کنی و یه فشار دکمه رو دقیقاً یه بار می‌شماری.",
+   "hardware": "برد، LED، دکمه، روتاری",
+   "parts": [
+    {
+     "title": "زمان بدون صبر کردن",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "title": "دکمه و ورودی",
+     "kind": "core",
+     "lessons": [
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "ترکیب",
+     "kind": "core",
+     "lessons": [
+      "s13",
+      "s14",
+      "s15"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s16"
+     ]
+    }
+   ]
+  },
+  "state-and-editing": {
+   "outcome": "رفتار یه دستگاه رو با state machine می‌نویسی و منویی می‌سازی که مقدار رو عوض و ذخیره می‌کنه.",
+   "hardware": "برد، LED، دکمه، روتاری",
+   "parts": [
+    {
+     "title": "state machine",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "title": "ویرایش مقدار",
+     "kind": "core",
+     "lessons": [
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s12",
+      "s13"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s14"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s15"
+     ]
+    }
+   ]
+  },
+  "advanced-design": {
+   "outcome": "قبل از نوشتن کد، حالت‌ها و متغیرهای یه دستگاه رو طراحی می‌کنی.",
+   "hardware": "برد، دکمه، روتاری، OLED",
+   "parts": [
+    {
+     "title": "طراحی قبل از کد",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "title": "برنامه‌های بزرگ‌تر",
+     "kind": "core",
+     "lessons": [
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s11"
+     ]
+    }
+   ]
+  },
+  "libraries": {
+   "outcome": "یه کتابخونه‌ی آماده رو بدون به هم ریختن پروژه اضافه می‌کنی و خطاهاش رو می‌شناسی.",
+   "hardware": "RC522 و OLED",
+   "parts": [
+    {
+     "title": "روش کار",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "title": "چهار نمونه‌ی کامل",
+     "kind": "core",
+     "lessons": [
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "title": "مثل یه شرکت",
+     "kind": "core",
+     "lessons": [
+      "s8",
+      "s9",
+      "s10"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s11"
+     ]
+    }
+   ]
+  },
+  "debugging": {
+   "outcome": "باگ رو با دیباگر پیدا می‌کنی، نه با حدس؛ حتی وقتی برنامه HardFault می‌ده.",
+   "hardware": "برد، ST-Link",
+   "parts": [
+    {
+     "title": "روش",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "title": "دیباگر",
+     "kind": "core",
+     "lessons": [
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "title": "وقتی برنامه می‌میره",
+     "kind": "core",
+     "lessons": [
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "بدون نگه‌داشتن برنامه",
+     "kind": "core",
+     "lessons": [
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "کارآگاه واقعی",
+     "kind": "core",
+     "lessons": [
+      "s13",
+      "s14"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sZ1",
+      "sZ2"
+     ]
+    }
+   ]
+  },
+  "git": {
+   "outcome": "پروژه‌ات رو با branch و pull request روی GitHub جلو می‌بری و اشتباه‌ها رو برمی‌گردونی.",
+   "hardware": "",
+   "parts": [
+    {
+     "title": "شروع",
+     "kind": "core",
+     "lessons": [
+      "s0",
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "title": "هر روز",
+     "kind": "core",
+     "lessons": [
+      "s4",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "title": "کار تیمی",
+     "kind": "core",
+     "lessons": [
+      "s7",
+      "s8",
+      "s11"
+     ]
+    },
+    {
+     "title": "مخصوص STM32",
+     "kind": "core",
+     "lessons": [
+      "s9"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "s12"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s10",
+      "s13"
+     ]
+    }
+   ]
+  },
+  "python": {
+   "outcome": "داده‌ی برد رو با Python می‌خونی، ذخیره می‌کنی و نمودارش رو می‌کشی.",
+   "hardware": "کامپیوتر. از درس ۵ به بعد: برد و مبدل USB به سریال",
+   "parts": [
+    {
+     "title": "از C به Python",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "کار با برد",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s7"
+     ]
+    }
+   ]
+  },
+  "exti": {
+   "outcome": "به دکمه و سنسور با وقفه جواب می‌دی، بدون اینکه برنامه منتظر بمونه یا خبری گم بشه.",
+   "hardware": "برد Blue Pill، یه دکمه",
+   "parts": [
+    {
+     "title": "پایه: هسته",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "پایه: ترفندهای روزمره",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9",
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "کتاب کد: زیاد لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s13",
+      "s14",
+      "s15"
+     ]
+    },
+    {
+     "title": "کتاب کد: گاهی لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s16",
+      "s17",
+      "s18",
+      "s19"
+     ]
+    },
+    {
+     "title": "کتاب کد: به‌ندرت لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s20",
+      "s21",
+      "s22"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s25"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s23",
+      "s24"
+     ]
+    }
+   ]
+  },
+  "timer": {
+   "outcome": "کارها رو سر وقت دقیق انجام می‌دی و زمان و فرکانس رو اندازه می‌گیری.",
+   "hardware": "برد، یه دکمه، یه سیم",
+   "parts": [
+    {
+     "title": "پایه: شمارنده و وقفه",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "پایه: خوندن شمارنده",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s10"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5",
+      "sC6",
+      "sC7",
+      "sC8",
+      "sC9",
+      "sC10",
+      "sC11",
+      "sC12",
+      "sC13"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "pwm": {
+   "outcome": "نور، صدا و موتور رو با PWM کنترل می‌کنی.",
+   "hardware": "برد، LED و مقاومت",
+   "parts": [
+    {
+     "title": "پایه: فرکانس و duty",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s9"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC3",
+      "sC4",
+      "sC5",
+      "sC6",
+      "sC7",
+      "sC8",
+      "sC9",
+      "sC10",
+      "sC11"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "adc": {
+   "outcome": "ولتاژ یه سنسور رو می‌خونی، نویزش رو کم می‌کنی و عدد قابل‌اعتماد نشون می‌دی.",
+   "hardware": "برد، پتانسیومتر (برای پروژه‌ی آخر: OLED)",
+   "parts": [
+    {
+     "title": "بخش ۱: ADC چیه؟",
+     "kind": "core",
+     "lessons": [
+      "s1_1",
+      "s1_2",
+      "s1_3",
+      "s1_4"
+     ]
+    },
+    {
+     "title": "بخش ۲: گرفتن عدد: چهار روش",
+     "kind": "core",
+     "lessons": [
+      "s2_1",
+      "s2_2",
+      "s2_3",
+      "s2_4",
+      "s2_5",
+      "s2_6"
+     ]
+    },
+    {
+     "title": "بخش ۳: قابل‌اعتماد کردن عدد",
+     "kind": "core",
+     "lessons": [
+      "s3_1",
+      "s3_2",
+      "s3_3",
+      "s3_4",
+      "s3_5",
+      "s3_6"
+     ]
+    },
+    {
+     "title": "بخش ۴: ترکیب و پروژه",
+     "kind": "core",
+     "lessons": [
+      "s4_1",
+      "s4_2",
+      "s4_3",
+      "s4_4",
+      "s4_5",
+      "s4_6",
+      "s4_7"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s4_8"
+     ]
+    }
+   ]
+  },
+  "adc-codebook": {
+   "outcome": "الگوهای آماده‌ی ADC برای کار، از پرکاربرد تا کم‌کاربرد.",
+   "hardware": "",
+   "parts": [
+    {
+     "title": "بخش ۱: زیاد لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s1_1",
+      "s1_2",
+      "s1_3",
+      "s1_4"
+     ]
+    },
+    {
+     "title": "بخش ۲: گاهی لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s2_1",
+      "s2_2",
+      "s2_3"
+     ]
+    },
+    {
+     "title": "بخش ۳: به‌ندرت لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s3_1",
+      "s3_2"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s4_1",
+      "s4_2",
+      "s4_3"
+     ]
+    }
+   ]
+  },
+  "stepper": {
+   "outcome": "یه موتور استپر رو امن راه می‌ندازی و دقیقاً به اندازه‌ی لازم می‌چرخونی.",
+   "hardware": "موتور 17HS4401، درایور DRV8825، منبع تغذیه‌ی جدا",
+   "parts": [
+    {
+     "title": "پایه: موتور و درایور",
+     "kind": "core",
+     "lessons": [
+      "s0",
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "عددها و تنظیم",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "title": "کد: از یه چرخش ساده تا شتاب نرم",
+     "kind": "core",
+     "lessons": [
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "جمع‌بندی و عیب‌یابی",
+     "kind": "core",
+     "lessons": [
+      "s10",
+      "s11"
+     ]
+    },
+    {
+     "title": "دقیق‌تر: سرعت، قدم، و هر دو با هم",
+     "kind": "core",
+     "lessons": [
+      "s12",
+      "s13",
+      "s14",
+      "s15"
+     ]
+    },
+    {
+     "title": "پیوست",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2"
+     ]
+    }
+   ]
+  },
+  "uart": {
+   "outcome": "برد با کامپیوتر حرف می‌زنه، دستور می‌گیره و هیچ حرفی گم نمی‌شه.",
+   "hardware": "برد، مبدل USB به سریال",
+   "parts": [
+    {
+     "title": "Polling: بفرست و منتظر بمون",
+     "kind": "core",
+     "lessons": [
+      "sA0",
+      "sA1",
+      "sA2",
+      "sA3",
+      "sA4",
+      "sA5"
+     ]
+    },
+    {
+     "title": "Interrupt: کارت رو بکن، خبرت می‌کنم",
+     "kind": "core",
+     "lessons": [
+      "sB0",
+      "sB1",
+      "sB2",
+      "sB3",
+      "sB4",
+      "sB5",
+      "sB6",
+      "sB7"
+     ]
+    },
+    {
+     "title": "DMA: کل پیام، یه خبر",
+     "kind": "core",
+     "lessons": [
+      "sC0",
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5"
+     ]
+    },
+    {
+     "title": "پیوست",
+     "kind": "reference",
+     "lessons": [
+      "sZ1",
+      "sZ2"
+     ]
+    }
+   ]
+  },
+  "uart-codebook": {
+   "outcome": "الگوهای آماده‌ی UART برای کار، از پرکاربرد تا کم‌کاربرد.",
+   "hardware": "",
+   "parts": [
+    {
+     "title": "زیاد لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "گاهی لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s9",
+      "s10",
+      "s11"
+     ]
+    },
+    {
+     "title": "به‌ندرت لازم می‌شه",
+     "kind": "extra",
+     "lessons": [
+      "s12",
+      "s13"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "sZ1",
+      "sZ2"
+     ]
+    }
+   ]
+  },
+  "i2c": {
+   "outcome": "با یه سنسور و یه صفحه روی دو سیم حرف می‌زنی و درایورش رو خودت می‌نویسی.",
+   "hardware": "صفحه‌ی OLED، سنسور MPU6050",
+   "parts": [
+    {
+     "title": "پایه: باس و اولین حرف‌ها",
+     "kind": "core",
+     "lessons": [
+      "sI0",
+      "sI1",
+      "sI2",
+      "sI3"
+     ]
+    },
+    {
+     "title": "پایه: سنسورها",
+     "kind": "core",
+     "lessons": [
+      "sI4",
+      "sI5",
+      "sI6",
+      "sI7",
+      "sI8"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "sI9",
+      "sI10"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "spi": {
+   "outcome": "با ماژول‌های سریع حرف می‌زنی و درایورشون رو توی فایل خودش می‌ذاری.",
+   "hardware": "ماژول RC522",
+   "parts": [
+    {
+     "title": "پایه: چهار سیم و اولین تبادل",
+     "kind": "core",
+     "lessons": [
+      "sS0",
+      "sS1",
+      "sS2",
+      "sS3",
+      "sS4"
+     ]
+    },
+    {
+     "title": "پایه: داده‌ی بیشتر",
+     "kind": "core",
+     "lessons": [
+      "sS5",
+      "sS6"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "sS7",
+      "sS8",
+      "sS9"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "can": {
+   "outcome": "دو برد مثل یه ماشین واقعی با هم پیام رد و بدل می‌کنن.",
+   "hardware": "یه برد برای شروع (Loopback). برای دو نود: دو برد و دو ماژول SN65HVD230",
+   "parts": [
+    {
+     "title": "پایه: از صفر تا اولین پیام",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "پایه: مثل یه باس واقعی",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "کاربرد واقعی",
+     "kind": "core",
+     "lessons": [
+      "s10",
+      "s11",
+      "s12"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5",
+      "sC6",
+      "sC7",
+      "sC8"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "freertos": {
+   "outcome": "چند task کنار هم کار می‌کنن و بدون دعوا به هم داده می‌دن.",
+   "hardware": "برد، مبدل USB به سریال",
+   "parts": [
+    {
+     "title": "پایه: taskها",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "title": "پایه: حرف زدن taskها با هم",
+     "kind": "core",
+     "lessons": [
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "مرور",
+     "kind": "core",
+     "lessons": [
+      "s9",
+      "s10"
+     ]
+    },
+    {
+     "title": "کاربرد واقعی",
+     "kind": "core",
+     "lessons": [
+      "s11",
+      "s12",
+      "s13"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3",
+      "sC4",
+      "sC5",
+      "sC6",
+      "sC7"
+     ]
+    },
+    {
+     "title": "پیوست‌ها",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
+  },
+  "watchdog-reset": {
+   "outcome": "دستگاه از قفل شدن خودش بیرون میاد و می‌گه چرا ریست شده.",
+   "hardware": "برد، مبدل USB به سریال",
+   "parts": [
+    {
+     "title": "watchdog",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "title": "چرا ریست شد؟",
+     "kind": "core",
+     "lessons": [
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "تمرین روی برد",
+     "kind": "core",
+     "lessons": [
+      "s10",
+      "s11"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "s12"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s9"
+     ]
+    }
+   ]
+  },
+  "low-power": {
+   "outcome": "دستگاه وقتی بی‌کاره می‌خوابه و سر وقت بیدار می‌شه.",
+   "hardware": "برد، یه دکمه",
+   "parts": [
+    {
+     "title": "سه حالت خواب",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "title": "خواب توی برنامه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s6",
+      "s7",
+      "s8",
+      "s9"
+     ]
+    },
+    {
+     "title": "تمرین روی برد",
+     "kind": "core",
+     "lessons": [
+      "s10"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "s11",
+      "s12"
+     ]
+    }
+   ]
+  }
+ },
+ "symptoms": [
+  {
+   "text": "برنامه گیر کرده یا هنگ کرده",
+   "also": [
+    "قفل کرد",
+    "فریز شد",
+    "هیچ کاری نمی‌کنه",
+    "وایساده"
+   ],
+   "lessons": [
+    "debugging/s9",
+    "debugging/s7",
+    "exti/s7"
+   ]
+  },
+  {
+   "text": "HardFault می‌ده",
+   "also": [
+    "hard fault",
+    "برنامه می‌میره",
+    "کرش می‌کنه",
+    "crash"
+   ],
+   "lessons": [
+    "debugging/s7",
+    "debugging/s8"
+   ]
+  },
+  {
+   "text": "یه فشار دکمه چند بار حساب می‌شه",
+   "also": [
+    "دکمه می‌لرزه",
+    "دو بار می‌شماره",
+    "bounce",
+    "debounce"
+   ],
+   "lessons": [
+    "embedded-patterns/s11",
+    "exti/s5"
+   ]
+  },
+  {
+   "text": "callback وقفه نمیاد",
+   "also": [
+    "وقفه کار نمی‌کنه",
+    "interrupt نمیاد"
+   ],
+   "lessons": [
+    "exti/s8",
+    "debugging/s6"
+   ]
+  },
+  {
+   "text": "HAL_Delay توی وقفه برنامه رو قفل می‌کنه",
+   "also": [
+    "delay در callback"
+   ],
+   "lessons": [
+    "exti/s7",
+    "debugging/s9"
+   ]
+  },
+  {
+   "text": "ترمینال هیچی نشون نمی‌ده",
+   "also": [
+    "printf کار نمی‌کنه",
+    "متن نمیاد",
+    "سریال خالیه"
+   ],
+   "lessons": [
+    "uart/sZ1",
+    "uart/sA3"
+   ]
+  },
+  {
+   "text": "ترمینال حرف‌های عجیب نشون می‌ده",
+   "also": [
+    "حروف درهم",
+    "baud اشتباه",
+    "خط‌خطی"
+   ],
+   "lessons": [
+    "uart/sZ1",
+    "debugging/s11"
+   ]
+  },
+  {
+   "text": "بعضی حرف‌های UART گم می‌شن",
+   "also": [
+    "کاراکتر جا می‌افته",
+    "overrun",
+    "ORE"
+   ],
+   "lessons": [
+    "uart/sB6",
+    "uart/sB5"
+   ]
+  },
+  {
+   "text": "جواب ماژول تیکه‌تیکه میاد",
+   "also": [
+    "پیام نصفه",
+    "دستور AT",
+    "timeout ماژول"
+   ],
+   "lessons": [
+    "uart-codebook/s7",
+    "uart/sC2"
+   ]
+  },
+  {
+   "text": "عدد سنسور می‌لرزه",
+   "also": [
+    "نویز ADC",
+    "عدد ثابت نیست",
+    "پرش مقدار"
+   ],
+   "lessons": [
+    "adc/s3_1",
+    "adc/s3_2",
+    "adc/s3_3"
+   ]
+  },
+  {
+   "text": "خروجی مدام روشن و خاموش می‌شه",
+   "also": [
+    "رله می‌پره",
+    "hysteresis",
+    "لب مرز"
+   ],
+   "lessons": [
+    "adc/s3_5"
+   ]
+  },
+  {
+   "text": "تایمر نمی‌شمره یا دیر و زود می‌شه",
+   "also": [
+    "timer کار نمی‌کنه"
+   ],
+   "lessons": [
+    "timer/sA3",
+    "timer/s1"
+   ]
+  },
+  {
+   "text": "PWM روی پین نیست",
+   "also": [
+    "LED با PWM روشن نمی‌شه",
+    "خروجی pwm ندارم"
+   ],
+   "lessons": [
+    "pwm/sA3",
+    "pwm/s2"
+   ]
+  },
+  {
+   "text": "I2C جواب نمی‌ده",
+   "also": [
+    "آدرس پیدا نمی‌شه",
+    "HAL_ERROR در i2c",
+    "اسکنر خالی"
+   ],
+   "lessons": [
+    "i2c/sA3",
+    "i2c/sI1",
+    "i2c/sI8"
+   ]
+  },
+  {
+   "text": "باس I2C گیر کرده",
+   "also": [
+    "SDA پایین مونده",
+    "HAL_BUSY"
+   ],
+   "lessons": [
+    "i2c/sI8"
+   ]
+  },
+  {
+   "text": "SPI فقط 0x00 یا 0xFF می‌ده",
+   "also": [
+    "شناسه‌ی اشتباه",
+    "ماژول spi جواب نمی‌ده"
+   ],
+   "lessons": [
+    "spi/sA3",
+    "spi/sS1"
+   ]
+  },
+  {
+   "text": "پیام CAN نمی‌رسه",
+   "also": [
+    "can کار نمی‌کنه",
+    "bus off"
+   ],
+   "lessons": [
+    "can/sA3",
+    "can/s8"
+   ]
+  },
+  {
+   "text": "موتور استپر می‌لرزه ولی نمی‌چرخه",
+   "also": [
+    "قدم گم می‌کنه",
+    "استپر صدا می‌ده"
+   ],
+   "lessons": [
+    "stepper/s11",
+    "stepper/s9"
+   ]
+  },
+  {
+   "text": "درایور یا موتور داغ می‌کنه",
+   "also": [
+    "جریان زیاد",
+    "VREF"
+   ],
+   "lessons": [
+    "stepper/s4",
+    "stepper/s2"
+   ]
+  },
+  {
+   "text": "متغیر خودبه‌خود عوض می‌شه",
+   "also": [
+    "مقدار خراب می‌شه",
+    "buffer overflow"
+   ],
+   "lessons": [
+    "debugging/s5"
+   ]
+  },
+  {
+   "text": "توی Debug کار می‌کنه، توی Release نه",
+   "also": [
+    "volatile",
+    "بهینه‌سازی"
+   ],
+   "lessons": [
+    "debugging/s12",
+    "exti/s4"
+   ]
+  },
+  {
+   "text": "جواب تقسیم یا درصد صفر می‌شه",
+   "also": [
+    "تقسیم صحیح",
+    "اعشار ندارم"
+   ],
+   "lessons": [
+    "c-basics/s4",
+    "debugging/s13"
+   ]
+  },
+  {
+   "text": "عدد از سقفش رد می‌شه و خراب می‌شه",
+   "also": [
+    "overflow",
+    "سرریز",
+    "۲۵۵ به ۰"
+   ],
+   "lessons": [
+    "c-basics/s3"
+   ]
+  },
+  {
+   "text": "مقایسه‌ی دو رشته کار نمی‌کنه",
+   "also": [
+    "strcmp",
+    "دستور شناخته نمی‌شه"
+   ],
+   "lessons": [
+    "c-basics/s14",
+    "debugging/s13"
+   ]
+  },
+  {
+   "text": "دستگاه خودش ریست می‌شه",
+   "also": [
+    "چرا ریست شد",
+    "watchdog reset"
+   ],
+   "lessons": [
+    "watchdog-reset/s6",
+    "watchdog-reset/s9"
+   ]
+  },
+  {
+   "text": "یه task بی‌صدا می‌ایسته",
+   "also": [
+    "stack overflow",
+    "freertos قفل"
+   ],
+   "lessons": [
+    "freertos/sA3",
+    "freertos/sC1"
+   ]
+  },
+  {
+   "text": "متن چند task قاطی می‌شه",
+   "also": [
+    "printf در rtos",
+    "mutex"
+   ],
+   "lessons": [
+    "freertos/s7"
+   ]
+  },
+  {
+   "text": "از خواب بیدار نمی‌شه",
+   "also": [
+    "stop mode",
+    "بعد از بیدار شدن کند شده"
+   ],
+   "lessons": [
+    "low-power/s8",
+    "low-power/s3"
+   ]
+  },
+  {
+   "text": "دیباگر به برد وصل نمی‌شه",
+   "also": [
+    "st-link",
+    "swd",
+    "target not found"
+   ],
+   "lessons": [
+    "debugging/s12"
+   ]
+  },
+  {
+   "text": "خطای build نمی‌فهمم",
+   "also": [
+    "undefined reference",
+    "error کامپایلر",
+    "warning"
+   ],
+   "lessons": [
+    "debugging/s2",
+    "libraries/s3"
+   ]
+  },
+  {
+   "text": "کدم بعد از Generate Code پاک شد",
+   "also": [
+    "user code",
+    "cubemx پاک کرد"
+   ],
+   "lessons": [
+    "embedded-patterns/s1"
+   ]
+  },
+  {
+   "text": "push رد شد یا conflict دارم",
+   "also": [
+    "git error",
+    "merge conflict"
+   ],
+   "lessons": [
+    "git/s10",
+    "git/s11"
+   ]
+  }
+ ],
+ "tasks": [
+  {
+   "text": "گرفتن دستور از ترمینال",
+   "lessons": [
+    "uart/sB4",
+    "uart/sC5"
+   ]
+  },
+  {
+   "text": "چاپ عدد و متن با printf",
+   "lessons": [
+    "uart/sA3"
+   ]
+  },
+  {
+   "text": "گرفتن پیام با طول نامعلوم با DMA",
+   "lessons": [
+    "uart/sC2"
+   ]
+  },
+  {
+   "text": "بافر حلقوی آماده",
+   "lessons": [
+    "uart-codebook/s5"
+   ]
+  },
+  {
+   "text": "پروتکل با checksum بین دو برد",
+   "lessons": [
+    "uart-codebook/s8"
+   ]
+  },
+  {
+   "text": "چند کار زمان‌دار بدون HAL_Delay",
+   "lessons": [
+    "embedded-patterns/s3",
+    "embedded-patterns/s4"
+   ]
+  },
+  {
+   "text": "تشخیص فشار کوتاه، طولانی و دوبار کلیک",
+   "lessons": [
+    "exti/s13"
+   ]
+  },
+  {
+   "text": "خوندن روتاری انکودر",
+   "lessons": [
+    "embedded-patterns/s14",
+    "exti/s18",
+    "timer/sC8"
+   ]
+  },
+  {
+   "text": "state machine برای یه دستگاه",
+   "lessons": [
+    "state-and-editing/s2",
+    "state-and-editing/s4"
+   ]
+  },
+  {
+   "text": "منو با ویرایش و ذخیره",
+   "lessons": [
+    "state-and-editing/s13",
+    "advanced-design/s8"
+   ]
+  },
+  {
+   "text": "خوندن چند سنسور آنالوگ با DMA",
+   "lessons": [
+    "adc/s4_2"
+   ]
+  },
+  {
+   "text": "نمونه‌برداری با فاصله‌ی دقیق",
+   "lessons": [
+    "adc-codebook/s1_1"
+   ]
+  },
+  {
+   "text": "خوندن دما با NTC",
+   "lessons": [
+    "adc-codebook/s2_2"
+   ]
+  },
+  {
+   "text": "اندازه‌گیری ولتاژ باتری",
+   "lessons": [
+    "adc/s4_5"
+   ]
+  },
+  {
+   "text": "اندازه گرفتن زمان اجرای کد",
+   "lessons": [
+    "timer/s6",
+    "debugging/s11"
+   ]
+  },
+  {
+   "text": "تأخیر میکروثانیه‌ای",
+   "lessons": [
+    "timer/s5"
+   ]
+  },
+  {
+   "text": "اندازه گرفتن فرکانس یه سیگنال",
+   "lessons": [
+    "timer/s10"
+   ]
+  },
+  {
+   "text": "کنترل نور LED",
+   "lessons": [
+    "pwm/s2",
+    "pwm/s4"
+   ]
+  },
+  {
+   "text": "کنترل سروو",
+   "lessons": [
+    "pwm/sC3"
+   ]
+  },
+  {
+   "text": "کنترل موتور DC",
+   "lessons": [
+    "pwm/sC4"
+   ]
+  },
+  {
+   "text": "چرخوندن استپر به تعداد دقیق قدم",
+   "lessons": [
+    "stepper/s13",
+    "stepper/s15"
+   ]
+  },
+  {
+   "text": "پیدا کردن آدرس I2C یه ماژول",
+   "lessons": [
+    "i2c/sI1"
+   ]
+  },
+  {
+   "text": "خوندن رجیسترهای یه سنسور",
+   "lessons": [
+    "i2c/sI4",
+    "i2c/sI6"
+   ]
+  },
+  {
+   "text": "نوشتن درایور توی فایل خودش",
+   "lessons": [
+    "i2c/sI9",
+    "spi/sS8"
+   ]
+  },
+  {
+   "text": "ذخیره‌ی تنظیمات توی EEPROM یا فلش",
+   "lessons": [
+    "i2c/sC1",
+    "spi/sC1"
+   ]
+  },
+  {
+   "text": "اضافه کردن کتابخونه‌ی OLED",
+   "lessons": [
+    "libraries/s5",
+    "libraries/s6"
+   ]
+  },
+  {
+   "text": "فرستادن و گرفتن پیام CAN",
+   "lessons": [
+    "can/s3",
+    "can/s4"
+   ]
+  },
+  {
+   "text": "گذاشتن چند مقدار توی یه فریم CAN",
+   "lessons": [
+    "can/s10"
+   ]
+  },
+  {
+   "text": "فرستادن داده از وقفه به task",
+   "lessons": [
+    "freertos/s6"
+   ]
+  },
+  {
+   "text": "راه انداختن watchdog",
+   "lessons": [
+    "watchdog-reset/s3",
+    "watchdog-reset/s4"
+   ]
+  },
+  {
+   "text": "خوابوندن برد و بیدار کردنش با دکمه",
+   "lessons": [
+    "low-power/s3",
+    "low-power/s9"
+   ]
+  },
+  {
+   "text": "ذخیره‌ی داده‌ی برد توی فایل با Python",
+   "lessons": [
+    "python/s5",
+    "python/s6"
+   ]
+  },
+  {
+   "text": "گزارش HardFault از UART",
+   "lessons": [
+    "debugging/s8"
+   ]
+  },
+  {
+   "text": "برگردوندن یه commit اشتباه",
+   "lessons": [
+    "git/s6"
+   ]
+  }
+ ],
+ "synonyms": [
+  [
+   "هنگ",
+   "قفل",
+   "فریز",
+   "گیر",
+   "یخ",
+   "freeze",
+   "hang"
+  ],
+  [
+   "دکمه",
+   "کلید",
+   "button",
+   "شستی"
+  ],
+  [
+   "وقفه",
+   "interrupt",
+   "اینتراپت",
+   "isr"
+  ],
+  [
+   "تایمر",
+   "timer"
+  ],
+  [
+   "بافر",
+   "buffer"
+  ],
+  [
+   "حلقوی",
+   "ring",
+   "circular"
+  ],
+  [
+   "سنسور",
+   "حسگر",
+   "sensor"
+  ],
+  [
+   "نویز",
+   "لرزش",
+   "noise"
+  ],
+  [
+   "میانگین",
+   "average",
+   "متوسط"
+  ],
+  [
+   "موتور",
+   "motor"
+  ],
+  [
+   "استپر",
+   "stepper"
+  ],
+  [
+   "ترمینال",
+   "terminal",
+   "سریال",
+   "serial",
+   "putty"
+  ],
+  [
+   "چاپ",
+   "printf",
+   "print"
+  ],
+  [
+   "دیباگر",
+   "debugger",
+   "دیباگ",
+   "debug"
+  ],
+  [
+   "کرش",
+   "crash",
+   "hardfault"
+  ],
+  [
+   "ریست",
+   "reset",
+   "ری‌استارت"
+  ],
+  [
+   "خواب",
+   "sleep",
+   "کم‌مصرف"
+  ],
+  [
+   "تأخیر",
+   "تاخیر",
+   "delay",
+   "مکث"
+  ],
+  [
+   "رشته",
+   "string",
+   "متن"
+  ],
+  [
+   "اشاره‌گر",
+   "pointer",
+   "پوینتر"
+  ],
+  [
+   "آرایه",
+   "array"
+  ],
+  [
+   "تابع",
+   "function",
+   "فانکشن"
+  ],
+  [
+   "کتابخونه",
+   "کتابخانه",
+   "library"
+  ],
+  [
+   "صفحه",
+   "نمایشگر",
+   "oled",
+   "display"
+  ],
+  [
+   "درایور",
+   "driver"
+  ],
+  [
+   "صف",
+   "queue"
+  ],
+  [
+   "دما",
+   "temperature",
+   "حرارت"
+  ],
+  [
+   "ولتاژ",
+   "voltage"
+  ],
+  [
+   "سرعت",
+   "speed"
+  ],
+  [
+   "خطا",
+   "error",
+   "ارور"
+  ],
+  [
+   "حافظه",
+   "memory"
+  ],
+  [
+   "ذخیره",
+   "save"
+  ]
+ ],
+ "book_names_in_text": {
+  "فایل ۱": "c-basics",
+  "فایل ۲": "pointers-struct",
+  "فایل ۳": "embedded-patterns",
+  "فایل ۴": "state-and-editing",
+  "فایل ۵": "advanced-design",
+  "فایل ۶": "libraries",
+  "ADC Reference": "adc",
+  "ADC Codebook": "adc-codebook",
+  "UART Reference": "uart",
+  "UART Codebook": "uart-codebook",
+  "Timer Reference": "timer",
+  "PWM Reference": "pwm",
+  "Stepper Reference": "stepper",
+  "EXTI Reference": "exti",
+  "I2C Reference": "i2c",
+  "SPI Reference": "spi",
+  "CAN Reference": "can",
+  "FreeRTOS Reference": "freertos"
+ },
+ "hidden": [
+  "adc-codebook/s4_3"
+ ],
+ "expected": {
+  "core": 266,
+  "extra": 82,
+  "reference": 44
+ }
+}

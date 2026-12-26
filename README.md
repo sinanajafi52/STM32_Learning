@@ -5,9 +5,10 @@ Open `docs/index.html` with a double click. No server or internet is needed.
 
 | Path | What it is |
 |---|---|
-| `content/` | The books, cheat sheets, fonts and `manifest.json`. The build only reads them. |
+| `content/` | The books, cheat sheets, fonts, `manifest.json` and `plan.json`. The build only reads them. |
+| `content/plan.json` | The learning path and all teaching text that is not in the books. |
 | `build.py` | Reads `content/` and writes `docs/`. |
-| `src/` | The CSS and JavaScript of the site itself. |
+| `src/` | The CSS, JavaScript and icon of the site itself. |
 | `docs/` | The generated site. Do not edit it: every build replaces the whole folder. |
 
 ## Build
@@ -28,35 +29,59 @@ For a quick preview of some books, give their slugs. The rest is left out of `do
 python3 build.py --only uart,uart-codebook
 ```
 
-The build compares the result with `manifest.json` and with the source files:
+The build stops at once if `plan.json` does not fit the books: a lesson that is
+missing or listed twice, an unknown lesson, or counts that differ from `expected`.
+Then it compares the result with `manifest.json` and with the source files:
 number of lessons, exercises, solutions, panels and cheat sheets, the text of
 every lesson and code line, and all links. If anything differs, it prints the
 differences, stops, and leaves the old `docs/` as it was.
+
+## plan.json
+
+| Key | What it does |
+|---|---|
+| `stages` | Title, goal, books and final project of each stage, in order. |
+| `books` | Outcome, hardware and parts of each book. Every lesson is in one part. |
+| `symptoms`, `tasks` | The lists on the work page and the "quick answer" of the search. `also` holds other words for the same symptom. |
+| `synonyms` | Words that the search treats as the same. |
+| `book_names_in_text` | Names in the lesson text that become links, for example "فایل ۱، بخش ۳". |
+| `hidden` | Lessons that are not published. |
+| `expected` | Number of lessons of each kind, hidden ones included. |
+
+A part has a `kind`:
+
+- `core`: on the learning path. Only these count for progress, "continue" and next/previous.
+- `extra`: in the closed group "فقط وقتی لازم شد" on the book page.
+- `reference`: in the group "مرجع".
 
 ## Add a book
 
 1. Put the HTML file in `content/`, for example `content/24-usb.html`. It needs
    the same structure as the other books: each lesson is a
    `<section class="sec" id="...">`.
-2. In `content/manifest.json`, add an entry to `books`:
+2. In `content/manifest.json`, add an entry to `books`, with every lesson in the
+   order of the file, and update `totals` at the end:
 
    ```json
    {
      "order": 24, "group": "Communication", "slug": "usb",
-     "file": "24-usb.html", "title": "USB", "stage": 4,
+     "file": "24-usb.html", "title": "USB",
      "exercises": 10, "solutions": 10, "code_panels": 25,
      "sections": [{"id": "s1", "number": "۱", "title": "..."}]
    }
    ```
+3. In `content/plan.json`, add an entry to `books`, add the slug to the `books`
+   of one stage, and update `expected`:
 
-   - `sections` lists every lesson, in the order of the file.
-   - `stage` is optional: the stage (1 to 6) of the learning path. The book goes
-     to the end of that stage. Without it, the book gets a new last stage. To
-     choose the exact place, edit `STAGES` at the top of `build.py`.
-   - A slug that ends in `-codebook` stays outside the path and is listed with
-     the codebooks.
-3. Update `totals` at the end of `manifest.json`.
-4. Run `python3 build.py`. If a number is wrong, the message shows both numbers.
+   ```json
+   "usb": {
+     "outcome": "...", "hardware": "...",
+     "parts": [{"title": "...", "kind": "core", "lessons": ["s1"]}]
+   }
+   ```
+
+   A slug that ends in `-codebook` goes in no stage. It is listed with the codebooks.
+4. Run `python3 build.py`. If something is wrong, the message says what.
 
 A new cheat sheet works the same way: add the file, an entry in `cheatsheets`,
 and update `totals`. Give it the slug of its book to link the two.
@@ -69,6 +94,21 @@ If a book prints part of an answer after its solution block, list the lesson in
 
 ## Progress and marks
 
-They are saved in the browser's `localStorage`, so each browser and device has
-its own. Clearing the browser's data removes them.
-The double-clicked site and a published copy also have separate progress.
+They are saved in the browser's `localStorage` under keys that start with
+`stm32.`, so each browser and device has its own. Clearing the browser's data
+removes them. The double-clicked site and a published copy also have separate
+progress.
+
+To move progress, use the two buttons at the bottom of the home page: save the
+file on one device and open it on the other. Opening a file adds to the progress
+that is already there; it does not replace it.
+
+Review: a known exercise returns after 3, 7, 21, then 60 days. An exercise marked
+"دوباره ببینم" returns the next day and starts again at 3. The numbers are in
+`STEPS` and `PER_DAY` in `src/app.js`.
+
+## Publish on GitHub Pages
+
+In Settings, Pages, choose the branch and the folder `/docs`. With the folder
+`/ (root)` the site is at `.../docs/`, the books in `content/` are published too,
+and the site's own 404 page is not used.

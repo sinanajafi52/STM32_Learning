@@ -16,16 +16,31 @@
     return el;
   }
 
-  /* ---------- storage: {"uart/sA1": time} and {"uart/sA1#1": time} */
+  /* ---------- storage, all under "stm32.*"
+     learned, stars, recent: {"uart/sA1": time}
+     due: {"uart/sA1#1": [day it is due, times known in a row, time of the answer]}
+     day: {d: today, n: exercises done in today's review}
+     again: {"uart/sA1#1": time}, from an older version of the site; read, not written */
   function read(key) {
-    try { return JSON.parse(localStorage.getItem("stm32." + key)) || {}; } catch (e) { return {}; }
+    try {
+      var v = JSON.parse(localStorage.getItem("stm32." + key));
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+  }
+  function write(key, data, quiet) {
+    try { localStorage.setItem("stm32." + key, JSON.stringify(data)); return true; }
+    catch (e) { if (!quiet) alert("مرورگر اجازه‌ی ذخیره نمی‌ده؛ علامت‌ها نمی‌مونن."); return false; }
   }
   function change(key, id, on) {
     var data = read(key);
     if (on) data[id] = Date.now(); else delete data[id];
-    try { localStorage.setItem("stm32." + key, JSON.stringify(data)); }
-    catch (e) { alert("مرورگر اجازه‌ی ذخیره نمی‌ده؛ علامت‌ها نمی‌مونن."); }
+    return write(key, data);
   }
+  function newest(key) {
+    var data = read(key);
+    return Object.keys(data).filter(known).sort(function (a, b) { return data[b] - data[a]; });
+  }
+  function known(k) { var p = k.split("/"); return !!lessonOf(p[0], p[1]); }
   function lessonOf(slug, id) {
     return SITE.books[slug] && SITE.books[slug].l.find(function (x) { return x[0] === id; });
   }
@@ -52,12 +67,14 @@
   themeLabel();
 
   /* ---------- progress */
-  function keys(slug) { return SITE.books[slug].l.map(function (x) { return slug + "/" + x[0]; }); }
+  /* progress counts the core lessons only */
+  function keys(slug) { return SITE.books[slug].core.map(function (id) { return slug + "/" + id; }); }
+  function flat(lists) { return [].concat.apply([], lists); }
   function showProgress() {
     var done = read("learned");
     all(".prog").forEach(function (p) {
       var list = p.dataset.book ? keys(p.dataset.book)
-        : [].concat.apply([], SITE.stages[p.dataset.stage - 1].map(keys));
+        : flat(SITE.stages[p.dataset.stage - 1].map(keys));
       p.hidden = !list.length;
       var n = list.filter(function (k) { return done[k]; }).length;
       p.querySelector(".track span").style.width = (list.length ? 100 * n / list.length : 0) + "%";
@@ -71,12 +88,58 @@
   }
 
   /* next lesson: the first one not learned after the latest one marked, else the first of all */
-  function nextLesson() {
-    var done = read("learned"), last = -1, time = 0;
-    var path = [].concat.apply([], [].concat.apply([], SITE.stages).map(keys));
+  function nextLesson(path, done) {
+    var last = -1, time = 0;
     path.forEach(function (k, i) { if (done[k] > time) { time = done[k]; last = i; } });
     var open = function (k) { return !done[k]; };
     return path.slice(last + 1).find(open) || path.find(open);
+  }
+
+  /* ---------- review: known exercises come back after 3, 7, 21, then 60 days */
+  var STEPS = [3, 7, 21, 60], PER_DAY = 5;
+  function today() {
+    var d = new Date();
+    return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  }
+  function exercises(slug) {                               /* of the learned lessons */
+    var learned = read("learned"), out = [];
+    Object.keys(learned).sort(function (a, b) { return learned[a] - learned[b]; }).forEach(function (k) {
+      var p = k.split("/"), les = lessonOf(p[0], p[1]);
+      if (les && (!slug || slug === p[0])) les[4].forEach(function (t, i) { out.push(k + "#" + (i + 1)); });
+    });
+    return out;
+  }
+  function dueNow() {                                      /* late ones first, then new ones */
+    var due = read("due"), again = read("again"), now = today();
+    function rank(k) { return due[k] ? due[k][0] : again[k] ? 0 : Infinity; }
+    return exercises().map(function (k, i) { return { k: k, i: i, r: rank(k) }; })
+      .filter(function (x) { return x.r <= now || x.r === Infinity; })
+      .sort(function (a, b) { return a.r === b.r ? a.i - b.i : a.r < b.r ? -1 : 1; })
+      .map(function (x) { return x.k; });
+  }
+  function doneToday() { var d = read("day"); return d.d === today() ? d.n || 0 : 0; }
+  function todayList() { return dueNow().slice(0, Math.max(0, PER_DAY - doneToday())); }
+  function answer(key, knew, counts) {
+    var due = read("due"), old = due[key], now = today();
+    if (knew && old && old[0] > now) return;               /* asked again before its day: no change */
+    var times = knew ? (old ? old[1] : 0) : 0;
+    due[key] = [now + (knew ? STEPS[Math.min(times, STEPS.length - 1)] : 1), knew ? times + 1 : 0, Date.now()];
+    if (counts) write("day", { d: now, n: doneToday() + 1 }, true);
+    write("due", due);
+    if (read("again")[key]) change("again", key, false);
+  }
+  function whenNext() {
+    var due = read("due"), days = exercises().filter(function (k) { return due[k]; }).map(function (k) { return due[k][0] - today(); });
+    var n = days.length ? Math.min.apply(null, days) : 0;
+    return n < 1 ? (days.length ? " بقیه از فردا." : "") : n === 1 ? " تمرین بعدی فرداست." : " تمرین بعدی " + fa(n) + " روز دیگه‌ست.";
+  }
+  function todayText() {
+    var n = todayList().length;
+    if (n) return fa(n) + " تمرین برای امروز داری.";
+    if (doneToday()) return "مرور امروز تموم شد." + whenNext();
+    if (exercises().length) return "امروز چیزی برای مرور نداری." + whenNext();
+    return Object.keys(read("learned")).length ? "درس‌هایی که یاد گرفتی تمرینی برای مرور ندارن."
+      : "بعد از اولین «یاد گرفتم»، تمرین‌های اون درس اینجا میان.";
   }
 
   /* ---------- buttons inside the content */
@@ -120,15 +183,17 @@
   function reveal() {
     if (PAGE === "work") return;
     var parts = decodeURIComponent(location.hash.slice(1)).split("."), el = parts[0] && $(parts[0]);
+    var fold = el && el.closest("details");
+    if (fold && !fold.open) { fold.open = true; el.scrollIntoView(); }
     if (!el || !el.closest(".doc,.cheat") || el.matches(".sec")) return;
-    var sol = el.closest(".solution"), more = el.closest(".more");
+    var sol = el.closest(".solution"), more = el.closest(".more"), heading = /^H[23]$/.test(el.tagName);
     if (more) sol = more.previousElementSibling;
     if (sol) toggleSolution(sol.previousElementSibling, true);
     if (parts[1]) el = all(".ln", el)[parts[1] - 1] || el;
     all(".hit-line,.hit-box").forEach(function (x) { x.classList.remove("hit-line", "hit-box"); });
-    el.classList.add(el.matches("svg,pre,.ide") ? "hit-box" : "hit-line");
+    if (!heading) el.classList.add(el.matches("svg,pre,.ide") ? "hit-box" : "hit-line");
     var box = el.getBoundingClientRect();
-    window.scrollTo(0, window.scrollY + box.top - window.innerHeight * .3);
+    window.scrollTo(0, window.scrollY + box.top - (heading ? 80 : window.innerHeight * .3));
   }
   window.addEventListener("hashchange", reveal);
 
@@ -147,23 +212,91 @@
     for (var i = 0; i < s.length; i++) out += normChar(s[i]);
     return out;
   }
-  function tokens(q) { return norm(q).split(/\s+/).filter(Boolean); }
+  /* small words say nothing about the problem */
+  var SMALL = {};
+  ("می نمی شه رو چرا میشه شد شده و از به که با یه این اون در تو توی برای هم را یا تا من است هست چی چه چطور چطوری " +
+    "کرد کرده کردن کن میکنه میده میخوام the a an of in to is").split(" ").forEach(function (w) { SMALL[w] = true; });
+  function tokens(q) {
+    var list = norm(q).replace(/(^|\s)(ن?می)\s+(?=[\u0600-\u06ff])/g, "$1$2").split(/\s+/)
+      .map(function (t) { return t.replace(/^[؟?!،؛:"«»]+|[؟?!،؛:"«»]+$/g, ""); }).filter(Boolean);
+    var main = list.filter(function (t) { return !SMALL[t]; });
+    return main.length ? main : list;
+  }
 
-  var docs = null;
+  /* How well a word matches at one place in a text, 0 to 1. "هنگ" is not in "هماهنگ". */
+  var ENDS = {};
+  "ها های هاش هام هایی هاست ه ی یه ای ش ت م ن رو مون تون شون ست".split(" ").forEach(function (w) { ENDS[w] = true; });
+  function script(c) { return !c ? "" : /[0-9a-z]/.test(c) ? "en" : /[\u0620-\u065f\u066e-\u06ef]/.test(c) ? "fa" : ""; }
+  function placeQuality(text, i, tok) {
+    var a = script(tok[0]), z = script(tok[tok.length - 1]), end = i + tok.length, q = 1, j;
+    if (a && script(text[i - 1]) === a) {
+      for (j = i; script(text[j - 1]) === a; j--);
+      if (a === "en") { if (tok.length < 3) return 0; q = .2; }
+      else if (/^ن?می$/.test(text.slice(j, i))) q = .3;   /* می‌لرزه for لرزه, but also می‌گیره for گیر */
+      else return 0;
+    }
+    if (z && script(text[end]) === z) {
+      for (j = end; script(text[j]) === z; j++);
+      var rest = text.slice(end, j);
+      q *= z === "fa" ? (ENDS[rest] ? .95 : .4) : /^\d+$/.test(rest) && !/\d$/.test(tok) ? .9 : .5;
+    }
+    return q;
+  }
+  function quality(text, tok) {
+    var best = 0;
+    for (var i = text.indexOf(tok); i >= 0 && best < 1; i = text.indexOf(tok, i + 1)) best = Math.max(best, placeQuality(text, i, tok));
+    return best;
+  }
+  /* each word of the question with its synonyms: [[word, 1], [synonym, .75], ...] */
+  function wordsOf(q) {
+    return tokens(q).map(function (t) {
+      var out = [[t, 1]];
+      same.forEach(function (list) {
+        if (!list.some(function (w) { return t === w || (t.indexOf(w) === 0 && ENDS[t.slice(w.length)]); })) return;
+        list.forEach(function (w) { if (w !== t) out.push([w, .75]); });
+      });
+      return out;
+    });
+  }
+  function match(text, group) {
+    var best = 0;
+    for (var i = 0; i < group.length; i++) {
+      if (best < group[i][1]) best = Math.max(best, group[i][1] * quality(text, group[i][0]));
+    }
+    return best;
+  }
+  function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
+  /* a word that is in few places says more */
+  function rarity(rows, n) {
+    return function (g, i) {
+      return Math.log(1 + n / (1 + rows.filter(function (r) { return r[i] >= .4; }).length));
+    };
+  }
+
+  var docs = null, byKey = {}, quick = [], same = [];
   function buildIndex() {
     if (docs) return;
+    same = window.SITE_SAME.map(function (list) { return list.map(norm); });
+    quick = window.SITE_QUICK.map(function (e) {
+      return { text: e[0], keys: e[2], main: norm(e[0]), also: e[1].map(norm) };
+    });
     docs = window.SITE_INDEX.map(function (d) {
       var isLesson = d[0] === "l", les = isLesson && lessonOf(d[1], d[2]);
-      var title = isLesson ? les[2] : SITE.cheats[d[1]];
-      var blocks = [["t", "", title]].concat(d[3]);
-      return {
+      var title = isLesson ? les[2] : SITE.cheats[d[1]], first = null;
+      var doc = {
         book: isLesson ? SITE.books[d[1]].t : "برگه‌ی تقلب", title: title, number: isLesson ? les[1] : "",
-        slug: d[1], cb: isLesson && SITE.books[d[1]].cb, code: !isLesson || les[3],
+        slug: d[1], cb: isLesson && SITE.books[d[1]].cb, code: !isLesson || les[3], core: isLesson && les[5] === 0,
         topic: d[1].replace(/-codebook$/, ""),
         url: isLesson ? d[1] + "/" + d[2] + ".html" : "cheat/" + d[1] + ".html",
         bookNorm: norm(isLesson ? SITE.books[d[1]].t + " " + les[1] : ""),
-        blocks: blocks.map(function (b) { return { kind: b[0], at: b[1], raw: b[2], text: norm(b[2]) }; })
+        blocks: [["t", "", title]].concat(d[3]).map(function (b) {
+          var panel = b[0] === "c" && b[1].indexOf(".") > 0 && b[1].split(".")[0];
+          if (panel && !first) first = panel;
+          return { kind: b[0], at: b[1], raw: b[2], text: norm(b[2]), first: !!panel && panel === first };
+        })
       };
+      if (isLesson) byKey[d[1] + "/" + d[2]] = doc;
+      return doc;
     });
     Object.keys(SITE.books).forEach(function (slug) {
       var b = SITE.books[slug];
@@ -173,46 +306,69 @@
       });
     });
   }
-  /* title, then problem, then text, then code */
-  var TIER = { t: 4, p: 3, x: 2, r: 2, c: 1 };
-  function wordStart(text, tok) {
-    for (var i = text.indexOf(tok); i >= 0; i = text.indexOf(tok, i + 1)) {
-      if (i === 0 || !/[0-9a-z\u0600-\u06ff]/.test(text[i - 1])) return true;
-    }
-    return false;
-  }
-  function find(q, pass) {
-    var toks = tokens(q), phrase = toks.join(" "), out = [];
-    if (!toks.length) return out;
-    docs.forEach(function (d, order) {
-      if (pass && !pass(d)) return;
-      var full = [], best = toks.map(function () { return null; });
-      d.blocks.forEach(function (b) {
-        var hits = 0;
-        toks.forEach(function (t, i) {
-          if (b.text.indexOf(t) < 0) return;
-          hits++;
-          if (!best[i] || TIER[b.kind] > TIER[best[i].kind]) best[i] = b;
-        });
-        if (hits === toks.length) {
-          var s = TIER[b.kind] * 1000 + (toks.length > 1 && b.text.indexOf(phrase) >= 0 ? 300 : 0)
-            + (toks.every(function (t) { return wordStart(b.text, t); }) ? 200 : 0);
-          full.push({ b: b, s: s });
-        }
+
+  /* symptoms and tasks of plan.json, best match first */
+  function findQuick(words, phrase, pass) {
+    var rows = quick.map(function (e) {
+      return words.map(function (g) {
+        return Math.max(match(e.main, g), .85 * Math.max.apply(null, [0].concat(e.also.map(function (a) { return match(a, g); }))));
       });
-      if (full.length) {
-        full.sort(function (x, y) { return y.s - x.s; });
-        out.push({ d: d, order: order, s: full[0].s + Math.min(full.length, 50), lines: full.map(function (f) { return f.b; }) });
-        return;
-      }
-      /* the words are spread over the lesson; the book's name may give some of them */
-      var found = best.filter(Boolean);
-      if (!found.length || !toks.every(function (t, i) { return best[i] || d.bookNorm.indexOf(t) >= 0; })) return;
-      var low = Math.min.apply(null, found.map(function (b) { return TIER[b.kind]; }));
-      out.push({ d: d, order: order, s: low * 1000 - 500 + 10 * found.length,
-        lines: found.filter(function (b, i) { return found.indexOf(b) === i; }) });
     });
-    return out.sort(function (a, b) { return b.s - a.s || a.order - b.order; });
+    var idf = words.map(rarity(rows, quick.length)), total = sum(idf), out = [];
+    quick.forEach(function (e, n) {
+      var score = sum(rows[n].map(function (q, i) { return q * idf[i]; })) / total;
+      var keys = e.keys.filter(function (k) { return !pass || pass(byKey[k]); });
+      if (score < .5 || !keys.length) return;
+      if ([e.main].concat(e.also).some(function (a) { return a.indexOf(phrase) >= 0; })) score += .2;
+      out.push({ e: e, keys: keys, s: score, n: n });
+    });
+    return out.sort(function (a, b) { return b.s - a.s || a.n - b.n; }).slice(0, 4);
+  }
+
+  /* title, then problem, then text, then code */
+  var TIER = { t: 10, p: 6, r: 3.2, x: 3, c: 2 };
+  function find(words, phrase, pass) {
+    var list = docs.filter(function (d) { return !pass || pass(d); });
+    var hits = list.map(function (d, order) {
+      var best = words.map(function () { return 0; }), value = best.slice(), first = best.slice(), lines = [];
+      d.blocks.forEach(function (b) {
+        var any = false, q = words.map(function (g, i) {
+          var m = match(b.text, g);
+          if (m) any = true;
+          if (m > best[i]) best[i] = m;
+          if (m * TIER[b.kind] > value[i]) value[i] = m * TIER[b.kind];
+          if (b.first && m > first[i]) first[i] = m;
+          return m;
+        });
+        if (any) lines.push({ b: b, q: q });
+      });
+      words.forEach(function (g, i) {
+        if (best[i]) return;
+        best[i] = match(d.bookNorm, g);
+        value[i] = best[i] * 2;
+      });
+      return { d: d, order: order, best: best, value: value, first: first, lines: lines };
+    });
+    var idf = words.map(rarity(hits.map(function (h) { return h.best; }), list.length)), total = sum(idf);
+    var code = words.map(function (g) { return /[a-z]/.test(g[0][0]); });
+    hits.forEach(function (h) {
+      function weigh(q) { return sum(q.map(function (x, i) { return x * idf[i]; })) / total; }
+      h.cover = weigh(h.best.map(function (q) { return q > 0 ? 1 : 0; }));
+      h.s = weigh(h.value);
+      h.lines.forEach(function (l) {
+        l.s = weigh(l.q) * TIER[l.b.kind] + (words.length > 1 && l.b.text.indexOf(phrase) >= 0 ? 5 : 0);
+      });
+      h.lines.sort(function (a, b) { return b.s - a.s; });
+      if (words.length > 1 && h.lines[0]) h.s += h.lines[0].s;             /* the words stand together */
+      /* a main lesson that is about this function comes before lessons that mention it */
+      if (h.d.core) h.s += 5 * weigh(h.first.map(function (q, i) { return code[i] && q >= .4 ? q : 0; }));
+    });
+    hits = hits.filter(function (h) { return h.lines.length && h.cover >= .5; });
+    var full = hits.filter(function (h) { return h.cover > .999; });
+    if (full.length >= 3) hits = full;
+    return hits.sort(function (a, b) {
+      return (b.cover > .999) - (a.cover > .999) || b.s * b.cover - a.s * a.cover || a.order - b.order;
+    });
   }
 
   /* the original line, with the matches marked and long lines shortened */
@@ -226,6 +382,7 @@
     var first = raw.length;
     toks.forEach(function (t) {
       for (var j = text.indexOf(t); j >= 0; j = text.indexOf(t, j + t.length)) {
+        if (!placeQuality(text, j, t)) continue;
         first = Math.min(first, pos[j]);
         for (var m = pos[j]; m <= pos[j + t.length - 1]; m++) on[m] = true;
       }
@@ -246,29 +403,50 @@
     return el;
   }
 
+  function lessonLink(k) {
+    var p = k.split("/"), les = lessonOf(p[0], p[1]), a = make("a");
+    a.href = ROOT + k + ".html";
+    a.append(bdi(SITE.books[p[0]].t.split(":")[0]), ": ", bdi(les[2]));
+    return a;
+  }
   function showResults(box, q, pass, max) {
     box.textContent = "";
-    var toks = tokens(q);
-    if (!toks.length) return;
-    var list = find(q, pass), limit = max || 40;
-    box.append(make("p", "meta", list.length ? fa(list.length) + " نتیجه" : "چیزی پیدا نشد."));
+    var words = wordsOf(q), phrase = norm(q.trim());
+    if (!words.length) return;
+    var toks = flat(words).map(function (w) { return w[0]; });
+    var fast = findQuick(words, phrase, pass), list = find(words, phrase, pass), limit = max || 30;
+    if (fast.length) {
+      var group = make("section", "fast");
+      group.append(make("h3", "", "جواب سریع"));
+      fast.forEach(function (f) {
+        var item = make("div", "ans"), name = make("strong");
+        name.append(marked(f.e.text, toks));
+        item.append(name);
+        f.keys.forEach(function (k) { item.append(lessonLink(k)); });
+        group.append(item);
+      });
+      box.append(group);
+    }
+    if (!list.length) { box.append(make("p", "meta", fast.length ? "نتیجه‌ی دیگه‌ای نیست." : "چیزی پیدا نشد. یه کلمه‌ی کوتاه‌تر رو امتحان کن.")); return; }
+    var head3 = make("h3", "", "درس‌ها و برگه‌ها ");
+    head3.append(make("span", "meta", fa(list.length) + " نتیجه"));
+    box.append(head3);
     list.slice(0, limit).forEach(function (r) {
       var item = make("div", "res"), head = make("a");
       head.href = ROOT + r.d.url;
       if (r.d.number) head.append(bdi(r.d.number + "."), " ");
       head.append(marked(r.d.title, toks), make("small", "", r.d.book));
       item.append(head);
-      var lines = r.lines.filter(function (b) { return b.kind !== "t"; }), seen = {}, shown = 0;
-      lines.forEach(function (b) {
-        if (shown === 3 || seen[b.raw]) return;
+      var seen = {}, shown = 0;
+      r.lines.forEach(function (l) {
+        var b = l.b;
+        if (b.kind === "t" || shown === 2 || seen[b.raw]) return;
         seen[b.raw] = true; shown++;
         var a = make("a", "line" + (b.kind === "c" ? " code" : ""));
         a.href = ROOT + r.d.url + (b.at ? "#" + b.at : "");
         a.append(marked(b.raw, toks, b.kind === "c"));
         item.append(a);
       });
-      if (lines[0] && lines[0].at) head.href += "#" + lines[0].at;
-      if (r.lines[0].kind === "t") head.href = ROOT + r.d.url;
       box.append(item);
     });
     if (list.length > limit) {
@@ -338,6 +516,7 @@
     dlg.querySelector("input").select();
   }
   $("find").onclick = openSearch;
+  all("[data-search]").forEach(function (b) { b.onclick = openSearch; });
   document.addEventListener("keydown", function (e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || (e.key !== "/" && e.code !== "Slash")) return;
     if (e.target.closest && e.target.closest("input,textarea,select")) return;
@@ -346,152 +525,209 @@
   });
 
   /* ---------- pages */
+  function goOn(path) {                                    /* the main button of home and of a book */
+    var a = $("continue"), done = read("learned"), k = nextLesson(path, done);
+    if (!k) return null;
+    a.textContent = path.some(function (x) { return done[x]; }) ? "ادامه بده" : "شروع";
+    a.href = ROOT + k + ".html";
+    return k;
+  }
   function home() {
-    var k = nextLesson(), a = $("continue"), label = $("next-label");
-    if (!k) { label.textContent = "همه‌ی درس‌ها رو یاد گرفتی."; a.textContent = "مرور کن"; a.href = "review.html"; return; }
-    var p = k.split("/"), les = lessonOf(p[0], p[1]);
+    var k = goOn(flat(flat(SITE.stages).map(keys))), label = $("next-label"), a = $("continue"), box = $("today");
     label.textContent = "";
-    label.append(bdi(les[1] + "."), " ", bdi(les[2]));
-    label.prepend(make("small", "", SITE.books[p[0]].t));
-    a.href = k + ".html";
+    if (!k) { label.textContent = "همه‌ی درس‌های مسیر رو یاد گرفتی."; a.textContent = "مرور کن"; a.href = "review.html"; }
+    else {
+      var p = k.split("/"), les = lessonOf(p[0], p[1]);
+      label.append(make("small", "", SITE.books[p[0]].t), bdi(les[1] + "."), " ", bdi(les[2]));
+    }
+    box.textContent = todayText() + " ";
+    if (todayList().length) { var go = make("a", "", "شروع مرور"); go.href = "review.html#start"; box.append(go); }
+  }
+
+  /* progress as a file */
+  var MOVED = ["learned", "stars", "recent", "due", "day", "again"];
+  function exportFile() {
+    var data = {}, a = make("a"), d = new Date();
+    MOVED.forEach(function (k) { data[k] = read(k); });
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "stm32", version: 1, data: data }, null, 1)], { type: "application/json" }));
+    a.download = "stm32-progress-" + [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(function (n) { return ("0" + n).slice(-2 - 2 * (n > 99)); }).join("-") + ".json";
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+    $("move-msg").textContent = "فایل پیشرفت ذخیره شد.";
+  }
+  /* joins the file with what is here: nothing is lost, and the newer answer wins */
+  function importText(text) {
+    var file = JSON.parse(text), num = function (n) { return typeof n === "number" && isFinite(n); };
+    if (!file || file.app !== "stm32" || !file.data) throw new Error("not our file");
+    var ready = MOVED.map(function (key) {
+      var here = read(key), there = file.data[key];
+      if (!there || typeof there !== "object") return [key, here];
+      if (key === "day") {
+        if (num(there.d) && num(there.n) && (!(here.d >= there.d) || (here.d === there.d && here.n < there.n))) here = { d: there.d, n: there.n };
+        return [key, here];
+      }
+      Object.keys(there).forEach(function (id) {
+        var v = there[id], old = here[id];
+        if (!/^[\w-]+\/\w+(#\d+)?$/.test(id)) return;
+        if (key === "due") { if (Array.isArray(v) && v.length === 3 && v.every(num) && (!old || v[2] > old[2])) here[id] = v; }
+        else if (num(v) && !(old >= v)) here[id] = v;
+      });
+      return [key, here];
+    });
+    return ready.every(function (x) { return write(x[0], x[1]); });
+  }
+  function moving() {
+    var input = $("import-file"), msg = $("move-msg");
+    $("export").onclick = exportFile;
+    $("import").onclick = function () { input.click(); };
+    input.onchange = function () {
+      var f = input.files[0], r = new FileReader();
+      if (!f) return;
+      r.onload = function () {
+        try {
+          if (importText(r.result)) msg.textContent = "پیشرفت اضافه شد: " + fa(Object.keys(read("learned")).length) + " درس یاد گرفته.";
+        } catch (e) { msg.textContent = "این فایلِ پیشرفتِ این سایت نیست. چیزی عوض نشد."; }
+        input.value = "";
+        start();
+      };
+      r.onerror = function () { msg.textContent = "فایل باز نشد."; };
+      r.readAsText(f);
+    };
   }
 
   function lessonPage() {
-    var b = $("learned"), id = b.dataset.lesson;
+    var b = $("learned"), off = $("unlearn"), star = $("star"), id = b.dataset.lesson, next = b.dataset.next, label = b.textContent;
     function show() {
-      var on = !!read("learned")[id];
-      b.setAttribute("aria-pressed", on);
-      b.textContent = on ? "یاد گرفتم ✓" : "یاد گرفتم";
-      b.title = on ? "برای برداشتن علامت دوباره بزن" : "";
+      var on = !!read("learned")[id], starred = !!read("stars")[id];
+      b.textContent = !on ? label : next ? "درس بعدی" : "یاد گرفتی";
+      b.disabled = on && !next;
+      off.hidden = !on;
+      star.setAttribute("aria-pressed", starred);
+      star.querySelector("span").textContent = starred ? "ستاره‌دار" : "ستاره";
       showProgress();
     }
-    b.onclick = function () { change("learned", id, !read("learned")[id]); show(); };
+    b.onclick = function () {
+      if (!read("learned")[id] && !change("learned", id, true)) return;
+      if (next) location.href = next; else { show(); off.focus(); }
+    };
+    off.onclick = function () { change("learned", id, false); show(); b.focus(); };
+    star.onclick = function () { change("stars", id, !read("stars")[id]); show(); };
     b.refresh = show;
     show();
+    var recent = read("recent");
+    recent[id] = Date.now();
+    Object.keys(recent).sort(function (x, y) { return recent[y] - recent[x]; }).slice(20).forEach(function (k) { delete recent[k]; });
+    write("recent", recent, true);
     /* bring the current lesson into view in the side list */
     var side = $("lessons"), cur = side.querySelector("[aria-current]");
     if (cur) side.scrollTop = cur.offsetTop - side.clientHeight / 2;
   }
 
+  /* one exercise with its hidden solution and the two answers */
+  function exerciseCard(box, key, answered) {
+    var m = key.match(/^(.+)\/(.+)#(\d+)$/), les = lessonOf(m[1], m[2]);
+    box.dataset.key = key;
+    load("ex-" + m[1] + ".js").then(function () {
+      if (box.dataset.key !== key) return;
+      var data = window.SITE_EX[m[1]][m[2] + "#" + m[3]], a = make("a"), from = make("p", "from"), doc = make("div", "doc");
+      box.textContent = "";
+      a.append(bdi(SITE.books[m[1]].t), "، ", bdi(les[1] + "."), " ", bdi(les[2]));
+      a.href = m[1] + "/" + m[2] + ".html";
+      from.append(a);
+      doc.innerHTML = data[0];                             /* our own generated files */
+      doc.append(make("p", "hint ask", data[1] ? "اول خودت حلش کن، بعد راه‌حل رو باز کن." : "خودت حلش کن. این تمرین توی کتاب راه‌حل جدا نداره."));
+      if (data[1]) {
+        if (data[2]) doc.append(make("p", "hint", "این راه‌حل برای چند تمرین پشت سر همه."));
+        var btn = make("button", "solbtn", "نمایش راه‌حل");
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        doc.append(btn);
+        doc.insertAdjacentHTML("beforeend", data[1]);
+      }
+      var row = make("div", "answer"), yes = make("button", "btn", "بلد بودم"), no = make("button", "btn", "دوباره ببینم");
+      yes.type = no.type = "button";
+      yes.onclick = function () { answered(true); };
+      no.onclick = function () { answered(false); };
+      row.append(yes, no);
+      box.append(from, doc, row);
+    }, function () { box.textContent = "فایل تمرین‌ها باز نشد."; });
+  }
+
   function review() {
-    var card = $("rv-card"), select = $("rv-book"), seen = {}, current = null;
-    function pool() {
-      var out = [];
-      Object.keys(read("learned")).forEach(function (k) {
-        var p = k.split("/"), les = lessonOf(p[0], p[1]);
-        if (!les || (select.value && select.value !== p[0])) return;
-        les[4].forEach(function (t, i) { out.push(k + "#" + (i + 1)); });
+    var card = $("rv-card"), any = $("rv-any"), select = $("rv-book"), go = $("rv-start"), seen = {}, last = null, running = false;
+    function clear(box) { box.textContent = ""; delete box.dataset.key; }
+    function head() {
+      var n = todayList().length;
+      $("rv-today").textContent = running && n ? "تمرین " + fa(doneToday() + 1) + " از " + fa(doneToday() + n) : todayText();
+      go.hidden = !n || running;
+      var all = exercises(select.value).length;
+      $("rv-count").textContent = all ? fa(all) + " تمرین از درس‌هایی که یاد گرفتی" : "";
+    }
+    function nextToday() {
+      var key = todayList()[0];
+      running = !!key;
+      head();
+      if (!key) { clear(card); return; }
+      exerciseCard(card, key, function (knew) {
+        answer(key, knew, true);
+        nextToday();
+        $("today-box").scrollIntoView();
+        card.focus({ preventScroll: true });
       });
-      return out;
     }
-    function count() {
-      var n = pool().length;
-      $("rv-count").textContent = n ? fa(n) + " تمرین از درس‌هایی که یاد گرفتی" : "";
-      return n;
-    }
-    function titleOf(key) {
-      var m = key.match(/^(.+)\/(.+)#(\d+)$/), les = m && lessonOf(m[1], m[2]);
-      return les && les[4][m[3] - 1] && { slug: m[1], id: m[2], n: m[3], les: les, title: les[4][m[3] - 1] };
-    }
-    function show(key) {
-      var x = titleOf(key);
-      current = key;
-      load("ex-" + x.slug + ".js").then(function () {
-        if (current !== key) return;
-        var data = window.SITE_EX[x.slug][x.id + "#" + x.n];
-        card.textContent = "";
-        var from = make("p", "crumb"), a = make("a");
-        a.append(bdi(SITE.books[x.slug].t), "، ", bdi(x.les[1] + "."), " ", bdi(x.les[2]));
-        a.href = x.slug + "/" + x.id + ".html";
-        from.append(a);
-        var doc = make("div", "doc");
-        doc.innerHTML = data[0];                         /* our own generated files */
-        if (data[1]) {
-          if (data[2]) doc.append(make("p", "hint", "این راه‌حل برای چند تمرین پشت سر همه."));
-          var btn = make("button", "solbtn", "نمایش راه‌حل");
-          btn.type = "button";
-          btn.setAttribute("aria-expanded", "false");
-          doc.append(btn);
-          doc.insertAdjacentHTML("beforeend", data[1]);
-        } else doc.append(make("p", "hint", "این تمرین توی کتاب راه‌حل جدا نداره."));
-        var row = make("div", "answer"), yes = make("button", "btn", "بلد بودم"), no = make("button", "btn", "دوباره ببینم");
-        yes.type = no.type = "button";
-        yes.onclick = function () { change("again", key, false); next(); };
-        no.onclick = function () { change("again", key, true); next(); };
-        row.append(yes, no);
-        card.append(from, doc, row);
-      }, function () { card.textContent = "فایل تمرین‌ها باز نشد."; });
-    }
-    function next() {
-      again();
-      var list = pool();
-      current = null;
+    function random() {
+      var list = exercises(select.value);
+      clear(any);
       if (!list.length) {
-        card.textContent = "";
-        var p = make("p", "hint", Object.keys(read("learned")).length
-          ? "درس‌هایی که یاد گرفتی اینجا تمرینی ندارن. " : "هنوز هیچ درسی رو «یاد گرفتم» نزدی. "), a = make("a", "", "برو به یادگیری");
-        a.href = "learn.html";
-        p.append(a);
-        card.append(p);
+        any.append(make("p", "hint", Object.keys(read("learned")).length
+          ? "درس‌هایی که یاد گرفتی اینجا تمرینی ندارن." : "هنوز هیچ درسی رو «یاد گرفتم» نزدی."));
         return;
       }
       var fresh = list.filter(function (k) { return !seen[k]; });
       if (!fresh.length) {                                /* all seen: start again, but not with the last one */
-        var last = seen.last;
         seen = {};
         fresh = list.filter(function (k) { return k !== last || list.length === 1; });
       }
-      var key = fresh[Math.floor(Math.random() * fresh.length)];
+      var key = last = fresh[Math.floor(Math.random() * fresh.length)];
       seen[key] = true;
-      seen.last = key;
       $("rv-next").textContent = "یکی دیگه";
-      show(key);
-    }
-    function again() {
-      var box = $("again"), data = read("again");
-      box.textContent = "";
-      Object.keys(data).sort(function (a, b) { return data[b] - data[a]; }).forEach(function (key) {
-        var x = titleOf(key);
-        if (!x) return;
-        var li = make("li"), a = make("a", "", x.title), go = make("button", "btn", "تمرین کن"), off = make("button", "btn", "بردار");
-        a.href = x.slug + "/" + x.id + ".html";
-        go.type = off.type = "button";
-        go.onclick = function () { show(key); $("h-ex").scrollIntoView(); };
-        off.onclick = function () { change("again", key, false); again(); };
-        var where = make("span", "meta");
-        where.append(bdi(SITE.books[x.slug].t), "، ", bdi(x.les[2]));
-        li.append(a, where, go, off);
-        box.append(li);
+      exerciseCard(any, key, function (knew) {
+        answer(key, knew, false);
+        if (card.dataset.key === key) nextToday(); else head();
+        random();
+        $("h-ex").scrollIntoView();
+        any.focus({ preventScroll: true });
       });
-      if (!box.children.length) box.append(make("li", "meta", "چیزی اینجا نیست."));
     }
-    $("rv-next").onclick = next;
-    select.onchange = function () { count(); if (current || card.children.length) next(); };
-    count();
-    again();
-    review.refresh = function () { count(); again(); };
+    go.onclick = nextToday;
+    $("rv-next").onclick = random;
+    select.onchange = function () { head(); if (any.dataset.key || any.children.length) random(); };
+    review.refresh = head;
+    if (location.hash === "#start") nextToday(); else head();
   }
 
   function work() {
+    function shelf(id, key, max, empty) {
+      var box = $(id), list = newest(key).slice(0, max);
+      box.textContent = "";
+      list.forEach(function (k) { var li = make("li"); li.append(lessonLink(k)); box.append(li); });
+      if (!list.length) box.append(make("li", "meta", empty));
+    }
+    work.refresh = function () {
+      shelf("wk-stars", "stars", 100, "روی «ستاره» بالای هر درس بزن تا اینجا بیاد.");
+      shelf("wk-recent", "recent", 6, "هنوز درسی باز نکردی.");
+    };
     var q = $("wk-q"), topic = $("wk-topic"), cb = $("wk-cb"), code = $("wk-code"), box = $("wk-results"), timer;
     function pass(d) {
       return (!topic.value || d.topic === topic.value) && (!cb.checked || d.cb) && (!code.checked || d.code);
     }
     function update() {
-      var on = !!q.value.trim(), any = false;
-      box.hidden = !on;
+      var on = !!q.value.trim();
+      $("wk-found").hidden = !on;
       $("wk-lists").hidden = on;
-      if (on) return search(box, q.value, pass);
-      all(".topic").forEach(function (s) {
-        var ok = (!topic.value || s.dataset.topic === topic.value) && (!cb.checked || s.dataset.cb === "1"), n = 0;
-        all("li", s).forEach(function (li) {
-          li.hidden = !ok || (code.checked && li.dataset.code !== "1");
-          if (!li.hidden) n++;
-        });
-        s.hidden = !n;
-        any = any || n > 0;
-      });
-      $("wk-none").hidden = any;
+      if (on) search(box, q.value, pass);
     }
     function changed() {                                  /* the address keeps the search for Back and bookmarks */
       var p = new URLSearchParams();
@@ -519,9 +755,15 @@
   function start() {
     showProgress();
     if (PAGE === "home") home();
+    if (PAGE === "book" && $("continue") && !goOn(keys($("continue").dataset.book))) {
+      $("continue").textContent = "تموم شد، برو به مسیر";
+      $("continue").href = "../learn.html";
+    }
     if ($("learned") && $("learned").refresh) $("learned").refresh();
     if (review.refresh) review.refresh();
+    if (work.refresh) work.refresh();
   }
+  if (PAGE === "home") moving();
   if (PAGE === "lesson") lessonPage();
   if (PAGE === "review") review();
   if (PAGE === "work") work();

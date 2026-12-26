@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>یادگیری STM32</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/favicon.png" type="image/png">
 <script>(function(d){d.classList.add("js");var t;try{
 if(location.protocol==="file:"){var s=sessionStorage,n=+s.getItem("stm32.try")||0;
 if(localStorage.getItem("stm32.ok"))s.removeItem("stm32.try");
@@ -15,22 +16,23 @@ d.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"l
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="index.html" dir="ltr">STM32</a>
 <nav aria-label="بخش‌ها"><a href="learn.html">یادگیری</a><a href="review.html">مرور</a><a href="work.html">سر کار</a></nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
-<main class="wide">
+<main class="wide narrow" id="main">
 <h1 class="pt">یادگیری STM32</h1>
-<section class="go"><p id="next-label">از اولین درس شروع کن</p><a class="btn main" id="continue" href="learn.html">ادامه بده</a></section>
-<ul class="modes">
-<li><a href="learn.html"><strong>یادگیری</strong><span>قدم به قدم، با تمرین و راه‌حل</span></a></li>
-<li><a href="review.html"><strong>مرور</strong><span>تمرین تصادفی، تله‌ها، قانون‌ها و برگه‌های تقلب</span></a></li>
-<li><a href="work.html"><strong>سر کار</strong><span>مسئله رو پیدا کن، کد رو کپی کن</span></a></li>
-</ul>
-<h2>پیشرفت</h2>
-<ul class="rows"><li><a href="learn.html#stage1">مرحله‌ی ۱</a><span class="meta"><bdi dir="rtl">پایه‌های زبان C</bdi>، <bdi dir="rtl">اشاره‌گر و struct</bdi>، <bdi dir="rtl">الگوهای پایه‌ی embedded</bdi>، <bdi dir="rtl">حالت و ویرایش</bdi></span><span class="prog" data-stage="1" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage2">مرحله‌ی ۲</a><span class="meta"><bdi dir="rtl">Git و GitHub</bdi>، <bdi dir="rtl">EXTI</bdi>، <bdi dir="rtl">UART</bdi>، <bdi dir="rtl">عیب‌یابی</bdi></span><span class="prog" data-stage="2" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage3">مرحله‌ی ۳</a><span class="meta"><bdi dir="rtl">ADC روی STM32F103</bdi>، <bdi dir="rtl">تایمر</bdi>، <bdi dir="rtl">PWM</bdi>، <bdi dir="rtl">استپر</bdi></span><span class="prog" data-stage="3" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage4">مرحله‌ی ۴</a><span class="meta"><bdi dir="rtl">I2C</bdi>، <bdi dir="rtl">SPI</bdi>، <bdi dir="rtl">کار با کتابخونه‌ها</bdi>، <bdi dir="rtl">CAN</bdi></span><span class="prog" data-stage="4" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage5">مرحله‌ی ۵</a><span class="meta"><bdi dir="rtl">طراحی پیشرفته</bdi>، <bdi dir="rtl">FreeRTOS</bdi>، <bdi dir="rtl">Watchdog و علت Reset</bdi>، <bdi dir="rtl">Low Power</bdi></span><span class="prog" data-stage="5" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage6">مرحله‌ی ۶</a><span class="meta"><bdi dir="rtl">Python برای Embedded</bdi></span><span class="prog" data-stage="6" ><span class="track"><span></span></span><span class="num"></span></span></li></ul>
+<p class="lead">از زبان C تا محصول واقعی: درس، تمرین با راه‌حل، و کد آماده برای کار.</p>
+<section class="go"><p id="next-label"></p><a class="btn main" id="continue" href="learn.html">شروع</a></section>
+<section class="today" aria-labelledby="h-today"><h2 id="h-today">مرور امروز</h2><p id="today">تمرین‌های درس‌هایی که یاد گرفتی اینجا میان.</p></section>
+<section aria-labelledby="h-path"><h2 id="h-path">مسیر</h2><ol class="path"><li><a href="learn.html#stage1"><strong>زبان و فکر کردن</strong><span>C رو بلدی و رفتار یه دستگاه ساده رو می‌نویسی.</span></a><span class="prog" data-stage="1" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage2"><strong>اولین ارتباط با برد</strong><span>برد به دکمه جواب می‌ده، با کامپیوتر حرف می‌زنه و باگش رو با دیباگر پیدا می‌کنی.</span></a><span class="prog" data-stage="2" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage3"><strong>اندازه بگیر و حرکت بده</strong><span>سنسور می‌خونی، زمان دقیق داری و موتور می‌چرخونی.</span></a><span class="prog" data-stage="3" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage4"><strong>حرف زدن با ماژول‌ها</strong><span>سنسور، صفحه و بردهای دیگه رو وصل می‌کنی و درایور می‌نویسی.</span></a><span class="prog" data-stage="4" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage5"><strong>محصول واقعی</strong><span>چند کار هم‌زمان، بدون قفل شدن، با مصرف کم.</span></a><span class="prog" data-stage="5" ><span class="track"><span></span></span><span class="num"></span></span></li><li><a href="learn.html#stage6"><strong>سمت کامپیوتر</strong><span>داده‌ی برد رو با Python ذخیره و رسم می‌کنی.</span></a><span class="prog" data-stage="6" ><span class="track"><span></span></span><span class="num"></span></span></li></ol></section>
+<section class="move" aria-labelledby="h-move"><h2 id="h-move">بردن پیشرفت به یه دستگاه دیگه</h2>
+<p class="hint">پیشرفت فقط توی همین مرورگره. فایلش رو بگیر و توی دستگاه دیگه باز کن.</p>
+<p class="btns"><button type="button" class="btn" id="export">گرفتن فایل پیشرفت</button><button type="button" class="btn" id="import">باز کردن فایل پیشرفت</button><input type="file" id="import-file" accept=".json,application/json" aria-label="فایل پیشرفت" hidden></p>
+<p id="move-msg" class="hint" role="status"></p></section>
 </main>
 <script src="data/site.js"></script>
 <script src="assets/app.js"></script>
