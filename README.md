@@ -103,7 +103,7 @@ To move progress, use the two buttons at the bottom of the home page: save the
 file on one device and open it on the other. Opening a file adds to the progress
 that is already there; it does not replace it.
 
-Review: a known exercise returns after 3, 7, 21, then 60 days. An exercise marked
+Review: the exercises of a newly learned lesson are due the next day. A known exercise returns after 3, 7, 21, then 60 days. An exercise marked
 "دوباره ببینم" returns the next day and starts again at 3. The numbers are in
 `STEPS` and `PER_DAY` in `src/app.js`.
 

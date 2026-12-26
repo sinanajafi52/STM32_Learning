@@ -97,8 +97,9 @@
 
   /* ---------- review: known exercises come back after 3, 7, 21, then 60 days */
   var STEPS = [3, 7, 21, 60], PER_DAY = 5;
-  function today() {
-    var d = new Date();
+  function today() { return dayOf(Date.now()); }
+  function dayOf(time) {
+    var d = new Date(time);
     return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   }
   function exercises(slug) {                               /* of the learned lessons */
@@ -109,12 +110,18 @@
     });
     return out;
   }
+  /* the day an exercise is due; a new one: the day after its lesson was learned */
+  function dueDays() {
+    var due = read("due"), again = read("again"), learned = read("learned");
+    return exercises().map(function (k, i) {
+      var old = due[k] ? due[k][0] : again[k] ? 0 : null;
+      return { k: k, i: i, fresh: old === null, day: old === null ? dayOf(learned[k.split("#")[0]]) + 1 : old };
+    });
+  }
   function dueNow() {                                      /* late ones first, then new ones */
-    var due = read("due"), again = read("again"), now = today();
-    function rank(k) { return due[k] ? due[k][0] : again[k] ? 0 : Infinity; }
-    return exercises().map(function (k, i) { return { k: k, i: i, r: rank(k) }; })
-      .filter(function (x) { return x.r <= now || x.r === Infinity; })
-      .sort(function (a, b) { return a.r === b.r ? a.i - b.i : a.r < b.r ? -1 : 1; })
+    var now = today();
+    return dueDays().filter(function (x) { return x.day <= now; })
+      .sort(function (a, b) { return a.fresh - b.fresh || (a.fresh ? 0 : a.day - b.day) || a.i - b.i; })
       .map(function (x) { return x.k; });
   }
   function doneToday() { var d = read("day"); return d.d === today() ? d.n || 0 : 0; }
@@ -129,7 +136,7 @@
     if (read("again")[key]) change("again", key, false);
   }
   function whenNext() {
-    var due = read("due"), days = exercises().filter(function (k) { return due[k]; }).map(function (k) { return due[k][0] - today(); });
+    var now = today(), days = dueDays().map(function (x) { return x.day - now; });
     var n = days.length ? Math.min.apply(null, days) : 0;
     return n < 1 ? (days.length ? " بقیه از فردا." : "") : n === 1 ? " تمرین بعدی فرداست." : " تمرین بعدی " + fa(n) + " روز دیگه‌ست.";
   }
@@ -139,7 +146,7 @@
     if (doneToday()) return "مرور امروز تموم شد." + whenNext();
     if (exercises().length) return "امروز چیزی برای مرور نداری." + whenNext();
     return Object.keys(read("learned")).length ? "درس‌هایی که یاد گرفتی تمرینی برای مرور ندارن."
-      : "بعد از اولین «یاد گرفتم»، تمرین‌های اون درس اینجا میان.";
+      : "وقتی درسی رو یاد گرفتی، تمرین‌هاش از فرداش اینجا میان.";
   }
 
   /* ---------- buttons inside the content */
