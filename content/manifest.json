@@ -2235,6 +2235,128 @@
      "title": "چک‌لیست قبل از خوابیدن"
     }
    ]
+  },
+  {
+   "order": 24,
+   "group": "System",
+   "slug": "registers",
+   "file": "24-registers.html",
+   "title": "رجیسترها: زیر HAL چه خبره؟",
+   "exercises": 16,
+   "solutions": 16,
+   "code_panels": 31,
+   "sections": [
+    {
+     "id": "s1",
+     "number": "۱",
+     "title": "رجیستر چیه؟"
+    },
+    {
+     "id": "s2",
+     "number": "۲",
+     "title": "خوندن Reference Manual"
+    },
+    {
+     "id": "s3",
+     "number": "۳",
+     "title": "پنج کار با بیت‌ها"
+    },
+    {
+     "id": "s4",
+     "number": "۴",
+     "title": "اول کلاک: RCC"
+    },
+    {
+     "id": "s5",
+     "number": "۵",
+     "title": "تنظیم پین: CRL و CRH"
+    },
+    {
+     "id": "s6",
+     "number": "۶",
+     "title": "روشن و خاموش: ODR و BSRR"
+    },
+    {
+     "id": "s7",
+     "number": "۷",
+     "title": "خوندن دکمه: IDR"
+    },
+    {
+     "id": "s8",
+     "number": "۸",
+     "title": "تابع خودت: gpio_mode"
+    },
+    {
+     "id": "s9",
+     "number": "۹",
+     "title": "تایمر: PSC، ARR و پرچم"
+    },
+    {
+     "id": "s10",
+     "number": "۱۰",
+     "title": "وقفه‌ی تایمر: DIER و NVIC"
+    },
+    {
+     "id": "s11",
+     "number": "۱۱",
+     "title": "وقفه‌ی دکمه: EXTI"
+    },
+    {
+     "id": "s12",
+     "number": "۱۲",
+     "title": "فرستادن با UART"
+    },
+    {
+     "id": "s13",
+     "number": "۱۳",
+     "title": "printf بدون HAL"
+    },
+    {
+     "id": "s14",
+     "number": "۱۴",
+     "title": "گرفتن با UART"
+    },
+    {
+     "id": "s15",
+     "number": "۱۵",
+     "title": "PWM با رجیستر"
+    },
+    {
+     "id": "s16",
+     "number": "۱۶",
+     "title": "پروژه: چراغ هوشمند، همه با رجیستر"
+    },
+    {
+     "id": "sC1",
+     "number": "C1",
+     "title": "HAL و رجیستر کنار هم"
+    },
+    {
+     "id": "sC2",
+     "number": "C2",
+     "title": "ADC با رجیستر"
+    },
+    {
+     "id": "sC3",
+     "number": "C3",
+     "title": "برنامه‌ی کاملاً بدون HAL"
+    },
+    {
+     "id": "sA1",
+     "number": "A1",
+     "title": "مرجع سریع"
+    },
+    {
+     "id": "sA2",
+     "number": "A2",
+     "title": "چک‌لیست قبل از Run"
+    },
+    {
+     "id": "sA3",
+     "number": "A3",
+     "title": "عیب‌یابی"
+    }
+   ]
   }
  ],
  "cheatsheets": [
@@ -2285,11 +2407,11 @@
   }
  ],
  "totals": {
-  "books": 23,
-  "sections": 392,
-  "exercises": 267,
-  "solutions": 255,
-  "code_panels": 566,
+  "books": 24,
+  "sections": 414,
+  "exercises": 283,
+  "solutions": 271,
+  "code_panels": 597,
   "cheatsheets": 9
  }
 }
