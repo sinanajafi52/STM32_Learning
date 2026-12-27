@@ -24,12 +24,13 @@
   },
   {
    "title": "اندازه بگیر و حرکت بده",
-   "goal": "سنسور می‌خونی، زمان دقیق داری و موتور می‌چرخونی.",
+   "goal": "سنسور می‌خونی، زمان دقیق داری، موتور می‌چرخونی و می‌دونی زیر HAL چه خبره.",
    "books": [
     "adc",
     "timer",
     "pwm",
-    "stepper"
+    "stepper",
+    "registers"
    ],
    "project": "stepper/s15"
   },
@@ -1254,6 +1255,76 @@
      ]
     }
    ]
+  },
+  "registers": {
+   "outcome": "کد رجیستری رو می‌خونی و می‌نویسی: پین، تایمر، وقفه، UART و PWM بدون HAL.",
+   "hardware": "برد، یه دکمه، LED و مقاومت، مبدل USB به سریال",
+   "parts": [
+    {
+     "title": "زبان رجیستر",
+     "kind": "core",
+     "lessons": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "title": "GPIO: خروجی و ورودی",
+     "kind": "core",
+     "lessons": [
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "title": "تایمر و وقفه",
+     "kind": "core",
+     "lessons": [
+      "s9",
+      "s10",
+      "s11"
+     ]
+    },
+    {
+     "title": "UART و PWM",
+     "kind": "core",
+     "lessons": [
+      "s12",
+      "s13",
+      "s14",
+      "s15"
+     ]
+    },
+    {
+     "title": "مثل یه پروژه‌ی واقعی",
+     "kind": "core",
+     "lessons": [
+      "s16"
+     ]
+    },
+    {
+     "title": "کتاب کد: فقط وقتی لازم شد",
+     "kind": "extra",
+     "lessons": [
+      "sC1",
+      "sC2",
+      "sC3"
+     ]
+    },
+    {
+     "title": "مرجع",
+     "kind": "reference",
+     "lessons": [
+      "sA1",
+      "sA2",
+      "sA3"
+     ]
+    }
+   ]
   }
  },
  "symptoms": [
@@ -1618,6 +1689,19 @@
     "git/s10",
     "git/s11"
    ]
+  },
+  {
+   "text": "رجیستر رو نوشتم ولی هیچ اتفاقی نمیفته",
+   "also": [
+    "رجیستر صفر می‌مونه",
+    "رجیستر صفره",
+    "کلاک خاموشه",
+    "RCC"
+   ],
+   "lessons": [
+    "registers/s4",
+    "registers/sA3"
+   ]
   }
  ],
  "tasks": [
@@ -1859,6 +1943,51 @@
    "lessons": [
     "git/s6"
    ]
+  },
+  {
+   "text": "تنظیم پین با رجیستر",
+   "also": [
+    "CRL",
+    "CRH",
+    "بدون HAL پین خروجی"
+   ],
+   "lessons": [
+    "registers/s5",
+    "registers/s8"
+   ]
+  },
+  {
+   "text": "خوندن Reference Manual و پیدا کردن یه بیت",
+   "also": [
+    "RM0008",
+    "کتابچه رجیستر"
+   ],
+   "lessons": [
+    "registers/s2"
+   ]
+  },
+  {
+   "text": "printf و UART بدون HAL",
+   "also": [
+    "USART1 DR",
+    "BRR"
+   ],
+   "lessons": [
+    "registers/s12",
+    "registers/s13"
+   ]
+  },
+  {
+   "text": "برنامه‌ی کاملاً بدون HAL",
+   "also": [
+    "bare metal",
+    "بدون CubeMX",
+    "SysTick"
+   ],
+   "lessons": [
+    "registers/sC3",
+    "registers/s16"
+   ]
   }
  ],
  "synonyms": [
@@ -2021,6 +2150,11 @@
   [
    "ذخیره",
    "save"
+  ],
+  [
+   "رجیستر",
+   "register",
+   "bare-metal"
   ]
  ],
  "book_names_in_text": {
@@ -2047,8 +2181,8 @@
   "adc-codebook/s4_3"
  ],
  "expected": {
-  "core": 266,
-  "extra": 82,
-  "reference": 44
+  "core": 282,
+  "extra": 85,
+  "reference": 47
  }
 }

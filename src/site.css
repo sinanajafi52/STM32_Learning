@@ -162,6 +162,7 @@ aside summary{margin-top:1.25rem;padding:.3rem 0;font-size:.92rem;color:#33415a}
 .doc .x{padding:0 .8rem 0 .65rem}
 .doc .ln.new .g{background:#f3ecd2}
 .doc h1 .num{white-space:nowrap;flex:none}
+.doc .rule p strong{white-space:normal}
 .doc img{max-width:100%;height:auto}
 .copy{margin-left:auto;align-self:center;margin-right:.4rem;background:#fff;border:1px solid #b9c2d0;border-radius:3px;font:500 .85rem/1 V,sans-serif;color:#33415a;padding:.3rem .7rem}
 .copy:hover{background:#eef3fa}
