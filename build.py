@@ -501,7 +501,7 @@ def page(title, body, root="", active="", kind="", head="", first=""):
 <a class="skip" href="#main">برو به متن</a>
 <header class="top"><div class="bar-in">
 <a class="home" href="{root}index.html" dir="ltr">STM32</a>
-<nav aria-label="بخش‌ها">{link("learn.html", "یادگیری", "learn")}{link("review.html", "مرور", "review")}{link("work.html", "سر کار", "work")}</nav>
+<nav aria-label="بخش‌ها">{link("learn.html", "یادگیری", "learn")}{link("zero.html", "از صفر", "zero")}{link("review.html", "مرور", "review")}{link("work.html", "سر کار", "work")}</nav>
 <button type="button" class="find" id="find">جستجو <kbd>/</kbd></button>
 <button type="button" class="theme" id="theme" aria-label="حالت روشن یا تاریک">تاریک</button>
 </div></header>
@@ -577,6 +577,21 @@ class Site:
                         if f"{b['slug']}/{s['id']}" not in self.hidden} for b in self.books})
         for b in self.books:
             b["plan"] = plan["books"][b["slug"]]
+        self.read_course(real)
+
+    def read_course(self, real):
+        """content/course.json: the same lessons in another order, for a beginner."""
+        self.course = json.loads((CONTENT / "course.json").read_text(encoding="utf-8"))
+        groups = self.course["stages"] + self.course["branches"]
+        used = collections.Counter(k for g in groups for p in g["parts"] for k in p["lessons"])
+        errors = [f"{k} is not a published lesson" for k in sorted(set(used) - (real - self.hidden))]
+        errors += [f"{k} is in two places" for k, n in used.items() if n > 1]
+        errors += [f"{g['title']}: 'after' is not a stage" for g in self.course["branches"]
+                   if not 1 <= g["after"] <= len(self.course["stages"])]
+        if errors:
+            sys.exit("content/course.json:\n  - " + "\n  - ".join(errors))
+        core = {k for k, kind in self.kind.items() if kind == "core"} - self.hidden
+        self.not_in_course = sorted(core - set(used))       # a new book: not an error
 
     def built(self, key):
         """True when this lesson has a page in this build."""
@@ -679,6 +694,7 @@ class Site:
         (out / ".nojekyll").touch()
         self.write_home()
         self.write_learn()
+        self.write_zero()
         for b in self.books:
             self.write_book(b)
         self.write_review()
@@ -751,6 +767,49 @@ class Site:
 <p class="lead">هیچ درسی قفل نیست؛ از هر جا خواستی شروع کن.</p>
 {"".join(parts)}
 </main>""", active="learn", kind="learn"))
+
+    def course_groups(self):
+        """[group, its parts with the lessons of this build]; stages first, then branches."""
+        out = []
+        for g in self.course["stages"] + self.course["branches"]:
+            parts = [(p["title"], [k for k in p["lessons"] if self.built(k)]) for p in g["parts"]]
+            out.append((g, [p for p in parts if p[1]]))
+        return out
+
+    def write_zero(self):
+        def lessons(parts):
+            n, out = 0, ""
+            for title, keys in parts:
+                li = ""
+                for key in keys:
+                    n += 1
+                    slug, lid = key.split("/")
+                    x = self.by_slug[slug]["by_id"][lid]
+                    li += (f'<li data-lesson="{key}"><a href="{key}.html?from=zero"><span class="n">{fa(n)}</span>'
+                           f'<span class="t">{esc(x["title"])}</span><span class="has">{bdi(self.title_of(slug))}</span>{SVG_MARK}</a></li>')
+                out += f'<section class="part">{f"<h3>{esc(title)}</h3>" if title else ""}<ol class="lessons">{li}</ol></section>'
+            return (f'<details class="group"><summary>درس‌ها <span class="meta">{fa(n)} درس</span></summary>{out}</details>'
+                    if n else '<p class="meta">هنوز ساخته نشده</p>')
+
+        stages, branches, n = "", "", len(self.course["stages"])
+        for i, (g, parts) in enumerate(self.course_groups(), 1):
+            bar = progress(f'data-course="{i}"')
+            if i <= n:
+                stages += (f'<section class="stage" id="s{i}"><p class="meta">مرحله‌ی {fa(i)}</p>'
+                           f'<div class="head"><h2>{esc(g["title"])}</h2>{bar}</div><p class="lead">{said(g["goal"])}</p>'
+                           f'<p class="project"><span class="meta">دستگاهت آخر این مرحله</span> {said(g["device"])}</p>'
+                           f'<p class="meta">سخت‌افزار: {esc(g["hardware"])}</p>{lessons(parts)}</section>')
+            else:
+                branches += (f'<section class="branch" id="s{i}"><div class="head"><h3>{esc(g["title"])}</h3>{bar}</div>'
+                             f'<p>{said(g["goal"])}</p><p class="meta">بعد از مرحله‌ی {fa(g["after"])}</p>{lessons(parts)}</section>')
+        self.save("zero.html", page("از صفر", f"""<main class="wide narrow" id="main">
+<h1 class="pt">{esc(self.course["title"])}</h1>
+<p class="lead">{said(self.course["lead"])}</p>
+<section class="go"><p id="next-label"></p><p class="start">{progress('data-course="all"')}<a class="btn main" id="continue" href="learn.html">شروع</a></p>
+<p class="hint">قبل از شروع، STM32CubeIDE رو نصب کن. علامت‌های «یاد گرفتم» با بخش یادگیری یکی هستن.</p></section>
+{stages}
+<section class="stage" id="branches"><div class="head"><h2>شاخه‌ها</h2></div><p class="lead">هر کدوم رو خواستی، طبق هدف خودت. لازم نیست همه رو بخونی.</p>{branches}</section>
+</main>""", active="zero", kind="zero"))
 
     def lesson_groups(self, b, level, current=None):
         """The lessons under their part titles: core, then extra (closed), then reference."""
@@ -973,7 +1032,9 @@ class Site:
                    KINDS.index(x["kind"])] for x in b["lessons"]],
             "core": [x["id"] for x in b["core"]]} for b in self.books}
         site = {"books": books, "cheats": {c["slug"]: c["title"] for c in self.cheats},
-                "stages": [[s for s in st if s in self.by_slug] for st in self.stages]}
+                "stages": [[s for s in st if s in self.by_slug] for st in self.stages],
+                "course": {"main": len(self.course["stages"]),
+                           "groups": [[g["title"], parts] for g, parts in self.course_groups()]}}
         self.save("data/site.js", js("window.SITE", site))
         self.save("data/search.js", js("window.SITE_INDEX", self.index)
                   + js("window.SITE_QUICK", self.quick("symptoms") + self.quick("tasks"))
@@ -1171,6 +1232,7 @@ def check(site, out):
                 errors.append(f"{name}: link is not relative: {link[:80]}")
                 continue
             file, _, anchor = link.partition("#")
+            file = file.removesuffix("?from=zero")
             target = (path.parent / unquote(file)).resolve() if file else path
             if not target.is_file():
                 errors.append(f"{name}: broken link {link}")
@@ -1186,6 +1248,11 @@ def check(site, out):
         if missing:
             errors.append(f"search: {target.name}: missing anchors {sorted(missing)[:5]}")
     total["pages"] = len(pages)
+
+    # 6. the second path shows every lesson of course.json once, in its order
+    shown = re.findall(r'href="([\w/-]+)\.html\?from=zero"', (out / "zero.html").read_text(encoding="utf-8"))
+    same("lessons of zero.html", shown, [k for _, parts in site.course_groups() for _, ks in parts for k in ks])
+    total["lessons from zero"] = len(shown)
     return errors, total
 
 
@@ -1211,6 +1278,9 @@ def main():
             shutil.rmtree(DOCS)
         shutil.move(str(out), DOCS)
     print("OK: " + ", ".join(f"{v} {k}" for k, v in total.items()))
+    if site.not_in_course:
+        print(f"Note: {len(site.not_in_course)} core lessons are not in content/course.json: "
+              + ", ".join(site.not_in_course[:8]) + (" ..." if len(site.not_in_course) > 8 else ""))
 
 
 if __name__ == "__main__":

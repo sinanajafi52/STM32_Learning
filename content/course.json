@@ -1,0 +1,574 @@
+{
+ "title": "از صفر",
+ "lead": "همون درس‌ها، با ترتیبی برای کسی که تازه شروع می‌کنه: اول هر چیز رو ساده یاد بگیر، بعد برگرد و عمیق‌ترش کن.",
+ "stages": [
+  {
+   "title": "روشنش کن",
+   "goal": "از روز اول روی خود برد کار می‌کنی و کنارش پایه‌ی C رو یاد می‌گیری.",
+   "hardware": "برد، ST-Link، یه دکمه",
+   "device": "تا دکمه رو نگه داری، LED روشنه.",
+   "parts": [
+    {
+     "title": "اولین چراغ",
+     "lessons": [
+      "embedded-patterns/s1",
+      "embedded-patterns/s6"
+     ]
+    },
+    {
+     "title": "پایه‌ی C",
+     "lessons": [
+      "c-basics/s1",
+      "c-basics/s2",
+      "c-basics/s3",
+      "c-basics/s4",
+      "c-basics/s5",
+      "c-basics/s6",
+      "c-basics/s7",
+      "c-basics/s8",
+      "c-basics/s9"
+     ]
+    },
+    {
+     "title": "دکمه، تابع و آرایه",
+     "lessons": [
+      "embedded-patterns/s8",
+      "c-basics/s10",
+      "c-basics/s11",
+      "c-basics/s12",
+      "c-basics/s13"
+     ]
+    },
+    {
+     "title": "وقتی کار نمی‌کنه",
+     "lessons": [
+      "debugging/s1",
+      "debugging/s2",
+      "debugging/s3",
+      "debugging/s4"
+     ]
+    },
+    {
+     "title": "کدت رو گم نکن",
+     "lessons": [
+      "git/s1",
+      "git/s2",
+      "git/s3",
+      "git/s4"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "فکر کن",
+   "goal": "چند کار رو کنار هم اجرا می‌کنی و رفتار دستگاه رو با حالت‌ها می‌نویسی.",
+   "hardware": "برد، LED، دکمه",
+   "device": "با هر فشار دکمه یه حالت عوض می‌شه و LED توی هر حالت یه جور چشمک می‌زنه.",
+   "parts": [
+    {
+     "title": "رشته و enum",
+     "lessons": [
+      "c-basics/s14",
+      "c-basics/s15"
+     ]
+    },
+    {
+     "title": "زمان بدون صبر کردن",
+     "lessons": [
+      "embedded-patterns/s2",
+      "embedded-patterns/s3",
+      "embedded-patterns/s4",
+      "embedded-patterns/s5",
+      "embedded-patterns/s7"
+     ]
+    },
+    {
+     "title": "دکمه‌ی درست",
+     "lessons": [
+      "embedded-patterns/s9",
+      "embedded-patterns/s10",
+      "embedded-patterns/s11",
+      "embedded-patterns/s12"
+     ]
+    },
+    {
+     "title": "اشاره‌گر و struct",
+     "lessons": [
+      "pointers-struct/s1",
+      "pointers-struct/s2",
+      "pointers-struct/s3",
+      "pointers-struct/s4",
+      "pointers-struct/s5",
+      "pointers-struct/s6",
+      "pointers-struct/s7",
+      "pointers-struct/s8",
+      "pointers-struct/s9",
+      "pointers-struct/s10",
+      "pointers-struct/s11",
+      "pointers-struct/s12",
+      "embedded-patterns/s15"
+     ]
+    },
+    {
+     "title": "state machine",
+     "lessons": [
+      "state-and-editing/s1",
+      "state-and-editing/s2",
+      "state-and-editing/s3",
+      "state-and-editing/s4",
+      "state-and-editing/s5",
+      "state-and-editing/s6",
+      "state-and-editing/s7"
+     ]
+    },
+    {
+     "title": "ابزارهای بیشتر",
+     "lessons": [
+      "c-basics/s16",
+      "c-basics/s17",
+      "debugging/s5",
+      "git/s5",
+      "git/s6"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "حس کن و حرف بزن",
+   "goal": "برد با کامپیوتر حرف می‌زنه و یه ولتاژ رو می‌خونه. همه به ساده‌ترین روش.",
+   "hardware": "برد، مبدل USB به سریال، پتانسیومتر، LED و مقاومت",
+   "device": "دما رو می‌خونه و گزارش می‌ده. از حد که گذشت LED روشن می‌شه و نمی‌لرزه.",
+   "parts": [
+    {
+     "title": "حرف زدن با کامپیوتر",
+     "lessons": [
+      "uart/sA0",
+      "uart/sA1",
+      "uart/sA2",
+      "uart/sA3",
+      "uart/sA4",
+      "uart/sA5",
+      "debugging/s10"
+     ]
+    },
+    {
+     "title": "خوندن ولتاژ",
+     "lessons": [
+      "adc/s1_1",
+      "adc/s1_2",
+      "adc/s1_3",
+      "adc/s1_4",
+      "adc/s2_1",
+      "adc/s2_2"
+     ]
+    },
+    {
+     "title": "عدد قابل‌اعتماد",
+     "lessons": [
+      "adc/s3_1",
+      "adc/s3_2",
+      "adc/s3_3",
+      "adc/s3_4",
+      "adc/s3_5",
+      "adc/s3_6"
+     ]
+    },
+    {
+     "title": "دما و سنسور واقعی",
+     "lessons": [
+      "adc/s4_1",
+      "adc/s4_4",
+      "adc/s4_5"
+     ]
+    },
+    {
+     "title": "اولین PWM",
+     "lessons": [
+      "timer/s1",
+      "pwm/s1",
+      "pwm/s2",
+      "debugging/s11"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "حرفه‌ای‌ترش کن",
+   "goal": "همون‌ها رو این بار با وقفه، تایمر و DMA می‌سازی تا هیچ خبری گم نشه.",
+   "hardware": "برد، دکمه، مبدل USB به سریال، پتانسیومتر، روتاری، LED و مقاومت",
+   "device": "از کامپیوتر دستور می‌گیره، سرعت فن رو با PWM عوض می‌کنه و STOP همون لحظه قطعش می‌کنه.",
+   "parts": [
+    {
+     "title": "وقفه",
+     "lessons": [
+      "exti/s1",
+      "exti/s2",
+      "exti/s3",
+      "exti/s4",
+      "exti/s5",
+      "exti/s6",
+      "exti/s7",
+      "exti/s8",
+      "exti/s11",
+      "exti/s12",
+      "embedded-patterns/s14",
+      "exti/s25"
+     ]
+    },
+    {
+     "title": "UART با وقفه",
+     "lessons": [
+      "uart/sB0",
+      "uart/sB1",
+      "uart/sB2",
+      "uart/sB3",
+      "uart/sB4",
+      "uart/sB5",
+      "uart/sB6",
+      "uart/sB7"
+     ]
+    },
+    {
+     "title": "تایمر",
+     "lessons": [
+      "timer/s2",
+      "timer/s3",
+      "timer/s4",
+      "timer/s5",
+      "timer/s6",
+      "timer/s7",
+      "timer/s8",
+      "timer/s9",
+      "timer/s10"
+     ]
+    },
+    {
+     "title": "DMA",
+     "lessons": [
+      "uart/sC0",
+      "uart/sC1",
+      "uart/sC2",
+      "uart/sC3",
+      "uart/sC4",
+      "adc/s2_3",
+      "adc/s2_5",
+      "adc/s2_6",
+      "adc/s4_2",
+      "uart/sC5"
+     ]
+    },
+    {
+     "title": "PWM زنده",
+     "lessons": [
+      "pwm/s3",
+      "pwm/s4",
+      "pwm/s5",
+      "pwm/s8"
+     ]
+    },
+    {
+     "title": "باگ‌های سخت",
+     "lessons": [
+      "debugging/s6",
+      "debugging/s7",
+      "debugging/s8",
+      "debugging/s9",
+      "debugging/s12",
+      "debugging/s13",
+      "debugging/s14"
+     ]
+    },
+    {
+     "title": "کار تیمی با Git",
+     "lessons": [
+      "git/s0",
+      "git/s7",
+      "git/s8",
+      "git/s11",
+      "git/s9"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "وصلش کن",
+   "goal": "ماژول‌ها رو وصل می‌کنی، منو می‌سازی و برای هر کدوم درایور می‌نویسی.",
+   "hardware": "OLED، سنسور MPU6050، ماژول RC522، دو دکمه، روتاری",
+   "device": "صفحه و منو داره و حد دما و سرعت فن رو با روتاری تنظیم می‌کنی.",
+   "parts": [
+    {
+     "title": "ویرایش مقدار",
+     "lessons": [
+      "state-and-editing/s8",
+      "state-and-editing/s9",
+      "state-and-editing/s10",
+      "state-and-editing/s11",
+      "state-and-editing/s12",
+      "state-and-editing/s13",
+      "state-and-editing/s14"
+     ]
+    },
+    {
+     "title": "I2C",
+     "lessons": [
+      "i2c/sI0",
+      "i2c/sI1",
+      "i2c/sI2",
+      "i2c/sI3",
+      "i2c/sI4",
+      "i2c/sI5",
+      "i2c/sI6",
+      "i2c/sI7",
+      "i2c/sI8",
+      "i2c/sI9"
+     ]
+    },
+    {
+     "title": "کتابخونه و OLED",
+     "lessons": [
+      "libraries/s1",
+      "libraries/s2",
+      "libraries/s3",
+      "libraries/s5",
+      "embedded-patterns/s13",
+      "i2c/sI10"
+     ]
+    },
+    {
+     "title": "SPI",
+     "lessons": [
+      "spi/sS0",
+      "spi/sS1",
+      "spi/sS2",
+      "spi/sS3",
+      "spi/sS4",
+      "spi/sS5",
+      "spi/sS8",
+      "spi/sS9",
+      "libraries/s4",
+      "libraries/s6",
+      "libraries/s9"
+     ]
+    },
+    {
+     "title": "طراحی منو",
+     "lessons": [
+      "advanced-design/s1",
+      "advanced-design/s2",
+      "advanced-design/s3",
+      "advanced-design/s4",
+      "advanced-design/s5",
+      "advanced-design/s6",
+      "advanced-design/s7",
+      "advanced-design/s8",
+      "advanced-design/s9",
+      "libraries/s10",
+      "advanced-design/s10"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "محصولش کن",
+   "goal": "دستگاه تنها کار می‌کنه: قفل نمی‌شه، تنظیم‌هاش یادش می‌مونه و کم مصرف می‌کنه.",
+   "hardware": "برد، دکمه، مبدل USB به سریال، ماژول EEPROM",
+   "device": "بعد از قطع برق تنظیم‌هاش یادشه، از قفل شدن بیرون میاد و وقتی بی‌کاره می‌خوابه.",
+   "parts": [
+    {
+     "title": "از قفل شدن بیرون بیا",
+     "lessons": [
+      "watchdog-reset/s1",
+      "watchdog-reset/s2",
+      "watchdog-reset/s3",
+      "watchdog-reset/s4",
+      "watchdog-reset/s5",
+      "watchdog-reset/s6",
+      "watchdog-reset/s7",
+      "watchdog-reset/s8",
+      "watchdog-reset/s10",
+      "watchdog-reset/s11"
+     ]
+    },
+    {
+     "title": "تنظیم‌ها یادش بمونه",
+     "lessons": [
+      "i2c/sC1"
+     ]
+    },
+    {
+     "title": "چند کار با FreeRTOS",
+     "lessons": [
+      "libraries/s7",
+      "freertos/s1",
+      "freertos/s2",
+      "freertos/s3",
+      "freertos/s4",
+      "freertos/s5",
+      "freertos/s6",
+      "freertos/s7",
+      "freertos/s8",
+      "freertos/s9",
+      "freertos/s10",
+      "freertos/s11",
+      "freertos/s12",
+      "freertos/s13"
+     ]
+    },
+    {
+     "title": "کم‌مصرف",
+     "lessons": [
+      "low-power/s1",
+      "low-power/s2",
+      "low-power/s3",
+      "low-power/s4",
+      "low-power/s5",
+      "low-power/s6",
+      "low-power/s7",
+      "low-power/s8",
+      "low-power/s9",
+      "low-power/s10"
+     ]
+    }
+   ]
+  }
+ ],
+ "branches": [
+  {
+   "title": "رجیسترها",
+   "goal": "به همه توصیه می‌شه. می‌فهمی زیر HAL چه خبره.",
+   "after": 4,
+   "parts": [
+    {
+     "title": "",
+     "lessons": [
+      "registers/s1",
+      "registers/s2",
+      "registers/s3",
+      "registers/s4",
+      "registers/s5",
+      "registers/s6",
+      "registers/s7",
+      "registers/s8",
+      "registers/s9",
+      "registers/s10",
+      "registers/s11",
+      "registers/s12",
+      "registers/s13",
+      "registers/s14",
+      "registers/s15",
+      "registers/s16"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "موتور استپر",
+   "goal": "اگه با حرکت دقیق کار داری: پرینتر، دستگاه CNC، پمپ.",
+   "after": 4,
+   "parts": [
+    {
+     "title": "",
+     "lessons": [
+      "stepper/s0",
+      "stepper/s1",
+      "stepper/s2",
+      "stepper/s3",
+      "stepper/s4",
+      "stepper/s5",
+      "stepper/s6",
+      "stepper/s7",
+      "stepper/s8",
+      "stepper/s9",
+      "stepper/s10",
+      "stepper/s11",
+      "stepper/s12",
+      "stepper/s13",
+      "stepper/s14",
+      "stepper/s15"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "CAN",
+   "goal": "اگه سراغ خودرو یا صنعت می‌ری.",
+   "after": 4,
+   "parts": [
+    {
+     "title": "",
+     "lessons": [
+      "can/s1",
+      "can/s2",
+      "can/s3",
+      "can/s4",
+      "can/s5",
+      "can/s6",
+      "can/s7",
+      "can/s8",
+      "can/s9",
+      "can/s10",
+      "can/s11",
+      "can/s12"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Python",
+   "goal": "اگه می‌خوای داده‌ی برد رو ذخیره کنی و نمودارش رو بکشی.",
+   "after": 3,
+   "parts": [
+    {
+     "title": "",
+     "lessons": [
+      "python/s1",
+      "python/s2",
+      "python/s3",
+      "python/s4",
+      "python/s5",
+      "python/s6"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "عمیق‌تر",
+   "goal": "درس‌هایی که برای دور اول لازم نیستن، ولی بعداً به کارت میان.",
+   "after": 5,
+   "parts": [
+    {
+     "title": "وقفه",
+     "lessons": [
+      "exti/s9",
+      "exti/s10"
+     ]
+    },
+    {
+     "title": "ADC با DMA",
+     "lessons": [
+      "adc/s2_4",
+      "adc/s4_3",
+      "adc/s4_6",
+      "adc/s4_7"
+     ]
+    },
+    {
+     "title": "PWM",
+     "lessons": [
+      "pwm/s6",
+      "pwm/s7",
+      "pwm/s9"
+     ]
+    },
+    {
+     "title": "SPI و کتابخونه‌ها",
+     "lessons": [
+      "spi/sS6",
+      "spi/sS7",
+      "libraries/s8"
+     ]
+    }
+   ]
+  }
+ ]
+}

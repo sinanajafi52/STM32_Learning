@@ -73,7 +73,7 @@
   function showProgress() {
     var done = read("learned");
     all(".prog").forEach(function (p) {
-      var list = p.dataset.book ? keys(p.dataset.book)
+      var list = p.dataset.course ? courseKeys(p.dataset.course) : p.dataset.book ? keys(p.dataset.book)
         : flat(SITE.stages[p.dataset.stage - 1].map(keys));
       p.hidden = !list.length;
       var n = list.filter(function (k) { return done[k]; }).length;
@@ -84,6 +84,81 @@
       var ok = !!done[li.dataset.lesson];
       li.classList.toggle("ok", ok);
       if (ok) li.title = "یاد گرفتم"; else li.removeAttribute("title");
+    });
+  }
+
+  /* ---------- the second path, "از صفر": zero.html, and lessons opened with ?from=zero */
+  var COURSE = SITE.course, FROM = "?from=zero";
+  function groupKeys(i) { return flat(COURSE.groups[i][1].map(function (p) { return p[1]; })); }
+  function courseKeys(which) {                             /* "all": the stages without the branches */
+    if (which !== "all") return groupKeys(which - 1);
+    return flat(COURSE.groups.slice(0, COURSE.main).map(function (g, i) { return groupKeys(i); }));
+  }
+  function zero() {
+    var done = read("learned"), path = courseKeys("all"), a = $("continue"), label = $("next-label");
+    var k = path.find(function (x) { return !done[x]; });
+    label.textContent = "";
+    if (!k) { label.textContent = "همه‌ی مرحله‌ها رو یاد گرفتی. حالا یه شاخه انتخاب کن."; a.textContent = "شاخه‌ها"; a.href = "#branches"; return; }
+    var p = k.split("/");
+    label.append(make("small", "", SITE.books[p[0]].t), bdi(lessonOf(p[0], p[1])[2]));
+    a.textContent = path.some(function (x) { return done[x]; }) ? "ادامه بده" : "شروع";
+    a.href = k + ".html" + FROM;
+    if (!zero.opened) {
+      zero.opened = true;
+      all('li[data-lesson="' + k + '"]').forEach(function (li) { li.closest("details").open = true; });
+    }
+  }
+  /* the page of a lesson is made for its book; here it gets its place on the second path */
+  function onCourse() {
+    var key = $("learned").dataset.lesson, g = -1;
+    COURSE.groups.forEach(function (x, i) { if (groupKeys(i).indexOf(key) >= 0) g = i; });
+    if (new URLSearchParams(location.search).get("from") !== "zero" || g < 0) return;
+    var group = COURSE.groups[g], main = g < COURSE.main, home = ROOT + "zero.html", here = home + "#s" + (g + 1);
+    var inside = groupKeys(g), path = main ? courseKeys("all") : inside, i = path.indexOf(key);
+    function link(cls, href, text) { var a = make("a", cls, text); a.href = href; return a; }
+    function to(k) { return ROOT + k + ".html" + FROM; }
+    all(".top nav a").forEach(function (a) {
+      if (/zero\.html$/.test(a.getAttribute("href"))) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    var crumb = document.querySelector(".crumb"), part = group[1].find(function (p) { return p[1].indexOf(key) >= 0; });
+    crumb.textContent = "";
+    crumb.append(link("", home, "از صفر"), link("", here, (main ? "مرحله‌ی " + fa(g + 1) + ": " : "شاخه: ") + group[0]));
+    if (part[0]) crumb.append(link("", here, part[0]));
+    document.querySelector(".pos span").textContent = "درس " + fa(inside.indexOf(key) + 1) + " از " + fa(inside.length);
+    document.querySelector(".tolist").textContent = main ? "درس‌های این مرحله" : "درس‌های این شاخه";
+    var b = $("learned"), next = path[i + 1];
+    b.dataset.next = next ? to(next) : home;
+    b.textContent = next ? "یاد گرفتم، بعدی" : main ? "یاد گرفتم، پایان مسیر" : "یاد گرفتم، پایان شاخه";
+    var steps = document.querySelector(".steps");
+    steps.textContent = "";
+    steps.setAttribute("aria-label", "درس قبلی و بعدی");
+    [["prev", "درس قبلی", path[i - 1]], ["next", "درس بعدی", next]].forEach(function (s) {
+      var p = s[2] && s[2].split("/"), a = link(s[0], p ? to(s[2]) : home);
+      a.append(make("small", "", s[1]), p ? bdi(lessonOf(p[0], p[1])[2]) : "همه‌ی مرحله‌ها");
+      steps.append(a);
+    });
+    var side = $("lessons"), h = make("h2"), prog = make("span", "prog"), track = make("span", "track"), n = 0;
+    side.textContent = "";
+    side.setAttribute("aria-label", main ? "درس‌های این مرحله" : "درس‌های این شاخه");
+    h.append(link("", here, group[0]));
+    prog.dataset.course = g + 1;
+    track.append(make("span"));
+    prog.append(track, make("span", "num"));
+    side.append(h, prog);
+    group[1].forEach(function (p) {
+      var box = make("section", "part"), ol = make("ol", "lessons");
+      if (p[0]) box.append(make("h3", "", p[0]));
+      p[1].forEach(function (k) {
+        var s = k.split("/"), li = make("li"), a = link("", to(k));
+        li.dataset.lesson = k;
+        if (k === key) a.setAttribute("aria-current", "page");
+        a.append(make("span", "n", fa(++n)), make("span", "t", lessonOf(s[0], s[1])[2]));
+        a.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5"/></svg>');
+        li.append(a);
+        ol.append(li);
+      });
+      box.append(ol);
+      side.append(box);
     });
   }
 
@@ -762,6 +837,7 @@
   function start() {
     showProgress();
     if (PAGE === "home") home();
+    if (PAGE === "zero") zero();
     if (PAGE === "book" && $("continue") && !goOn(keys($("continue").dataset.book))) {
       $("continue").textContent = "تموم شد، برو به مسیر";
       $("continue").href = "../learn.html";
@@ -771,7 +847,7 @@
     if (work.refresh) work.refresh();
   }
   if (PAGE === "home") moving();
-  if (PAGE === "lesson") lessonPage();
+  if (PAGE === "lesson") { onCourse(); lessonPage(); }
   if (PAGE === "review") review();
   if (PAGE === "work") work();
   if ($("print")) $("print").onclick = function () { window.print(); };
