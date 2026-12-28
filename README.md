@@ -5,7 +5,8 @@ Open `docs/index.html` with a double click. No server or internet is needed.
 
 | Path | What it is |
 |---|---|
-| `content/` | The books, cheat sheets, fonts, `manifest.json` and `plan.json`. The build only reads them. |
+| `content/` | The books, cheat sheets, fonts, `manifest.json`, `plan.json` and `course.json`. The build only reads them. |
+| `content/course.json` | The order of the second path, "از صفر". |
 | `content/plan.json` | The learning path and all teaching text that is not in the books. |
 | `build.py` | Reads `content/` and writes `docs/`. |
 | `src/` | The CSS, JavaScript and icon of the site itself. |
@@ -53,6 +54,16 @@ A part has a `kind`:
 - `core`: on the learning path. Only these count for progress, "continue" and next/previous.
 - `extra`: in the closed group "فقط وقتی لازم شد" on the book page.
 - `reference`: in the group "مرجع".
+
+## course.json
+
+`content/course.json` is the second path, "از صفر" (`zero.html`): the same lessons
+in another order for a beginner. It has `stages` and optional `branches`; each has
+parts with a list of lessons. A lesson can be in one place only. A lesson opened from
+this path has `?from=zero` in its address, and its next/previous follow this path.
+Learned marks are shared with the first path.
+
+Core lessons that are not in this file do not stop the build; it prints a note.
 
 ## Add a book
 

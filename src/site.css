@@ -85,6 +85,17 @@ kbd{font:400 .8rem/1 J,monospace;border:1px solid #b9c2d0;border-radius:3px;padd
 .project{margin:1.1rem 0 0;font-weight:600}
 .project .meta{margin-inline-end:.75rem}
 
+/* the second path */
+.go .start{flex:none;margin:0;font-size:1rem;gap:1.5rem}
+.go .hint{flex:1 1 100%;font-weight:400;font-size:.92rem}
+.stage .group{margin-top:1.25rem}
+.stage .group>summary{font-size:1rem}
+.stage .group .part h3{font-size:1rem}
+.stage>.project+.meta{margin-top:.35rem}
+.branch{margin-top:2.25rem}
+.branch p{margin:.2rem 0 0}
+.branch .head h3{margin:0;font-size:1.2rem}
+
 /* lists of lessons */
 .start{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin:1.5rem 0}
 .links{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin:0}
@@ -278,6 +289,7 @@ button,.btn,select,summary,.star,.find,.theme,.chips a,.lessons a,aside .lessons
 .btn,.star,.find,.theme,.tolist,.chips a,.crumb a{display:inline-flex;align-items:center}
 .links a,.toc a,.from a,.today a,.project a,.books h3 a,aside h2 a,.wide.notes h2 a,.crumbs>a{display:inline-block;padding:.45rem 0}
 .btn,.solbtn{justify-content:center}
+.go .start{flex:1 1 100%}
 .links-list a,.answers a,.ans a,.res .line{padding-top:.45rem;padding-bottom:.45rem}
 .doc .toc li{padding:0}
 .bigq{padding:.6rem .8rem;font-size:1.1rem}
@@ -295,6 +307,11 @@ button,.btn,select,summary,.star,.find,.theme,.chips a,.lessons a,aside .lessons
 .doc .wave svg,.doc .mem svg,.doc .svgd svg,main.cheat .wave svg{min-width:34rem}
 .doc .cols,.doc .pair,.doc .two{flex-direction:column}
 .doc .cols table,.doc .two .cmds{width:100%}
+}
+@media screen and (max-width:24rem){
+.bar-in{padding:.3rem .6rem}
+.top nav a{padding:.4rem .22rem}
+.find,.theme{padding:.1rem .4rem;margin-inline-start:.2rem}
 }
 @media print{
 .top,.screen,.skip,aside,.done,.steps,.crumb,.pos,.toc,.copy,.dlg,.js .solbtn,.cheat [data-ui]{display:none!important}
