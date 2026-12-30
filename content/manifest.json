@@ -212,7 +212,7 @@
    "title": "الگوهای پایه‌ی embedded",
    "exercises": 16,
    "solutions": 16,
-   "code_panels": 27,
+   "code_panels": 28,
    "sections": [
     {
      "id": "s1",
@@ -2411,7 +2411,7 @@
   "sections": 414,
   "exercises": 283,
   "solutions": 271,
-  "code_panels": 598,
+  "code_panels": 599,
   "cheatsheets": 9
  }
 }
