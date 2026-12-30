@@ -110,7 +110,7 @@
    "title": "اشاره‌گر و struct",
    "exercises": 23,
    "solutions": 23,
-   "code_panels": 41,
+   "code_panels": 42,
    "sections": [
     {
      "id": "s1",
@@ -2411,7 +2411,7 @@
   "sections": 414,
   "exercises": 283,
   "solutions": 271,
-  "code_panels": 597,
+  "code_panels": 598,
   "cheatsheets": 9
  }
 }
